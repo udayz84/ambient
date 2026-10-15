@@ -1,6 +1,8 @@
 import re
 import sys
 
+import utils.transport
+import utils.session
 def html_to_markdown(html_content):
     # Very basic html to markdown for the specific structure of this Webflow site
     # Extract the main content container
