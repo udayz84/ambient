@@ -31,7 +31,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
 
 # vercel
 .vercel
@@ -64,3 +63,4 @@ files-table-backup*.json
 # Figma QA reference screenshots (local scratch)
 .figma-ref/
 cms/.git/
+config.bat
