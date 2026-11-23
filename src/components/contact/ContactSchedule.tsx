@@ -34,7 +34,15 @@ const cards = [
   },
 ] as const;
 
-const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting?month=2026-11";
+
+function resolveCalendlyHref(rawHref?: string | null): string {
+  if (!rawHref) return DEFAULT_CALENDLY_URL;
+  if (rawHref.includes("/commercial") || rawHref.includes("/fae")) {
+    return DEFAULT_CALENDLY_URL;
+  }
+  return rawHref;
+}
 
 export function ContactSchedule({ data }: { data?: any; bookingForm?: any }) {
   const heading = data?.heading || "";
@@ -53,7 +61,7 @@ export function ContactSchedule({ data }: { data?: any; bookingForm?: any }) {
       title: remote.title || "",
       description: remote.description || "",
       ctaLabel: remote.cta_label || "",
-      ctaHref: remote.cta_href || DEFAULT_CALENDLY_URL,
+      ctaHref: resolveCalendlyHref(remote.cta_href),
       remoteImage: mediaUrl(remote.image),
     };
   });

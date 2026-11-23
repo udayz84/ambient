@@ -621,6 +621,16 @@ const SCHEDULE_CARDS = [
   },
 ];
 
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting?month=2026-11";
+
+function resolveCalendlyHref(rawHref?: string | null): string {
+  if (!rawHref) return DEFAULT_CALENDLY_URL;
+  if (rawHref.includes("/commercial") || rawHref.includes("/fae")) {
+    return DEFAULT_CALENDLY_URL;
+  }
+  return rawHref;
+}
+
 function ContactScheduleMobile({ data }: { data?: any; bookingForm?: any }) {
   const fitRef = useFitText<HTMLHeadingElement>({ maxLines: 2 });
 
@@ -639,7 +649,7 @@ function ContactScheduleMobile({ data }: { data?: any; bookingForm?: any }) {
       title: remote.title || "",
       description: remote.description || "",
       ctaLabel: remote.cta_label || "",
-      ctaHref: remote.cta_href || "https://calendly.com/ambientscientific/schedule-meeting",
+      ctaHref: resolveCalendlyHref(remote.cta_href),
       remoteImage: mediaUrl(remote.image),
     };
   });
@@ -716,7 +726,7 @@ function ContactScheduleMobile({ data }: { data?: any; bookingForm?: any }) {
               </div>
 
               <a
-                href={card.ctaHref || "https://calendly.com/ambientscientific/schedule-meeting"}
+                href={card.ctaHref || DEFAULT_CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative mt-[24px] flex h-[48px] w-fit cursor-pointer items-center justify-center gap-[8px] px-[20px] py-[14px] drop-shadow-[0px_24.721px_16.129px_rgba(255,255,255,0.15),0px_10.268px_6.699px_rgba(255,255,255,0.15),0px_3.714px_2.423px_rgba(255,255,255,0.1)] z-10"

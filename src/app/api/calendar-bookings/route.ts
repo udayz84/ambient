@@ -19,7 +19,7 @@ const STRAPI_URL = (
   "http://127.0.0.1:1338"
 ).replace(/\/$/, "").replace("localhost", "127.0.0.1");
 
-const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting?month=2026-11";
 
 function bad(error: string, status = 422) {
   return NextResponse.json({ ok: false, error }, { status });

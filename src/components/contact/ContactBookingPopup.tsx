@@ -63,7 +63,7 @@ export function ContactBookingPopup({
   meetingTitle,
   meetingDescription,
   recipientEmail,
-  calendlyUrl = "https://calendly.com/ambientscientific/schedule-meeting",
+  calendlyUrl = "https://calendly.com/ambientscientific/schedule-meeting?month=2026-11",
   onClose,
   onBooked,
   config,
