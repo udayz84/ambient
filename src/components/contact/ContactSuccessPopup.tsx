@@ -59,10 +59,12 @@ function CtaCorners() {
 export function ContactSuccessPopup({
   open,
   dateLabel,
+  calendlyUrl,
   onClose,
 }: {
   open: boolean;
   dateLabel: string;
+  calendlyUrl?: string;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -146,6 +148,16 @@ export function ContactSuccessPopup({
           >
             {`We’re looking forward to connecting with you on ${dateLabel}`}
           </p>
+          {calendlyUrl ? (
+            <a
+              href={calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${gilroySemiBold.className} relative -mt-[4px] text-[14px] text-[#a8ed90] underline underline-offset-4 hover:text-white transition-colors`}
+            >
+              Open Calendly Meeting Page &rarr;
+            </a>
+          ) : null}
           <Link
             href="/"
             className={`relative block h-[48px] w-[200px] shrink-0 cursor-pointer overflow-hidden ${GREEN_CTA_SHADOW}`}

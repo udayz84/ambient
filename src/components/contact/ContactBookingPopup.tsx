@@ -63,6 +63,7 @@ export function ContactBookingPopup({
   meetingTitle,
   meetingDescription,
   recipientEmail,
+  calendlyUrl = "https://calendly.com/ambientscientific/schedule-meeting",
   onClose,
   onBooked,
   config,
@@ -71,6 +72,7 @@ export function ContactBookingPopup({
   meetingTitle: string;
   meetingDescription: string;
   recipientEmail?: string;
+  calendlyUrl?: string;
   /** Popup entry (contact-page booking_form): confirm label + recipients. */
   config?: any;
   onClose: () => void;
@@ -165,6 +167,15 @@ export function ContactBookingPopup({
   const submit = async () => {
     if (!selectedDate || !selectedTime) return;
     setConfirming(true);
+    const targetCalendlyUrl = calendlyUrl || "https://calendly.com/ambientscientific/schedule-meeting";
+    // Open in new page/tab synchronously within user click event to prevent popup blocker
+    if (typeof window !== "undefined") {
+      try {
+        window.open(targetCalendlyUrl, "_blank", "noopener,noreferrer");
+      } catch {
+        // Fallback if blocked
+      }
+    }
     try {
       await fetch("/api/calendar-bookings", {
         method: "POST",
@@ -176,6 +187,7 @@ export function ContactBookingPopup({
           timeSlot: selectedTime,
           timeZone: timeZoneLabel,
           recipientEmail,
+          calendlyUrl: targetCalendlyUrl,
           popupId: config?.documentId,
         }),
       }).catch(() => null);

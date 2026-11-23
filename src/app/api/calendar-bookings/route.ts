@@ -19,6 +19,8 @@ const STRAPI_URL = (
   "http://127.0.0.1:1338"
 ).replace(/\/$/, "").replace("localhost", "127.0.0.1");
 
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
+
 function bad(error: string, status = 422) {
   return NextResponse.json({ ok: false, error }, { status });
 }
@@ -36,6 +38,8 @@ export async function POST(req: Request): Promise<Response> {
   const bookingDate = String(body.bookingDate ?? "").trim();
   const timeSlot = String(body.timeSlot ?? "").trim().slice(0, 50);
   const timeZone = String(body.timeZone ?? "").trim().slice(0, 120);
+  const recipientEmail = String(body.recipientEmail ?? "").trim();
+  const calendlyUrl = String(body.calendlyUrl || DEFAULT_CALENDLY_URL).trim();
 
   if (!meetingTitle) {
     return bad("Meeting title is required.");
@@ -56,6 +60,13 @@ export async function POST(req: Request): Promise<Response> {
     status: "confirmed",
   };
 
+  const recipients = Array.from(
+    new Set([
+      "udayznanam@gmail.com",
+      ...(recipientEmail ? [recipientEmail] : []),
+      "marketing@ambientscientific.ai",
+    ])
+  );
 
   const mailPayload = () => {
     const prettyDate = new Date(`${bookingDate}T00:00:00`).toLocaleDateString("en-GB", {
@@ -66,11 +77,13 @@ export async function POST(req: Request): Promise<Response> {
     });
     return {
       formName: "Calendar Booking",
+      recipients,
       fields: [
         { label: "Meeting", value: meetingTitle },
         { label: "Date", value: prettyDate },
         { label: "Time slot", value: timeSlot },
         { label: "Time zone", value: timeZone },
+        { label: "Calendly Meeting Link", value: calendlyUrl },
         { label: "Description", value: meetingDescription },
       ],
     };
@@ -89,10 +102,10 @@ export async function POST(req: Request): Promise<Response> {
     }
 
     await sendSubmissionMail(mailPayload());
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, calendlyUrl });
   } catch {
     console.log("[calendar-booking] Strapi unreachable — logged booking:", JSON.stringify(data));
     await sendSubmissionMail(mailPayload());
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, calendlyUrl });
   }
 }

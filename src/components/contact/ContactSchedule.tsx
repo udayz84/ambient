@@ -37,9 +37,12 @@ const cards = [
   },
 ] as const;
 
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
+
 export function ContactSchedule({ data, bookingForm }: { data?: any; bookingForm?: any }) {
   const [bookingCard, setBookingCard] = useState<number | null>(null);
   const [bookedLabel, setBookedLabel] = useState("");
+  const [bookedCalendlyUrl, setBookedCalendlyUrl] = useState("");
   const heading = data?.heading || "";
   const subtitle = data?.subtitle || "";
   const sectionIcon = mediaUrl(data?.icon);
@@ -119,35 +122,49 @@ export function ContactSchedule({ data, bookingForm }: { data?: any; bookingForm
         })}
       </div>
 
-      <ContactBookingPopup
-        key={bookingCard === null ? "closed" : `booking-${bookingCard}`}
-        open={bookingCard !== null}
-        config={bookingForm}
-        meetingTitle={bookingCard !== null ? mergedCards[bookingCard]?.title || "Product Demo" : "Product Demo"}
-        meetingDescription={
-          bookingCard !== null
-            ? mergedCards[bookingCard]?.description ||
-              "This is an example of a meeting you would have with a potential customer to demonstrate your product."
-            : ""
-        }
-        recipientEmail={
-          bookingCard === null
-            ? undefined
-            : bookingCard % 2 === 1
-              ? "chandra@ambientscientific.ai"
-              : "saharsh@ambientscientific.ai"
-        }
-        onClose={() => setBookingCard(null)}
-        onBooked={(label) => {
-          setBookedLabel(label);
-          setBookingCard(null);
-        }}
-      />
+      {(() => {
+        const activeCalendlyUrl =
+          bookingCard !== null && mergedCards[bookingCard]?.ctaHref
+            ? mergedCards[bookingCard].ctaHref
+            : DEFAULT_CALENDLY_URL;
+        return (
+          <ContactBookingPopup
+            key={bookingCard === null ? "closed" : `booking-${bookingCard}`}
+            open={bookingCard !== null}
+            config={bookingForm}
+            meetingTitle={bookingCard !== null ? mergedCards[bookingCard]?.title || "Product Demo" : "Product Demo"}
+            meetingDescription={
+              bookingCard !== null
+                ? mergedCards[bookingCard]?.description ||
+                  "This is an example of a meeting you would have with a potential customer to demonstrate your product."
+                : ""
+            }
+            recipientEmail={
+              bookingCard === null
+                ? undefined
+                : bookingCard % 2 === 1
+                  ? "chandra@ambientscientific.ai"
+                  : "saharsh@ambientscientific.ai"
+            }
+            calendlyUrl={activeCalendlyUrl}
+            onClose={() => setBookingCard(null)}
+            onBooked={(label) => {
+              setBookedLabel(label);
+              setBookedCalendlyUrl(activeCalendlyUrl);
+              setBookingCard(null);
+            }}
+          />
+        );
+      })()}
 
       <ContactSuccessPopup
         open={Boolean(bookedLabel)}
         dateLabel={bookedLabel}
-        onClose={() => setBookedLabel("")}
+        calendlyUrl={bookedCalendlyUrl || DEFAULT_CALENDLY_URL}
+        onClose={() => {
+          setBookedLabel("");
+          setBookedCalendlyUrl("");
+        }}
       />
     </div>
   );
