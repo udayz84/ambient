@@ -8,8 +8,6 @@ import { dmMono, gilroyMedium, gilroySemiBold, interLight, interRegular, interSe
 import { Corners } from "../shared/Corners";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { useFitText } from "../shared/FitText";
-import { ContactBookingPopup } from "./ContactBookingPopup";
-import { ContactSuccessPopup } from "./ContactSuccessPopup";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
 import { validateBusinessEmail, WORK_EMAIL_HELP_TEXT } from "@/lib/business-email";
 
@@ -623,12 +621,9 @@ const SCHEDULE_CARDS = [
   },
 ];
 
-function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?: any }) {
+function ContactScheduleMobile({ data }: { data?: any; bookingForm?: any }) {
   const fitRef = useFitText<HTMLHeadingElement>({ maxLines: 2 });
 
-  const [bookingCard, setBookingCard] = useState<number | null>(null);
-  const [bookedLabel, setBookedLabel] = useState("");
-  const [bookedCalendlyUrl, setBookedCalendlyUrl] = useState("");
   const heading = data?.heading || "";
   const subtitle = data?.subtitle || "";
   const strapiCards: ReadonlyArray<any> = Array.isArray(data?.cards)
@@ -644,7 +639,7 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
       title: remote.title || "",
       description: remote.description || "",
       ctaLabel: remote.cta_label || "",
-      ctaHref: remote.cta_href || "",
+      ctaHref: remote.cta_href || "https://calendly.com/ambientscientific/schedule-meeting",
       remoteImage: mediaUrl(remote.image),
     };
   });
@@ -720,9 +715,10 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setBookingCard(index)}
+              <a
+                href={card.ctaHref || "https://calendly.com/ambientscientific/schedule-meeting"}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative mt-[24px] flex h-[48px] w-fit cursor-pointer items-center justify-center gap-[8px] px-[20px] py-[14px] drop-shadow-[0px_24.721px_16.129px_rgba(255,255,255,0.15),0px_10.268px_6.699px_rgba(255,255,255,0.15),0px_3.714px_2.423px_rgba(255,255,255,0.1)] z-10"
               >
                 <span aria-hidden className="pointer-events-none absolute inset-0 bg-white" />
@@ -739,56 +735,11 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
                 <span className={`${gilroySemiBold.className} relative z-10 text-[12px] leading-[normal] font-semibold uppercase whitespace-nowrap text-[#151515] not-italic`}>
                   {card.ctaLabel}
                 </span>
-              </button>
+              </a>
             </article>
           );
         })}
       </div>
-
-      {(() => {
-        const activeCalendlyUrl =
-          bookingCard !== null && mergedCards[bookingCard]?.ctaHref
-            ? mergedCards[bookingCard].ctaHref
-            : "https://calendly.com/ambientscientific/schedule-meeting";
-        return (
-          <ContactBookingPopup
-            key={bookingCard === null ? "closed" : `booking-${bookingCard}`}
-            open={bookingCard !== null}
-            config={bookingForm}
-            meetingTitle={bookingCard !== null ? mergedCards[bookingCard]?.title || "Product Demo" : "Product Demo"}
-            meetingDescription={
-              bookingCard !== null
-                ? mergedCards[bookingCard]?.description ||
-                "This is an example of a meeting you would have with a potential customer to demonstrate your product."
-                : ""
-            }
-            recipientEmail={
-              bookingCard === null
-                ? undefined
-                : bookingCard % 2 === 1
-                  ? "chandra@ambientscientific.ai"
-                  : "saharsh@ambientscientific.ai"
-            }
-            calendlyUrl={activeCalendlyUrl}
-            onClose={() => setBookingCard(null)}
-            onBooked={(label) => {
-              setBookedLabel(label);
-              setBookedCalendlyUrl(activeCalendlyUrl);
-              setBookingCard(null);
-            }}
-          />
-        );
-      })()}
-
-      <ContactSuccessPopup
-        open={Boolean(bookedLabel)}
-        dateLabel={bookedLabel}
-        calendlyUrl={bookedCalendlyUrl || "https://calendly.com/ambientscientific/schedule-meeting"}
-        onClose={() => {
-          setBookedLabel("");
-          setBookedCalendlyUrl("");
-        }}
-      />
     </SectionWrap>
   );
 }

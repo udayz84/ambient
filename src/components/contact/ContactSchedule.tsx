@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { dmMono, gilroyMedium, gilroySemiBold, interRegular } from "../hero/fonts";
 import { mediaUrl } from "@/lib/strapi";
 import { Corners } from "../shared/Corners";
 import { CornerDecor, GradientTitle } from "./contact-shared";
-import { ContactBookingPopup } from "./ContactBookingPopup";
-import { ContactSuccessPopup } from "./ContactSuccessPopup";
 
 const cards = [
   {
@@ -39,10 +36,7 @@ const cards = [
 
 const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
 
-export function ContactSchedule({ data, bookingForm }: { data?: any; bookingForm?: any }) {
-  const [bookingCard, setBookingCard] = useState<number | null>(null);
-  const [bookedLabel, setBookedLabel] = useState("");
-  const [bookedCalendlyUrl, setBookedCalendlyUrl] = useState("");
+export function ContactSchedule({ data }: { data?: any; bookingForm?: any }) {
   const heading = data?.heading || "";
   const subtitle = data?.subtitle || "";
   const sectionIcon = mediaUrl(data?.icon);
@@ -59,8 +53,7 @@ export function ContactSchedule({ data, bookingForm }: { data?: any; bookingForm
       title: remote.title || "",
       description: remote.description || "",
       ctaLabel: remote.cta_label || "",
-      // schedule-card schema has no url field; read cta_href forward-compat.
-      ctaHref: remote.cta_href || "",
+      ctaHref: remote.cta_href || DEFAULT_CALENDLY_URL,
       remoteImage: mediaUrl(remote.image),
     };
   });
@@ -116,56 +109,10 @@ export function ContactSchedule({ data, bookingForm }: { data?: any; bookingForm
               {...card}
               className={leftClass}
               style={topStyle}
-              onBook={() => setBookingCard(index)}
             />
           );
         })}
       </div>
-
-      {(() => {
-        const activeCalendlyUrl =
-          bookingCard !== null && mergedCards[bookingCard]?.ctaHref
-            ? mergedCards[bookingCard].ctaHref
-            : DEFAULT_CALENDLY_URL;
-        return (
-          <ContactBookingPopup
-            key={bookingCard === null ? "closed" : `booking-${bookingCard}`}
-            open={bookingCard !== null}
-            config={bookingForm}
-            meetingTitle={bookingCard !== null ? mergedCards[bookingCard]?.title || "Product Demo" : "Product Demo"}
-            meetingDescription={
-              bookingCard !== null
-                ? mergedCards[bookingCard]?.description ||
-                  "This is an example of a meeting you would have with a potential customer to demonstrate your product."
-                : ""
-            }
-            recipientEmail={
-              bookingCard === null
-                ? undefined
-                : bookingCard % 2 === 1
-                  ? "chandra@ambientscientific.ai"
-                  : "saharsh@ambientscientific.ai"
-            }
-            calendlyUrl={activeCalendlyUrl}
-            onClose={() => setBookingCard(null)}
-            onBooked={(label) => {
-              setBookedLabel(label);
-              setBookedCalendlyUrl(activeCalendlyUrl);
-              setBookingCard(null);
-            }}
-          />
-        );
-      })()}
-
-      <ContactSuccessPopup
-        open={Boolean(bookedLabel)}
-        dateLabel={bookedLabel}
-        calendlyUrl={bookedCalendlyUrl || DEFAULT_CALENDLY_URL}
-        onClose={() => {
-          setBookedLabel("");
-          setBookedCalendlyUrl("");
-        }}
-      />
     </div>
   );
 }
@@ -189,7 +136,6 @@ function ScheduleCard({
   imageClassName,
   className,
   style,
-  onBook,
 }: Omit<(typeof cards)[number], "imageSrc"> & {
   tag: string;
   title: string;
@@ -199,7 +145,6 @@ function ScheduleCard({
   remoteImage: string | null;
   className: string;
   style?: React.CSSProperties;
-  onBook: () => void;
 }) {
   const imageFinal = remoteImage;
   return (
@@ -231,7 +176,7 @@ function ScheduleCard({
         </div>
       </div>
 
-      <ScheduleCta label={ctaLabel} href={ctaHref} nodeId={ctaNodeId} widthClass={ctaWidth} onBook={onBook} />
+      <ScheduleCta label={ctaLabel} href={ctaHref} nodeId={ctaNodeId} widthClass={ctaWidth} />
 
       <div
         className="pointer-events-none absolute top-[90px] left-[380px] z-[1] h-[230px] w-[210px] overflow-hidden"
@@ -252,21 +197,22 @@ function ScheduleCard({
 
 function ScheduleCta({
   label,
+  href,
   nodeId,
   widthClass,
-  onBook,
 }: {
   label: string;
   href: string;
   nodeId: string;
   widthClass: string;
-  onBook: () => void;
 }) {
+  const targetUrl = href || DEFAULT_CALENDLY_URL;
   return (
-    <button
-      type="button"
-      onClick={onBook}
-      className={`${gilroySemiBold.className} absolute top-[248px] left-[16px] z-20 block h-[48px] ${widthClass} cursor-pointer shadow-[0px_24.721px_16.129px_rgba(255,255,255,0.15),0px_10.268px_6.699px_rgba(255,255,255,0.15),0px_3.714px_2.423px_rgba(255,255,255,0.1)]`}
+    <a
+      href={targetUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${gilroySemiBold.className} absolute top-[248px] left-[16px] z-20 flex items-center h-[48px] ${widthClass} cursor-pointer shadow-[0px_24.721px_16.129px_rgba(255,255,255,0.15),0px_10.268px_6.699px_rgba(255,255,255,0.15),0px_3.714px_2.423px_rgba(255,255,255,0.1)]`}
       data-node-id={nodeId}
       data-name="Cta"
     >
@@ -294,7 +240,7 @@ function ScheduleCta({
           {label}
         </span>
       </span>
-    </button>
+    </a>
   );
 }
 
