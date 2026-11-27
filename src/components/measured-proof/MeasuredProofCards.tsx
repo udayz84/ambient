@@ -119,7 +119,7 @@ export function MeasuredProofCards({ data }: { data?: any }) {
 
   return (
     <div
-      className="absolute top-[calc(50%+40px)] left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-[24px]"
+      className="absolute top-[180px] left-1/2 -translate-x-1/2 flex items-center justify-center gap-[24px]"
       data-node-id="2379:1503"
       data-name="Measured proof in silicon"
       aria-label="Measured proof cards"

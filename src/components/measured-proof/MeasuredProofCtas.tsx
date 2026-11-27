@@ -22,7 +22,7 @@ export function MeasuredProofCtas({ data }: { data?: any }) {
 
   return (
     <div
-      className="absolute top-[852.5px] left-1/2 flex -translate-x-1/2 gap-[20px] items-center z-20 pointer-events-auto"
+      className="absolute top-[818px] left-1/2 flex -translate-x-1/2 gap-[20px] items-center z-20 pointer-events-auto"
       data-node-id="2379:1485"
     >
       <Link
