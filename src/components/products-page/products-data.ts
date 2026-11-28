@@ -694,9 +694,8 @@ export const MODELFORGE_STEPS: ModelForgeStep[] = [
       "Bring your TensorFlow, Keras, or ONNX model. Or start from the Model Zoo pre-trained models that run on GPX10 out of the box.",
     imageBox: { left: -28, top: 0, width: 395, height: 232 },
     numberLeft: 32,
-    numberTop: 221,
-    textTop: 267,
-    cta: { label: "Browse the Model Zoo", href: "/model-zoo" },
+    numberTop: 287,
+    textTop: 346.95,
   },
   {
     nodeId: "2917:1359",
@@ -827,7 +826,8 @@ export const START_CARDS: StartCard[] = [
     titleLines: ["Get an", "Evaluation Kit."],
     description:
       "Explore how Ambient AI can unlock new capabilities in your wearable product. Strategic planning session with our applications team.",
-    cta: "Request Eval Kit",
+    cta: "Buy Eval Kit",
+    ctaHref: "/dvk",
   },
   {
     nodeId: "2903:2555",

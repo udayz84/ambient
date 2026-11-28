@@ -66,3 +66,4 @@ files-table-backup*.json
 # Figma QA reference screenshots (local scratch)
 .figma-ref/
 cms/.git/
+__pycache__/

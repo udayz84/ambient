@@ -338,42 +338,6 @@ function FormStep({
 
     setIsSubmitting(true);
 
-    // If a PDF or ZIP is provided, trigger download immediately within the user gesture context
-    const downloadTargetUrl = pdfUrl;
-    const downloadTargetName = pdfName;
-    if (downloadTargetUrl) {
-      const isZip = downloadTargetUrl.endsWith(".zip");
-      if (isZip) {
-        const a = document.createElement("a");
-        a.href = downloadTargetUrl;
-        a.download = downloadTargetName ?? "";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      } else {
-        try {
-          const opened = window.open(downloadTargetUrl, "_blank", "noopener,noreferrer");
-          if (!opened) {
-            const a = document.createElement("a");
-            a.href = downloadTargetUrl;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-          }
-        } catch {
-          const a = document.createElement("a");
-          a.href = downloadTargetUrl;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        }
-      }
-    }
-
     try {
       // Map formContext to Mailchimp form key
       const formKeyMap: Record<string, string> = {
@@ -402,6 +366,7 @@ function FormStep({
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        keepalive: true,
         body: JSON.stringify({
           email,
           formKey,
@@ -417,6 +382,42 @@ function FormStep({
       if (!res.ok) {
         const json = await res.json().catch(() => null);
         throw new Error(json?.error || "Submission failed. Please try again.");
+      }
+
+      // Trigger file download (ZIP or PDF) upon successful submission in a new context without navigating the page
+      if (pdfUrl) {
+        const isZip = pdfUrl.endsWith(".zip");
+        if (isZip) {
+          const a = document.createElement("a");
+          a.href = pdfUrl;
+          a.download = pdfName ?? "";
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } else {
+          try {
+            const opened = window.open(pdfUrl, "_blank", "noopener,noreferrer");
+            if (!opened) {
+              const a = document.createElement("a");
+              a.href = pdfUrl;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+            }
+          } catch {
+            const a = document.createElement("a");
+            a.href = pdfUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }
+        }
       }
 
       onSuccess(resolvedVariant);
@@ -629,8 +630,8 @@ function ConfirmationStep({
         {downloadStarted && downloadUrl && (
           <a
             href={downloadUrl}
-            target={downloadUrl.endsWith(".pdf") ? "_blank" : undefined}
-            rel={downloadUrl.endsWith(".pdf") ? "noopener noreferrer" : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
             download={downloadUrl.endsWith(".pdf") ? undefined : downloadName}
             className="text-[13px] text-[#86efac] underline underline-offset-4 hover:text-[#bbf7d0] transition-colors cursor-pointer"
           >

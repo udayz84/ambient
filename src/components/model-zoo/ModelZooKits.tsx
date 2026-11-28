@@ -19,7 +19,7 @@ const CARDS = [
     alt: "Sparsh eval kit on a bench",
     title: "Try it on your bench.",
     desc: "Request an eval kit and run any model from day one.",
-    cta: "Request Eval Kit",
+    cta: "Buy Eval Kit",
     ctaWidth: 200,
     href: "/dvk",
     isComingSoon: false,

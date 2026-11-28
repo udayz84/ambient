@@ -107,6 +107,17 @@ export default async function ProductsPage() {
     winsData = null;
   }
 
+  // Use cases: fetch home-page applications tabs so both carousels share the same tabs
+  let homeAppsTabs: any[] | null = null;
+  try {
+    const homeData = await getSingleType<any>("home-page", [
+      { section: "applications", nested: ["tabs"] },
+    ]);
+    homeAppsTabs = homeData?.applications?.tabs || null;
+  } catch {
+    homeAppsTabs = null;
+  }
+
   // Labels come from Strapi (label only); targets are auto-assigned by order.
   const stickyLabels: string[] = Array.isArray(data?.sticky_nav)
     ? data.sticky_nav
@@ -132,7 +143,19 @@ export default async function ProductsPage() {
       <div id="always-on"><ProductsAlwaysOn data={data?.always_on} /></div>
       <div id="metrics" className="scroll-mt-[90px]"><div id="datasheet" className="scroll-mt-[90px]"><ProductsMeasured data={data?.measured} formConfig={data?.brief_form} /></div></div>
       <div id="case-studies" className="scroll-mt-[90px]"><ApplicationsPageWins data={winsData || data?.case_studies} /></div>
-      <div id="use-cases"><ProductsUseCases data={data?.use_cases} formConfig={data?.usecase_form} /></div>
+      <div id="use-cases">
+        <ProductsUseCases
+          data={{
+            ...data?.use_cases,
+            tabs:
+              homeAppsTabs &&
+              homeAppsTabs.some((t: any) => (t?.label || "").toUpperCase() === "WEARABLES")
+                ? homeAppsTabs
+                : data?.use_cases?.tabs,
+          }}
+          formConfig={data?.usecase_form}
+        />
+      </div>
       <div id="products-ready-to-run" className="scroll-mt-[90px]"><ProductsReadyToRun /></div>
       {/* <ProductsAppForge data={data?.appforge} /> */}
       <div id="products-modelforge" className="scroll-mt-[90px]"><ProductsModelForge data={data?.modelforge} formConfig={data?.sdk_form} /></div>

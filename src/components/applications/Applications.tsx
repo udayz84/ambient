@@ -13,8 +13,32 @@ import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 
 const INITIAL_ACTIVE_INDEX = 0;
 
+function reorderTabsWithHearablesNextToWearables(tabs: any[]): any[] {
+  if (!Array.isArray(tabs) || tabs.length < 2) return tabs;
+
+  const hearablesIdx = tabs.findIndex(
+    (t) => (t?.label || "").trim().toUpperCase() === "HEARABLES"
+  );
+  const wearablesIdx = tabs.findIndex(
+    (t) => (t?.label || "").trim().toUpperCase() === "WEARABLES"
+  );
+
+  if (hearablesIdx !== -1 && wearablesIdx !== -1 && hearablesIdx !== wearablesIdx + 1) {
+    const next = [...tabs];
+    const [hearables] = next.splice(hearablesIdx, 1);
+    const targetIdx = next.findIndex(
+      (t) => (t?.label || "").trim().toUpperCase() === "WEARABLES"
+    );
+    next.splice(targetIdx + 1, 0, hearables);
+    return next;
+  }
+
+  return tabs;
+}
+
 export function Applications({ data }: { data?: any }) {
-  const baseTabs: any[] = Array.isArray(data?.tabs) ? data.tabs : [];
+  const rawBaseTabs: any[] = Array.isArray(data?.tabs) ? data.tabs : [];
+  const baseTabs = reorderTabsWithHearablesNextToWearables(rawBaseTabs);
   const buildTabConfig = data?.build_tab;
   const buildTabEnabled = buildTabConfig ? buildTabConfig.enabled !== false : true;
 

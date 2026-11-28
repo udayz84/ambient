@@ -663,10 +663,22 @@ export function ProductsMeasured({
     label: data?.primary_button?.label ?? FALLBACK_PRIMARY.label,
     href: data?.primary_button?.href ?? FALLBACK_PRIMARY.href,
   };
+  const datasheetHref =
+    primary.href &&
+    primary.href !== "#" &&
+    !primary.href.includes("Product-Brief")
+      ? primary.href
+      : "/GPX10-Pro-Datasheet.pdf";
   const secondary = {
     label: data?.secondary_button?.label ?? FALLBACK_SECONDARY.label,
     href: data?.secondary_button?.href ?? FALLBACK_SECONDARY.href,
   };
+  const whitepaperHref =
+    secondary.href &&
+    secondary.href !== "#" &&
+    !secondary.href.includes("Ambient-Subconscious-AI-On-GPX10-Pro")
+      ? secondary.href
+      : "/Ambient-Scientific-Architecture-Whitepaper.pdf";
   const cards: MeasuredCard[] =
     Array.isArray(data?.cards) && data.cards.length > 0
       ? data.cards.map(strapiCardToView)
@@ -785,14 +797,17 @@ export function ProductsMeasured({
           >
             <PrimaryCta
               label={primary.label}
-              href={primary.href && primary.href !== "#" ? primary.href : "/GPX10-Pro-Product-Brief.pdf"}
+              href={datasheetHref}
+              download="GPX10 Pro Datasheet Oct26.pdf"
               target="_blank"
               rel="noopener noreferrer"
             />
             <SecondaryCta
               label={secondary.label}
-              href={secondary.href || "#"}
-              onClick={(e) => handleCtaClick(e, secondary.label)}
+              href={whitepaperHref}
+              download="Ambient Scientific Architecture Whitepaper.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
             />
           </div>
         </TabletScaleCanvas>
@@ -865,7 +880,8 @@ export function ProductsMeasured({
             <a
               id="product_page_specifications_cta_download_datasheet"
               data-analytics-id="product_page_specifications_cta_download_datasheet"
-              href={primary.href && primary.href !== "#" ? primary.href : "/GPX10-Pro-Product-Brief.pdf"}
+              href={datasheetHref}
+              download="GPX10 Pro Datasheet Oct26.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[240px] shrink-0 items-center justify-center overflow-hidden`}
@@ -885,8 +901,10 @@ export function ProductsMeasured({
             <a
               id="product_page_specifications_cta_read_architecture_whitepaper"
               data-analytics-id="product_page_specifications_cta_read_architecture_whitepaper"
-              href={secondary.href || "#"}
-              onClick={(e) => handleCtaClick(e, secondary.label)}
+              href={whitepaperHref}
+              download="Ambient Scientific Architecture Whitepaper.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className={`${gilroyMedium.className} relative flex h-[48px] w-[240px] shrink-0 items-center justify-center overflow-clip px-[20px] py-[10px]`}
               style={{ backgroundColor: SECONDARY_CTA_BG }}
             >

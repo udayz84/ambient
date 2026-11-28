@@ -53,8 +53,8 @@ export function ProductsStartBuilding({
             nodeId: `start-card-${i}`,
             titleLines: [titleLines[0] || "", titleLines[1] || ""],
             description: c?.description ?? fallback.description,
-            cta: c?.cta_label ?? fallback.cta,
-            ctaHref: (c?.cta_href && c.cta_href !== "#") ? c.cta_href : (fallback.ctaHref ?? "#"),
+            cta: i === 0 ? "Buy Eval Kit" : (c?.cta_label ?? fallback.cta),
+            ctaHref: i === 0 ? "/dvk" : ((c?.cta_href && c.cta_href !== "#") ? c.cta_href : (fallback.ctaHref ?? "#")),
           };
         })
       : START_CARDS;
@@ -63,7 +63,7 @@ export function ProductsStartBuilding({
 
   const handleCardClick = (ctaText: string) => {
     const text = ctaText.toLowerCase();
-    if (text.includes("eval")) {
+    if (text.includes("request eval") || text.includes("evalkit form")) {
       setModalContext("evalkit");
       return true;
     } else if (text.includes("waitlist") || text.includes("whitelist")) {

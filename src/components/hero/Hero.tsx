@@ -156,7 +156,7 @@ export function Hero({ data }: { data?: any }) {
         {/* Foreground Content Wrapper */}
         <div className="relative mt-[78px] h-[798px] w-full">
           <div
-            className={`${gilroyMedium.className} absolute top-[130px] left-[936px] flex w-[442px] flex-col items-start gap-[15px] [word-break:break-word] not-italic animate-hero-text-fade-in transform-gpu`}
+            className={`${gilroyMedium.className} absolute top-[105px] left-[936px] flex w-[442px] flex-col items-start gap-[14px] [word-break:break-word] not-italic animate-hero-text-fade-in transform-gpu`}
             style={{ animationDelay: '0.3s', animationDuration: '1000ms' }}
             data-node-id="2379:780"
           >
@@ -216,7 +216,7 @@ export function Hero({ data }: { data?: any }) {
         </div>
 
         {/* Text Area */}
-        <div className="relative z-10 flex flex-col items-start md:items-center md:text-center px-[4px] md:px-[24px] gap-[15px] w-full max-w-[680px]">
+        <div className="relative z-10 flex flex-col items-start md:items-center md:text-center px-[4px] md:px-[24px] gap-[14px] w-full max-w-[680px]">
           <h1
             ref={fitRef2}
             className={`${gilroyMedium.className} w-[320px] max-w-full md:w-auto md:max-w-[640px] bg-clip-text text-[36px] leading-[36px] md:text-[44px] md:leading-[48px] font-medium text-transparent [word-break:break-word] not-italic`}

@@ -40,7 +40,7 @@ const FALLBACK_CARDS: CardData[] = [
     nodeId: "2995:1298",
     titleLines: ["Get an", "Evaluation Kit."],
     body: "Explore how Ambient AI can unlock new capabilities in your wearable product. Strategic planning session with our applications team.",
-    cta: "Request Eval Kit",
+    cta: "Buy Eval Kit",
     ctaHref: "/dvk",
     analyticsId: "technology_page_eval_kit_promo_cta_buy_eval_kit",
   },
@@ -169,15 +169,15 @@ export function TechnologyPageBottomCta({
               string,
             ],
             body: (c?.description as string) || fb.body,
-            cta: (c?.cta_label as string) || fb.cta,
-            ctaHref: i === 0 ? "#" : (i === 1 ? "/contact#sales-form" : fb.ctaHref),
-            onClick: i === 0 ? () => setIsEvalModalOpen(true) : undefined,
+            cta: i === 0 ? "Buy Eval Kit" : ((c?.cta_label as string) || fb.cta),
+            ctaHref: i === 0 ? "/dvk" : (i === 1 ? "/contact#sales-form" : fb.ctaHref),
+            onClick: undefined,
             analyticsId: fb.analyticsId,
           };
         })
-      : FALLBACK_CARDS.map((fb, i) => ({
+      : FALLBACK_CARDS.map((fb) => ({
           ...fb,
-          onClick: i === 0 ? () => setIsEvalModalOpen(true) : undefined,
+          onClick: undefined,
         }));
 
   return (

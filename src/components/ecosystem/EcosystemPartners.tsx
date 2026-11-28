@@ -79,27 +79,25 @@ function MarqueeDivider() {
 }
 
 function PartnerCard({ slot }: { slot: CarouselSlot }) {
-  const isEdgeAi = slot.src?.includes("edgeai");
-  // CMS-uploaded logos are white SVGs → dark box. Local fallback assets
-  // (designed dark logos) keep the white box.
-  const isCmsUpload = /^https?:\/\//.test(slot.src ?? "");
+  const isEnlarged =
+    slot.src?.includes("cidev") ||
+    slot.src?.includes("OSE") ||
+    slot.src?.includes("tsmc") ||
+    slot.src?.includes("zalmotek");
+
   return (
     <div className="flex h-[180px] md:h-[225px] shrink-0 items-center px-[20px] md:px-[28px]">
-      <div
-        className={`relative flex h-[92px] w-[184px] md:h-[112px] md:w-[224px] shrink-0 items-center justify-center rounded-[8px] p-[8px] md:p-[10px] shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-transform duration-200 hover:scale-105 ${
-          isEdgeAi
-            ? "bg-[#014C52]"
-            : isCmsUpload
-              ? "border border-[#2a332b] bg-[#0f1410]"
-              : "bg-white"
-        }`}
-      >
+      <div className="relative flex h-[112px] w-[200px] md:w-[220px] shrink-0 items-center justify-center transition-transform duration-200 hover:scale-105">
         {slot.src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={slot.src}
             alt={slot.name || "Partner"}
-            className="block max-h-full max-w-full object-contain"
+            className={
+              isEnlarged
+                ? "block h-[82px] md:h-[98px] w-auto max-w-[190px] md:max-w-[210px] object-contain opacity-90 transition-opacity duration-200 hover:opacity-100"
+                : "block h-[56px] md:h-[66px] w-auto max-w-full object-contain opacity-85 transition-opacity duration-200 hover:opacity-100"
+            }
           />
         ) : null}
       </div>
@@ -109,11 +107,13 @@ function PartnerCard({ slot }: { slot: CarouselSlot }) {
 
 export function EcosystemPartners({ data }: { data?: any }) {
   const slots = resolveSlots(data);
+  if (!slots || slots.length === 0) return null;
+
   const halves = [0, 1]; // two identical halves for the seamless -50% loop
 
   return (
     <div
-      className="relative w-full overflow-hidden select-none"
+      className="relative mt-[24px] w-full overflow-hidden select-none"
       data-node-id="2379:1047"
     >
       {/* Title — aligned with the site grid */}
@@ -127,7 +127,7 @@ export function EcosystemPartners({ data }: { data?: any }) {
         </p>
       </div>
 
-      {/* Full-bleed continuous marquee — cards flow edge to edge */}
+      {/* Full-bleed continuous marquee — cards flow edge to edge across entire screen */}
       <div className="relative -mt-[12px] md:-mt-[16px] w-full overflow-hidden border-y border-white/20 bg-[rgba(255,255,255,0.04)]">
         <div
           className="flex w-max animate-dvk-marquee-left items-center"

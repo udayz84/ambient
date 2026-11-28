@@ -15,7 +15,10 @@ import { Corners } from "../shared/Corners";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 import { motion, AnimatePresence } from "framer-motion";
-import { CategoryDivider } from "../applications/ApplicationsCategoryNav";
+import {
+  ApplicationsCategoryNav,
+  CategoryDivider,
+} from "../applications/ApplicationsCategoryNav";
 import {
   CORNER_LEFT,
   CORNER_RIGHT,
@@ -53,6 +56,29 @@ const USE_CASE_IMAGES: Record<string, string> = {
 
 function splitLines(value: string): string[] {
   return value.split("\n");
+}
+
+function reorderTabsWithHearablesNextToWearables(tabs: any[]): any[] {
+  if (!Array.isArray(tabs) || tabs.length < 2) return tabs;
+
+  const hearablesIdx = tabs.findIndex(
+    (t) => (t?.label || "").trim().toUpperCase() === "HEARABLES"
+  );
+  const wearablesIdx = tabs.findIndex(
+    (t) => (t?.label || "").trim().toUpperCase() === "WEARABLES"
+  );
+
+  if (hearablesIdx !== -1 && wearablesIdx !== -1 && hearablesIdx !== wearablesIdx + 1) {
+    const next = [...tabs];
+    const [hearables] = next.splice(hearablesIdx, 1);
+    const targetIdx = next.findIndex(
+      (t) => (t?.label || "").trim().toUpperCase() === "WEARABLES"
+    );
+    next.splice(targetIdx + 1, 0, hearables);
+    return next;
+  }
+
+  return tabs;
 }
 
 /**
@@ -106,6 +132,7 @@ export function ProductsUseCases({
               t?.watermark_text || t?.label || fallbackTab?.label || `Tab ${i + 1}`,
             image:
               mediaUrl(t?.image) ||
+              mediaUrl(t?.hero_image) ||
               USE_CASE_IMAGES[t?.label] ||
               "/products/use-case-image.webp",
             featureCards,
@@ -119,8 +146,10 @@ export function ProductsUseCases({
           featureCards: USECASE_CARDS,
         }));
 
+  const orderedTabs = reorderTabsWithHearablesNextToWearables(tabs);
+
   const allTabs = [
-    ...tabs,
+    ...orderedTabs,
     {
       label: "BUILD",
       watermark: "BUILD YOUR",
@@ -162,7 +191,7 @@ export function ProductsUseCases({
     <>
       {/* DESKTOP (>=600px) */}
       <section
-        className="relative mx-auto hidden w-full justify-center bg-black min-[600px]:flex mt-[60px]"
+        className="relative mx-auto hidden w-full justify-center bg-black min-[600px]:flex mt-[60px] overflow-hidden"
         aria-label="Use cases"
       >
         <TabletScaleCanvas
@@ -297,8 +326,14 @@ function ProductsUseCasesDesktop({
         </p>
       </div>
 
-      {/* Options / tab ruler — 2901:2034 */}
-      <TabRuler onNext={onNext} onPrev={onPrev} onSelect={onSelect} activeIdx={activeIdx} tabs={tabs} />
+      {/* Options / tab ruler — matching homepage */}
+      <ApplicationsCategoryNav
+        tabs={tabs}
+        activeIndex={activeIdx}
+        onTabClick={onSelect}
+        onShift={(dir) => (dir === 1 ? onNext() : onPrev())}
+        className="absolute top-[212px] left-1/2 flex h-[52px] w-full max-w-[1321px] -translate-x-1/2 overflow-x-auto no-scrollbar z-10"
+      />
 
       <div className="absolute inset-0 pointer-events-none">
         <AnimatePresence custom={direction}>
@@ -443,7 +478,7 @@ function ProductsUseCasesDesktop({
       {/* CTA row — 2901:2143 */}
       {!activeTab.isBuild && showCtas && (
         <div
-          className="absolute flex items-start gap-[24px] z-50 pointer-events-auto"
+          className="absolute flex items-start gap-[24px] z-20 pointer-events-auto"
           style={{ left: 487, top: 873 }}
           data-node-id="2901:2143"
           data-name="Frame 1984079464"
@@ -1068,7 +1103,7 @@ function ProductsUseCasesMobile({
 
           {/* CTAs */}
           {showCtas && (
-            <div className="mt-[32px] flex flex-row gap-[8px] w-full max-w-[343px] mx-auto relative z-50 pointer-events-auto">
+            <div className="mt-[32px] flex flex-row gap-[8px] w-full max-w-[343px] mx-auto relative z-20 pointer-events-auto">
               <Link
                 href={primary.href?.trim() || "/applications"}
                 className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] flex-1 items-center justify-center overflow-hidden`}

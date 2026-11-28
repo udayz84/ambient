@@ -11,14 +11,17 @@ export function Ecosystem({ data }: { data?: any }) {
       aria-label="Supported by a growing ecosystem"
       data-node-id="2379:1026"
     >
-      <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
-        <div className="mx-auto w-full max-w-[1204px] flex flex-col gap-[48px]">
-          <EcosystemHeader data={data} />
-        </div>
-        <div className="mx-auto mt-[24px] w-full">
-          <EcosystemPartners data={data} />
-        </div>
-      </TabletScaleCanvas>
+      {/* DESKTOP & TABLET (>=600px) */}
+      <div className="relative hidden w-full min-[600px]:flex flex-col items-center">
+        <TabletScaleCanvas className="relative w-[1440px] shrink-0 flex-col items-center flex mx-auto">
+          <div className="mx-auto w-full max-w-[1204px] flex flex-col gap-[48px]">
+            <EcosystemHeader data={data} />
+          </div>
+        </TabletScaleCanvas>
+
+        {/* Full-width continuous marquee (only renders when partners are populated) */}
+        <EcosystemPartners data={data} />
+      </div>
 
       {/* MOBILE (<600px) */}
       <div className="relative w-full min-[600px]:hidden">

@@ -113,9 +113,7 @@ export function ProductsModelForge({ data, formConfig }: { data?: any; formConfi
             numberLeft: fallback.numberLeft,
             numberTop: fallback.numberTop,
             textTop: fallback.textTop,
-            cta: s?.cta_label
-              ? { label: s.cta_label, href: s.cta_href || fallback.cta?.href || "#" }
-              : fallback.cta,
+            cta: undefined,
           };
         })
       : MODELFORGE_STEPS;

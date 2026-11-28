@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Hero } from "./Hero";
 import { TagBadge } from "./TagBadge";
 import { Corners } from "../shared/Corners";
@@ -9,62 +9,95 @@ import { gilroyMedium, gilroySemiBold, interRegular } from "./fonts";
 import { mediaUrl } from "@/lib/strapi";
 import { UpcomingProductsModal } from "./UpcomingProductsModal";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
+import {
+  HeroAnnouncementTicker,
+  type AnnouncementItem,
+  type AnnouncementCta,
+} from "./HeroAnnouncementTicker";
 
 /* ---------------------------------------------------------------------------
- * Hero carousel — slide 1 is the existing Hero; slides 2+ are announcement
- * slides (CES / event type, per client feedback) with a couple of CTAs.
+ * Hero section wrapper — renders the main Hero (Slide 0) and announcement
+ * slides (Slides 1+). The continuous running announcement ticker bar stays
+ * docked at the bottom of the hero fold across all screen heights.
  *
- * Announcement content below is the FALLBACK used when the CMS
- * hero.announcements component is empty (env not seeded yet). Editors manage
- * slides in Strapi: Home Page → Hero → Announcements.
+ * Clicking any announcement in the running bar activates its full slide in
+ * the hero above, where the user can view details and click "Book a meeting".
  * ------------------------------------------------------------------------- */
 
-const AUTOPLAY_MS = 3500;
+const DEFAULT_ANNOUNCEMENTS: AnnouncementItem[] = [
+  {
+    tag: "EVENT",
+    title: "Ambient Scientific is going to be at Electronica Munich 2026",
+    subtitle:
+      "Join us in Munich to experience our groundbreaking mixed-signal AI silicon and live ultra-low-power demos.",
+    ctas: [
+      { label: "Book a meeting", href: "/electronica-munich-2026", primary: true },
+      { label: "Learn more", href: "/news-listing", primary: false },
+    ],
+    image: "",
+    imageAlt: "Electronica Munich 2026",
+  },
+  {
+    tag: "PARTNERSHIP",
+    title: "Ambient Scientific Partners with CELUS to Accelerate Edge AI Design",
+    subtitle:
+      "Enabling engineers worldwide to integrate always-on AI into smart devices faster and with microwatt power budgets.",
+    ctas: [
+      { label: "Read Announcement", href: "/news-listing", primary: true },
+      { label: "Contact Us", href: "/contact", primary: false },
+    ],
+    image: "",
+    imageAlt: "Ambient Scientific Partners with CELUS",
+  },
+  {
+    tag: "NEW RELEASE",
+    title: "GPX10 PRO DevKit is Now Shipping to Worldwide Developers",
+    subtitle:
+      "Plug-and-play evaluation kits to prototype always-on AI — from wake-word to sensor fusion — in days, not months.",
+    ctas: [
+      { label: "Shop DevKit", href: "/dvk", primary: true },
+      { label: "Explore DVK", href: "/dvk", primary: false },
+    ],
+    image: "",
+    imageAlt: "GPX10 PRO DevKit board",
+  },
+];
 
-type AnnouncementCta = { label: string; href: string; primary?: boolean };
+function cmsAnnouncements(data: any): AnnouncementItem[] {
+  const list = (data?.announcements ?? [])
+    .filter((a: any) => Boolean(a && (a.title || a.heading || a.headline)))
+    .map((a: any) => {
+      const rawCtas =
+        Array.isArray(a.ctas) && a.ctas.length > 0
+          ? a.ctas
+          : [a.cta, a.secondary_cta].filter(Boolean);
 
-type Announcement = {
-  tag: string;
-  title: string;
-  subtitle: string;
-  ctas: AnnouncementCta[];
-  image: string;
-  imageAlt: string;
-};
+      return {
+        tag: a.tag || a.category || "ANNOUNCEMENT",
+        title: a.title || a.heading || a.headline || "",
+        subtitle: a.subtitle || a.subheading || a.description || "",
+        ctas: rawCtas
+          .filter((c: any) => Boolean(c && c.label))
+          .map((c: any, index: number) => ({
+            label: c.label || "",
+            href: c.href || "#",
+            primary: c.variant ? c.variant === "primary" : index === 0,
+          })),
+        image: mediaUrl(a.image) || "",
+        imageAlt: a.image_alt || a.image?.alternativeText || "",
+      };
+    });
 
-/** Shape of a Strapi home.hero-announcement entry (media populated). */
-type AnnouncementCms = {
-  tag?: string | null;
-  title?: string | null;
-  subtitle?: string | null;
-  image?: Parameters<typeof mediaUrl>[0];
-  image_alt?: string | null;
-  ctas?: { label?: string | null; href?: string | null; variant?: string | null }[] | null;
-};
-
-/** Map Strapi home.hero-announcement entries to the slide shape. */
-function cmsAnnouncements(
-  data: { announcements?: AnnouncementCms[] | null } | null | undefined,
-): Announcement[] {
-  return (data?.announcements ?? [])
-    .filter((a) => a?.title)
-    .map((a) => ({
-      tag: a.tag ?? "Announcement",
-      title: a.title ?? "",
-      subtitle: a.subtitle ?? "",
-      ctas: (a.ctas ?? [])
-        .filter((cta): cta is NonNullable<typeof cta> => Boolean(cta && cta.label))
-        .map((cta, index) => ({
-          label: cta.label ?? "",
-          href: cta.href ?? "#",
-          primary: cta.variant ? cta.variant === "primary" : index === 0,
-        })),
-      image: mediaUrl(a.image) || "",
-      imageAlt: a.image_alt || a.image?.alternativeText || "",
-    }));
+  return list.length > 0 ? list : DEFAULT_ANNOUNCEMENTS;
 }
 
-function AnnouncementCtaButton({ cta, onClick }: { cta: AnnouncementCta; onClick: (href: string, e: React.MouseEvent) => void }) {
+function AnnouncementCtaButton({
+  cta,
+  onClick,
+}: {
+  cta: AnnouncementCta;
+  onClick: (href: string, label: string, e: React.MouseEvent) => void;
+}) {
   const isExternal =
     cta.href.startsWith("http://") ||
     cta.href.startsWith("https://") ||
@@ -75,82 +108,117 @@ function AnnouncementCtaButton({ cta, onClick }: { cta: AnnouncementCta; onClick
       href={cta.href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      onClick={(e) => onClick(cta.href, e)}
-      className={`${cta.primary ? gilroySemiBold.className : interRegular.className} relative flex h-[42px] shrink-0 items-center justify-center px-[24px] text-[14px] leading-[normal] font-medium uppercase tracking-[-0.42px] whitespace-nowrap transition-opacity hover:opacity-90 ${
+      onClick={(e) => onClick(cta.href, cta.label, e)}
+      className={`${
+        cta.primary ? gilroySemiBold.className : interRegular.className
+      } relative flex h-[42px] shrink-0 items-center justify-center px-[24px] text-[14px] leading-[normal] font-medium uppercase tracking-[-0.42px] whitespace-nowrap transition-opacity hover:opacity-90 ${
         cta.primary
           ? "text-white shadow-[0px_42px_107px_0px_rgba(83,216,36,0.2),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15)]"
           : "border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] bg-[rgba(255,255,255,0.06)] text-[#f0f0f0]"
       }`}
     >
-      {cta.primary ? (
+      {cta.primary && (
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
         />
-      ) : null}
-      {cta.primary ? (
+      )}
+      {cta.primary && (
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
         />
-      ) : null}
+      )}
       <span className="relative z-10">{cta.label}</span>
       <Corners className="z-20" />
     </a>
   );
 }
 
-function AnnouncementSlide({ announcement }: { announcement: Announcement }) {
-  const fitRef = useFitText<HTMLHeadingElement>({});
-  const fitRef2 = useFitText<HTMLHeadingElement>({});
+function AnnouncementSlide({
+  announcement,
+  onBackToHero,
+  onCtaClick,
+}: {
+  announcement: AnnouncementItem;
+  onBackToHero: () => void;
+  onCtaClick: (href: string, label: string, e: React.MouseEvent) => void;
+}) {
+  const fitRef = useFitText<HTMLHeadingElement>({ maxLines: 2 });
+  const fitRef2 = useFitText<HTMLHeadingElement>({ maxLines: 2 });
+
   return (
-    <div
-      className="absolute inset-0 flex flex-col justify-center overflow-hidden bg-black"
-      aria-hidden={false}
-    >
-      {/* Full-bleed background image from Strapi */}
+    <div className="absolute inset-0 flex flex-col justify-center overflow-hidden bg-black select-none">
+      {/* Background image from Strapi if provided */}
       {announcement.image ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
           loading="lazy"
           decoding="async"
           src={announcement.image}
-          alt={announcement.imageAlt}
+          alt={announcement.imageAlt || announcement.title}
           className="absolute inset-0 h-full w-full object-cover"
         />
-      ) : null}
+      ) : (
+        /* High-tech ambient background pattern */
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute top-1/2 right-[10%] size-[600px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(83,216,36,0.08)_0%,rgba(0,0,0,0)_70%)] blur-[50px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.7)_55%,rgba(0,0,0,0.85)_100%)]" />
+        </div>
+      )}
 
-      {/* Blackish gradient so the left-side content stays readable over the
-          image (stronger under the text, slight on the image side) */}
+      {/* Dark gradient scrims */}
       <div
-        aria-hidden
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden md:block"
         style={{
           background:
-            "linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 48%, rgba(0,0,0,0.12) 100%)",
+            "linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.2) 100%)",
         }}
       />
-      {/* Mobile: content stacks over the image — scrim top and bottom */}
       <div
-        aria-hidden
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 md:hidden"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.80) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.9) 100%)",
         }}
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-[118px] left-[95px] hidden w-[560px] border-t border-white/10 md:block"
-      />
 
-      {/* Desktop (>=600px) */}
-      <TabletScaleCanvas className="relative hidden min-[600px]:block h-[876px] w-[1440px] shrink-0">
-        <div className="absolute top-[300px] left-[95px] flex w-[560px] flex-col items-start gap-[15px]">
-          <TagBadge label={announcement.tag} width={150} centerLabel />
+      {/* Desktop Layout (>=600px) */}
+      <TabletScaleCanvas className="relative hidden min-[600px]:block h-[876px] w-[1440px] shrink-0 mx-auto">
+        {/* Decorative Vertical Framing Lines */}
+        <div className="pointer-events-none absolute top-[79px] left-[95px] flex h-[821px] w-0 items-center justify-center opacity-40">
+          <div className="flex-none rotate-90">
+            <div className="relative h-0 w-[821px]">
+              <div className="absolute inset-[-1px_0_0_0]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hero/line-82.svg" alt="" className="block size-full max-w-none" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute top-[260px] left-[130px] flex w-[700px] flex-col items-start gap-[18px] z-20">
+          {/* Tag + Back to Overview button */}
+          <div className="flex items-center gap-[14px]">
+            <TagBadge label={announcement.tag} width={150} centerLabel />
+            <button
+              type="button"
+              onClick={onBackToHero}
+              className="flex items-center gap-[6px] rounded-full border border-white/20 bg-white/5 px-[12px] py-[4px] text-[12px] font-medium text-white/75 hover:text-white hover:border-[#53d824] hover:bg-[#53d824]/10 transition-all cursor-pointer"
+            >
+              <svg className="size-[12px]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>Back to Overview</span>
+            </button>
+          </div>
+
+          {/* Headline */}
           <h1
             ref={fitRef}
-            className={`${gilroyMedium.className} bg-clip-text text-[46px] leading-[49px] font-medium text-transparent [word-break:break-word] not-italic`}
+            className={`${gilroyMedium.className} bg-clip-text text-[46px] leading-[50px] font-medium text-transparent [word-break:break-word] not-italic`}
             style={{
               backgroundImage:
                 "linear-gradient(101.005deg, rgb(255, 255, 255) 1.3527%, rgb(212, 233, 188) 55.161%, rgb(255, 255, 255) 111.67%)",
@@ -160,28 +228,21 @@ function AnnouncementSlide({ announcement }: { announcement: Announcement }) {
           >
             {announcement.title}
           </h1>
-          <p className={`${interRegular.className} w-[419px] max-w-full text-[16px] leading-[24px] font-normal text-[#f0f0f0] opacity-80 [word-break:break-word]`}>
+
+          {/* Subtitle */}
+          <p
+            className={`${interRegular.className} w-[540px] max-w-full text-[16px] leading-[25px] font-normal text-[#f0f0f0] opacity-85 [word-break:break-word]`}>
             {announcement.subtitle}
           </p>
-          {announcement.ctas.length > 0 && (
-            <div className="mt-[15px] flex items-center gap-[16px]">
+
+          {/* Action CTAs */}
+          {announcement.ctas && announcement.ctas.length > 0 && (
+            <div className="mt-[14px] flex items-center gap-[16px]">
               {announcement.ctas.map((cta, i) => (
                 <AnnouncementCtaButton
                   key={`${cta.label || "btn"}-${i}`}
                   cta={cta}
-                  onClick={(href, e) => {
-                    const text = cta.label.toUpperCase();
-                    if (
-                      text.includes("UPCOMING") ||
-                      text.includes("SIGN UP") ||
-                      text.includes("SIGNUP") ||
-                      text.includes("WAITLIST")
-                    ) {
-                      e.preventDefault();
-                      const event = new CustomEvent("open-upcoming-products-modal");
-                      window.dispatchEvent(event);
-                    }
-                  }}
+                  onClick={onCtaClick}
                 />
               ))}
             </div>
@@ -189,12 +250,25 @@ function AnnouncementSlide({ announcement }: { announcement: Announcement }) {
         </div>
       </TabletScaleCanvas>
 
-      {/* Mobile (<600px) */}
-      <div className="relative flex min-[600px]:hidden w-full flex-col items-start gap-[15px] px-[24px] pt-[180px] pb-[120px]">
-        <TagBadge label={announcement.tag} width={150} centerLabel />
+      {/* Mobile Layout (<600px) */}
+      <div className="relative flex min-[600px]:hidden w-full flex-col items-start gap-[16px] px-[24px] pt-[130px] pb-[90px] z-20">
+        <div className="flex items-center gap-[12px]">
+          <TagBadge label={announcement.tag} width={150} centerLabel />
+          <button
+            type="button"
+            onClick={onBackToHero}
+            className="flex items-center gap-[5px] rounded-full border border-white/20 bg-white/5 px-[10px] py-[3px] text-[11px] font-medium text-white/75 hover:text-white hover:border-[#53d824] transition-all cursor-pointer"
+          >
+            <svg className="size-[11px]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Overview</span>
+          </button>
+        </div>
+
         <h1
           ref={fitRef2}
-          className={`${gilroyMedium.className} w-[320px] max-w-full md:w-auto md:max-w-[620px] bg-clip-text text-[36px] leading-[36px] md:text-[44px] md:leading-[48px] font-medium text-transparent [word-break:break-word] not-italic`}
+          className={`${gilroyMedium.className} w-[320px] max-w-full md:w-auto md:max-w-[620px] bg-clip-text text-[34px] leading-[36px] font-medium text-transparent [word-break:break-word] not-italic`}
           style={{
             backgroundImage:
               "linear-gradient(100.849deg, rgb(255, 255, 255) 1.3527%, rgb(212, 233, 188) 55.161%, rgb(255, 255, 255) 111.67%)",
@@ -204,28 +278,20 @@ function AnnouncementSlide({ announcement }: { announcement: Announcement }) {
         >
           {announcement.title}
         </h1>
-        <p className={`${interRegular.className} w-[332px] max-w-full md:w-auto md:max-w-[500px] text-[14px] leading-[21px] md:text-[16px] md:leading-[24px] font-normal text-[#f0f0f0] opacity-80 [word-break:break-word]`}>
+
+        <p
+          className={`${interRegular.className} w-full text-[14px] leading-[22px] font-normal text-[#f0f0f0] opacity-80 [word-break:break-word]`}
+        >
           {announcement.subtitle}
         </p>
-        {announcement.ctas.length > 0 && (
-          <div className="mt-[15px] flex flex-col md:flex-row items-start md:items-center gap-[12px] md:gap-[16px]">
+
+        {announcement.ctas && announcement.ctas.length > 0 && (
+          <div className="mt-[12px] flex flex-col items-start gap-[12px] w-full">
             {announcement.ctas.map((cta, i) => (
               <AnnouncementCtaButton
                 key={`${cta.label || "btn"}-${i}`}
                 cta={cta}
-                onClick={(href, e) => {
-                  const text = cta.label.toUpperCase();
-                  if (
-                    text.includes("UPCOMING") ||
-                    text.includes("SIGN UP") ||
-                    text.includes("SIGNUP") ||
-                    text.includes("WAITLIST")
-                  ) {
-                    e.preventDefault();
-                    const event = new CustomEvent("open-upcoming-products-modal");
-                    window.dispatchEvent(event);
-                  }
-                }}
+                onClick={onCtaClick}
               />
             ))}
           </div>
@@ -236,88 +302,100 @@ function AnnouncementSlide({ announcement }: { announcement: Announcement }) {
 }
 
 export function HeroCarousel({ data, formConfig }: { data?: any; formConfig?: any }) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [active, setActive] = useState(0); // 0 = main hero; 1+ = announcement slides
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const handleOpenModal = () => setIsModalOpen(true);
-    window.addEventListener('open-upcoming-products-modal', handleOpenModal);
-    return () => window.removeEventListener('open-upcoming-products-modal', handleOpenModal);
+    window.addEventListener("open-upcoming-products-modal", handleOpenModal);
+    return () => window.removeEventListener("open-upcoming-products-modal", handleOpenModal);
   }, []);
 
   const announcements = cmsAnnouncements(data);
-  const slideCount = 1 + announcements.length;
 
-  const reducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const handleCtaClick = (href: string, label: string, e: React.MouseEvent) => {
+    const text = (label + " " + href).toUpperCase();
+    if (
+      text.includes("UPCOMING") ||
+      text.includes("SIGN UP") ||
+      text.includes("SIGNUP") ||
+      text.includes("WAITLIST")
+    ) {
+      e.preventDefault();
+      setIsModalOpen(true);
+    }
+  };
 
-  // Auto-advance; timer resets on manual change (active dep) and pauses on hover.
-  useEffect(() => {
-    if (reducedMotion || paused || slideCount <= 1) return;
-    const timer = setInterval(
-      () => setActive((current) => (current + 1) % slideCount),
-      AUTOPLAY_MS,
-    );
-    return () => clearInterval(timer);
-  }, [reducedMotion, paused, active, slideCount]);
+  const handleSelectAnnouncement = (index: number) => {
+    // If clicking the announcement that is already active, toggle back to main hero
+    if (active === index + 1) {
+      setActive(0);
+    } else {
+      setActive(index + 1);
+    }
 
-  const goTo = useCallback((index: number) => setActive(index), []);
-
-  const slideClass = (index: number) =>
-    `absolute inset-0 transition-opacity duration-700 ease-out ${
-      index === active
-        ? "z-10 opacity-100"
-        : "pointer-events-none z-0 opacity-0"
-    }`;
+    // Smoothly scroll back to the hero section if user had scrolled down
+    const el = document.getElementById("home-hero");
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (Math.abs(window.scrollY - top) > 100) {
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }
+  };
 
   return (
     <section
       id="home-hero"
-      className="relative -mt-[78px] flex flex-col items-center w-full justify-center overflow-hidden bg-black scroll-mt-[90px]"
+      className="relative -mt-[78px] flex flex-col items-center w-full justify-between overflow-x-clip bg-black scroll-mt-[90px] min-h-[100dvh]"
       aria-label="Featured"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
     >
-      {/* Slide 1 — current hero (in flow so it sizes the container on mobile) */}
-      <div className={`relative h-full w-full ${active === 0 ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"} transition-[opacity] duration-700`}>
-        <Hero data={data} />
+      {/* Hero Stage Container */}
+      <div className="relative flex w-full flex-1 flex-col items-center justify-center min-h-[876px]">
+        {/* Slide 0: Main Hero */}
+        <div
+          className={`w-full transition-opacity duration-600 ease-out ${
+            active === 0
+              ? "relative z-10 opacity-100"
+              : "pointer-events-none absolute inset-0 z-0 opacity-0"
+          }`}
+          aria-hidden={active !== 0}
+        >
+          <Hero data={data} />
+        </div>
+
+        {/* Slides 1+: Announcement Slides */}
+        {announcements.map((announcement, index) => {
+          const slideIndex = index + 1;
+          const isActive = active === slideIndex;
+
+          return (
+            <div
+              key={`${announcement.title}-${index}`}
+              className={`absolute inset-0 transition-opacity duration-600 ease-out ${
+                isActive
+                  ? "z-10 opacity-100"
+                  : "pointer-events-none z-0 opacity-0"
+              }`}
+              aria-hidden={!isActive}
+            >
+              <AnnouncementSlide
+                announcement={announcement}
+                onBackToHero={() => setActive(0)}
+                onCtaClick={handleCtaClick}
+              />
+            </div>
+          );
+        })}
       </div>
 
-      {/* Slides 2+ — announcements */}
-      {announcements.map((announcement, index) => {
-        const slideIndex = index + 1;
-        return (
-          <div
-            key={announcement.title}
-            className={slideClass(slideIndex)}
-            aria-hidden={slideIndex !== active}
-          >
-            <AnnouncementSlide announcement={announcement} />
-          </div>
-        );
-      })}
-
-      {/* Slide indicators */}
-      {slideCount > 1 && (
-        <div className="absolute bottom-[36px] left-1/2 z-20 flex -translate-x-1/2 items-center gap-[8px] max-[1023px]:bottom-[24px]">
-          {Array.from({ length: slideCount }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => goTo(index)}
-              aria-label={`Go to slide ${index + 1}`}
-              aria-current={index === active}
-              className={`h-[3px] w-[36px] cursor-pointer border-0 p-0 transition-colors ${
-                index === active
-                  ? "bg-[#53d824]"
-                  : "bg-white/30 hover:bg-white/60"
-              }`}
-            />
-          ))}
-        </div>
-      )}
+      {/* Docked Running Announcements Bar */}
+      <HeroAnnouncementTicker
+        announcements={announcements}
+        activeIndex={active > 0 ? active - 1 : undefined}
+        onSelectAnnouncement={handleSelectAnnouncement}
+        onSelectOverview={() => setActive(0)}
+      />
 
       <UpcomingProductsModal
         isOpen={isModalOpen}

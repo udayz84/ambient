@@ -12,6 +12,8 @@ type ApplicationsCategoryNavProps = {
   activeIndex: number;
   onTabClick: (index: number) => void;
   onShift: (dir: -1 | 1) => void;
+  className?: string;
+  style?: React.CSSProperties;
 };
 
 export function CategoryDivider({
@@ -62,6 +64,8 @@ export function ApplicationsCategoryNav({
   activeIndex,
   onTabClick,
   onShift,
+  className,
+  style,
 }: ApplicationsCategoryNavProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -84,7 +88,11 @@ export function ApplicationsCategoryNav({
   return (
     <div
       ref={containerRef}
-      className="absolute top-[199.7783203125px] left-1/2 flex h-[52px] w-full max-w-[1321px] -translate-x-1/2 overflow-x-auto no-scrollbar"
+      className={
+        className ??
+        "absolute top-[199.7783203125px] left-1/2 flex h-[52px] w-full max-w-[1321px] -translate-x-1/2 overflow-x-auto no-scrollbar"
+      }
+      style={style}
     >
       <div
         className="mx-auto flex h-full w-max items-center gap-[12px] px-4"

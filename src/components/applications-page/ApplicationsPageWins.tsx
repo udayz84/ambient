@@ -2,11 +2,13 @@
 
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useFadeIn, getFadeInClass } from "../shared/useFadeIn";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
 import { gilroyBold, gilroyMedium, interRegular, dmMono } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
+import { RepelDots } from "../shared/RepelDots";
+import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { useFitText } from "../shared/FitText";
 import { mediaUrl } from "@/lib/strapi";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
@@ -159,19 +161,38 @@ function SecondaryCta({
 }) {
   const isSoon = disabled || (label ?? "").trim().toLowerCase() === "coming soon";
 
+  const greenContent = (
+    <>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+      />
+      <span className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+        <RepelDots />
+      </span>
+      <span className="relative z-10 text-[16px] leading-[28px] font-medium whitespace-nowrap text-white uppercase not-italic">
+        {label}
+      </span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[2] shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
+      />
+      <GreenCtaCorners disableDots />
+    </>
+  );
+
   if (isSoon) {
     return (
       <div
-        className={`${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[223px] shrink-0 cursor-default select-none items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.15)] bg-[rgba(226,241,202,0.04)] px-[24px] opacity-40`}
+        className={`${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[223px] shrink-0 cursor-not-allowed select-none items-center justify-center overflow-clip px-[28px] shadow-[0px_42px_107px_0px_rgba(69,196,24,0.12),0px_24.721px_32.257px_0px_rgba(83,216,36,0.1)] opacity-80`}
         aria-disabled="true"
       >
-        <span className="relative text-[16px] leading-[28px] font-medium whitespace-nowrap text-[#a4a4a4] uppercase not-italic">
-          {label}
-        </span>
-        <Corners />
+        {greenContent}
       </div>
     );
   }
+
+  const buttonClasses = `${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[223px] shrink-0 cursor-pointer items-center justify-center overflow-clip px-[28px] shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)] transition-all duration-200 active:scale-[0.99] hover:opacity-95`;
 
   if (onClick) {
     return (
@@ -180,14 +201,11 @@ function SecondaryCta({
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          onClick(e);
+          onClick?.(e);
         }}
-        className={`${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[223px] shrink-0 cursor-pointer items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] bg-[rgba(226,241,202,0.12)] px-[24px] transition-colors duration-300 hover:bg-[#45c418] hover:border-[#45c418] hover:shadow-[0px_0px_15px_rgba(69,196,24,0.4)]`}
+        className={buttonClasses}
       >
-        <span className="relative text-[16px] leading-[28px] font-medium whitespace-nowrap text-white uppercase not-italic">
-          {label}
-        </span>
-        <Corners />
+        {greenContent}
       </button>
     );
   }
@@ -198,12 +216,9 @@ function SecondaryCta({
       onClick={onClick}
       target={target}
       rel={rel}
-      className={`${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[223px] shrink-0 cursor-pointer items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] bg-[rgba(226,241,202,0.12)] px-[24px] transition-colors duration-300 hover:bg-[#45c418] hover:border-[#45c418] hover:shadow-[0px_0px_15px_rgba(69,196,24,0.4)]`}
+      className={buttonClasses}
     >
-      <span className="relative text-[16px] leading-[28px] font-medium whitespace-nowrap text-white uppercase not-italic">
-        {label}
-      </span>
-      <Corners />
+      {greenContent}
     </a>
   );
 }

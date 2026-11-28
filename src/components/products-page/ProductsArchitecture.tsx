@@ -9,6 +9,8 @@ import { dmMono, gilroyMedium, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import { TagBadge } from "../hero/TagBadge";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
+import { GreenCtaCorners } from "../shared/GreenCtaCorners";
+import { AnimatedDotsBackground } from "../shared/AnimatedDotsBackground";
 import {
   ARCH_ARTICLE,
   ARCH_ASSETS,
@@ -27,6 +29,8 @@ import {
   CORNER_LEFT,
   CORNER_RIGHT,
   FEATURES_TITLE_GRADIENT_MOBILE,
+  PRIMARY_CTA_INSET,
+  PRIMARY_CTA_SHADOW,
 } from "./products-data";
 
 const STAT_ICON = "/products/arch-stat-icon.svg";
@@ -307,7 +311,7 @@ function ProductsArchitectureDesktop({
   const fitRef = useFitText<HTMLHeadingElement>({});
   return (
     <div
-      className="mx-auto flex w-full flex-col items-center gap-[49px] pb-[80px]"
+      className="mx-auto flex w-full flex-col items-center pb-[60px]"
       style={{ maxWidth: ARCH_FRAME_WIDTH }}
       data-node-id="3713:1965"
     >
@@ -348,7 +352,7 @@ function ProductsArchitectureDesktop({
       </div>
 
       {/* Content row — 3529:615 */}
-      <div className="flex w-full items-start gap-[24px]" data-node-id="3529:615">
+      <div className="mt-[49px] flex w-full items-start gap-[24px]" data-node-id="3529:615">
         {/* Article — 3529:616 */}
         <div
           className="relative shrink-0 overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(0,0,0,0.5)]"
@@ -388,6 +392,46 @@ function ProductsArchitectureDesktop({
             />
           ))}
         </div>
+      </div>
+
+      {/* CTA Button */}
+      <div className="mt-[32px] flex justify-center w-full">
+        <a
+          id="product_page_architecture_cta_download_datasheet"
+          data-analytics-id="product_page_architecture_cta_download_datasheet"
+          href="/GPX10-Pro-Datasheet.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          download="GPX10 Pro Datasheet Oct26.pdf"
+          className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[340px] px-[32px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-[1.02] cursor-pointer`}
+        >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+          />
+          <AnimatedDotsBackground />
+          <span className="relative z-10 flex items-center gap-[10px] text-[16px] leading-[28px] font-medium uppercase tracking-[0.02em] text-white not-italic">
+            <svg
+              className="size-[18px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download GPX10 Pro Datasheet
+          </span>
+          <span
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
+          />
+          <GreenCtaCorners />
+        </a>
       </div>
     </div>
   );
@@ -572,6 +616,46 @@ function ProductsArchitectureMobile({
                 <Corners leftSrc="/hero/vector-57.svg" rightSrc="/hero/vector-55.svg" />
               </div>
             ))}
+          </div>
+
+          {/* ── CTA Button ── */}
+          <div className="mt-[20px] flex justify-center w-full">
+            <a
+              id="product_page_architecture_cta_download_datasheet_mobile"
+              data-analytics-id="product_page_architecture_cta_download_datasheet_mobile"
+              href="/GPX10-Pro-Datasheet.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="GPX10 Pro Datasheet Oct26.pdf"
+              className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-hidden cursor-pointer`}
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+              />
+              <AnimatedDotsBackground />
+              <span className="relative z-10 flex items-center gap-[8px] text-[14px] sm:text-[15px] leading-[28px] font-medium uppercase tracking-[0.02em] text-white not-italic">
+                <svg
+                  className="size-[16px] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download GPX10 Pro Datasheet
+              </span>
+              <span
+                aria-hidden
+                className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
+              />
+              <GreenCtaCorners />
+            </a>
           </div>
         </div>
       </div>

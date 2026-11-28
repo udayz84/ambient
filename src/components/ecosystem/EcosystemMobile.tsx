@@ -77,10 +77,8 @@ export function EcosystemMobile({ data }: { data?: any }) {
         <GreenCtaCorners />
       </a>
 
-      {/* MOBILE PARTNERS CAROUSEL — matches desktop structure & styling */}
-      <div className="mt-[32px] w-full">
-        <EcosystemPartners data={data} />
-      </div>
+      {/* MOBILE PARTNERS CAROUSEL (only renders when partners are populated) */}
+      <EcosystemPartners data={data} />
     </div>
   );
 }
