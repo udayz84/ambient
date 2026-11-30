@@ -59,7 +59,7 @@ export const CAROUSEL_1_PARTNERS: readonly PartnerItem[] = [
 ];
 
 export const CAROUSEL_2_PARTNERS: readonly PartnerItem[] = [
-  { name: "GRINN", src: "/ecosystem/partners/grinn.svg", width: 220, height: 124 },
+  { name: "GRINN", src: "/ecosystem/partners/GRINN_white_transparent.png?v=5", width: 220, height: 124 },
   { name: "ZALMOTEK", src: "/ecosystem/partners/zalmotek.svg", width: 280, height: 280 },
 ];
 
@@ -73,7 +73,7 @@ export const CAROUSEL_1_SLOTS: readonly CarouselSlot[] = [
 ];
 
 export const CAROUSEL_2_SLOTS: readonly CarouselSlot[] = [
-  { isRevealed: true, name: "GRINN", src: "/ecosystem/partners/GRINN_white_transparent.png", width: 220, height: 124 },
+  { isRevealed: true, name: "GRINN", src: "/ecosystem/partners/GRINN_white_transparent.png?v=5", width: 220, height: 124 },
   { isRevealed: true, name: "ZALMOTEK", src: "/ecosystem/partners/zalmotek_white_transparent.png?v=2", width: 280, height: 280 },
   { isRevealed: true, name: "GLYN Australia", src: "/ecosystem/partners/GLYN_white_transparent.png", width: 1000, height: 303 },
   { isRevealed: true, name: "Cidev Group", src: "/ecosystem/partners/cidev_white_transparent.png?v=2", width: 200, height: 200 },

@@ -48,14 +48,14 @@ export function LatestNewsCard({
                 loop
                 muted
                 playsInline
-                className={imageClassName}
+                className="absolute inset-0 size-full max-w-none object-cover object-top"
               />
             ) : (
               <Image
                 src={imageSrc}
                 alt=""
                 fill
-                className={imageClassName}
+                className="absolute inset-0 size-full max-w-none object-cover object-top"
                 sizes={imageSizes}
                 unoptimized={imageSrc.startsWith("/")}
               />

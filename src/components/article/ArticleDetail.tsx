@@ -3,9 +3,19 @@ import { gilroyMedium, interRegular } from "../hero/fonts";
 import { mediaUrl } from "@/lib/strapi";
 import { humanizeArticleCategory } from "../resources/resources-data";
 import { LatestNewsCard } from "../latest-news/LatestNewsCard";
-import { LATEST_NEWS_ARTICLES } from "../latest-news/latest-news-data";
+import {
+  LATEST_NEWS_ARTICLES,
+  mapArticleToNewsCard,
+  type LatestNewsArticle,
+} from "../latest-news/latest-news-data";
 
-export function ArticleDetail({ data }: { data: any }) {
+export function ArticleDetail({
+  data,
+  relatedArticles,
+}: {
+  data: any;
+  relatedArticles?: any[];
+}) {
   const title = data?.title || "";
   const category = data?.category
     ? humanizeArticleCategory(data.category).toUpperCase()
@@ -24,6 +34,11 @@ export function ArticleDetail({ data }: { data: any }) {
         timeZone: "UTC"
       })
     : null;
+
+  const cards: LatestNewsArticle[] =
+    Array.isArray(relatedArticles) && relatedArticles.length > 0
+      ? relatedArticles.map((a, i) => mapArticleToNewsCard(a, i))
+      : LATEST_NEWS_ARTICLES.slice(0, 3);
 
   return (
     <main className="relative z-10 flex w-full flex-col overflow-x-clip min-h-screen lg:-mb-[409px] border-none">
@@ -133,14 +148,14 @@ export function ArticleDetail({ data }: { data: any }) {
         </section>
       </div>
 
-      {/* Related Articles (Static) */}
+      {/* Related Articles */}
       <section id="article-related" className="relative flex w-full flex-col items-center justify-center bg-transparent px-[20px] pb-[20px] pt-[20px] scroll-mt-[90px]">
         <div className="w-full max-w-[1200px] flex flex-col gap-[32px]">
           <div className="w-full flex items-center">
             <h2 className={`${gilroyMedium.className} text-[28px] min-[1024px]:text-[32px] text-white font-medium`}>Related Articles</h2>
           </div>
           <div className="flex w-full flex-col min-[1024px]:flex-row items-center justify-center min-[1024px]:justify-between gap-[24px]">
-            {LATEST_NEWS_ARTICLES.slice(0, 3).map((article) => (
+            {cards.map((article) => (
               <LatestNewsCard key={article.nodeId} {...article} />
             ))}
           </div>

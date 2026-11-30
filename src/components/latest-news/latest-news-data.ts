@@ -24,7 +24,7 @@ export const LATEST_NEWS_ARTICLES: LatestNewsArticle[] = [
     date: "April 02, 2026",
     imageSrc: "/latest-news/article-partnership.png",
     imageClassName: "absolute top-0 left-0 h-[105.35%] w-full max-w-none",
-    href: "/resources",
+    href: "/article/ambient-partners-with-leading-medical-device-manufacturers",
   },
   {
     nodeId: "2379:1321",
@@ -36,7 +36,7 @@ export const LATEST_NEWS_ARTICLES: LatestNewsArticle[] = [
     date: "April 02, 2026",
     imageSrc: "/latest-news/article-physics.png",
     imageClassName: "absolute inset-0 size-full max-w-none object-cover",
-    href: "/resources",
+    href: "/article/the-physics-of-compute-in-memory-architecture",
   },
   {
     nodeId: "2379:1351",
@@ -48,7 +48,7 @@ export const LATEST_NEWS_ARTICLES: LatestNewsArticle[] = [
     date: "April 02, 2026",
     imageSrc: "/latest-news/article-gpx10.webp",
     imageClassName: "absolute inset-0 size-full max-w-none object-cover",
-    href: "/resources",
+    href: "/article/introducing-gpx10-ultra-low-power-ai-at-the-edge",
   },
 ];
 

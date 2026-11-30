@@ -83,7 +83,8 @@ function PartnerCard({ slot }: { slot: CarouselSlot }) {
     slot.src?.includes("cidev") ||
     slot.src?.includes("OSE") ||
     slot.src?.includes("tsmc") ||
-    slot.src?.includes("zalmotek");
+    slot.src?.includes("zalmotek") ||
+    slot.src?.includes("GRINN");
 
   return (
     <div className="flex h-[180px] md:h-[225px] shrink-0 items-center px-[20px] md:px-[28px]">

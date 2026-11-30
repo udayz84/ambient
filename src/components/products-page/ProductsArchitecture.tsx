@@ -402,7 +402,6 @@ function ProductsArchitectureDesktop({
           href="/GPX10-Pro-Datasheet.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          download="GPX10 Pro Datasheet Oct26.pdf"
           className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[340px] px-[32px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-[1.02] cursor-pointer`}
         >
           <span
@@ -626,7 +625,6 @@ function ProductsArchitectureMobile({
               href="/GPX10-Pro-Datasheet.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              download="GPX10 Pro Datasheet Oct26.pdf"
               className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-hidden cursor-pointer`}
             >
               <span

@@ -259,12 +259,8 @@ export function SiteFooter({
       )}
 
       <div className={`relative mx-auto flex h-full w-full max-w-[1440px] flex-col items-center pb-0 ${mobileContentPadding} min-[600px]:pt-[40px] lg:block lg:pt-0 lg:pb-0`}>
-        {!isSomPage && (
-          <div
-            className={`relative z-[1] mb-[80px] flex flex-col items-center ${
-              showNewsletter ? "lg:mb-0 lg:pt-[120px]" : "lg:hidden"
-            }`}
-          >
+        {showNewsletter && !isSomPage && (
+          <div className="relative z-[1] mb-[80px] flex flex-col items-center lg:mb-0 lg:pt-[120px]">
             <NewsletterSignup data={newsletterData} />
           </div>
         )}

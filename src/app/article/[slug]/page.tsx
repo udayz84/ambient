@@ -51,5 +51,16 @@ export default async function ArticlePage({ params }: Props) {
     notFound();
   }
 
-  return <ArticleDetail data={article} />;
+  // Fetch related articles (excluding the current article)
+  let relatedArticles: any[] = [];
+  try {
+    relatedArticles = await getCollection<any>(
+      "articles",
+      `filters[slug][$ne]=${slug}&populate=*&sort[0]=display_order:asc&sort[1]=date:desc&pagination[pageSize]=3`
+    );
+  } catch {
+    relatedArticles = [];
+  }
+
+  return <ArticleDetail data={article} relatedArticles={relatedArticles} />;
 }
