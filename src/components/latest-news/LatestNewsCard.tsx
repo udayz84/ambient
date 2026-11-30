@@ -36,10 +36,10 @@ export function LatestNewsCard({
       </div>
 
       <div
-        className="relative mb-[-1.263px] h-[229.263px] w-[calc(100%-2px)] shrink-0 overflow-clip bg-black"
+        className="relative h-[217px] w-[calc(100%-2px)] shrink-0 overflow-clip bg-black"
         data-name="NewsSection"
       >
-        <div className="absolute top-[-0.09px] left-0 h-[229px] w-full overflow-hidden">
+        <div className="absolute inset-0 size-full overflow-hidden">
           {imageSrc ? (
             /\.(mp4|webm)$/i.test(imageSrc) ? (
               <video
@@ -48,14 +48,14 @@ export function LatestNewsCard({
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 size-full max-w-none object-cover object-top"
+                className="absolute inset-0 size-full max-w-none object-cover object-center"
               />
             ) : (
               <Image
                 src={imageSrc}
                 alt=""
                 fill
-                className="absolute inset-0 size-full max-w-none object-cover object-top"
+                className="absolute inset-0 size-full max-w-none object-cover object-center"
                 sizes={imageSizes}
                 unoptimized={imageSrc.startsWith("/")}
               />
@@ -64,7 +64,7 @@ export function LatestNewsCard({
         </div>
       </div>
 
-      <div className="relative flex h-[300px] w-full shrink-0 flex-col items-start justify-between px-[12px] py-[18px]">
+      <div className="relative flex h-[312px] w-full shrink-0 flex-col items-start justify-between px-[12px] py-[18px]">
         <TagBadge
           label={category}
           width={180}
