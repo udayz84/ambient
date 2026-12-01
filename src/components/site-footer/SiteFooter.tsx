@@ -83,7 +83,8 @@ export function SiteFooter({
     pathname === "/model-zoo" ||
     pathname === "/technology" ||
     Boolean(pathname?.startsWith("/applications")) ||
-    pathname === "/products";
+    pathname === "/products" ||
+    pathname === "/shop";
 
   const mobileOverlapPx = !isOverlapPage
     ? 0
