@@ -103,10 +103,11 @@ export function MobileMenu({
     return l === "shop" || h === "/shop" || (h ? h.includes("shop.ambient") : false);
   };
 
-  const shopItem =
+  const rawShopItem =
     propShopItem ??
     navItems.find(isShopItem) ??
     DEFAULT_SHOP_ITEM;
+  const shopItem = { ...rawShopItem, href: "/shop" };
 
   const navLinks = navItems.filter((item) => !isShopItem(item));
 

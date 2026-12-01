@@ -357,9 +357,10 @@ export function Navbar({
   );
   // Shop is rendered as a button in the top-right CTA cluster (next to
   // "Get in touch"), not inside the centered nav.
-  const shopItem =
+  const rawShopItem =
     navItems.find((item) => item.label?.toLowerCase() === "shop") ??
     DEFAULT_SHOP_ITEM;
+  const shopItem = { ...rawShopItem, href: "/shop" };
   const navLinks = navItems.filter(
     (item) => item.label?.toLowerCase() !== "shop"
   );

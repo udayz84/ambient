@@ -322,6 +322,6 @@ export function navIconFor(
 
 export const DEFAULT_SHOP_ITEM: NavSubItem = {
   label: "Shop",
-  href: "https://www.digikey.com/en/supplier-centers/ambient-scientific",
+  href: "/shop",
 };
 
