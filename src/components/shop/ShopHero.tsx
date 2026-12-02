@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { DNA_BG_GRADIENT } from "../careers/careers-shared";
 import { gilroyMedium, interRegular } from "../hero/fonts";
 import { TagBadge } from "../hero/TagBadge";
 import { Corners } from "../shared/Corners";
@@ -12,23 +14,28 @@ export function ShopHero() {
       className="relative -mt-[78px] flex min-h-[540px] w-full flex-col items-center justify-center overflow-hidden bg-black pt-[144px] pb-[80px] sm:min-h-[640px] sm:pt-[172px] sm:pb-[104px] md:min-h-[720px] md:pt-[196px] md:pb-[124px]"
       aria-label="Where to buy Ambient hardware"
     >
-      {/* Subtle architectural radial glow + faint grid halo */}
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[600px] w-[960px] -translate-x-1/2 -translate-y-1/2 opacity-75"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(83,216,36,0.14), rgba(83,216,36,0.04) 55%, transparent 78%)",
-        }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.04] sm:size-[700px] md:size-[860px]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 size-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#53d824]/[0.08] sm:size-[480px] md:size-[580px]"
-        aria-hidden
-      />
+      {/* Careers concentric green ripple background */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <Image
+          src="/careers/dna-section-bg.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-90"
+          priority
+        />
+        <div
+          className="absolute inset-0"
+          style={{ backgroundImage: DNA_BG_GRADIENT }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 76%, #000000 100%)",
+          }}
+        />
+      </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[860px] flex-col items-center gap-[24px] px-[20px] text-center sm:gap-[28px] md:px-[32px]">
         <TagBadge label={SHOP_HERO.tag} height={30} />

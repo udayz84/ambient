@@ -6,7 +6,7 @@ import { TagBadge } from "../hero/TagBadge";
 import { Corners } from "../shared/Corners";
 import { useFadeIn } from "../shared/useFadeIn";
 import { TWO_WAYS_SECTION } from "./shop-data";
-import { ShopGreenCta, ShopRouteIcon } from "./shop-shared";
+import { ShopGreenCta } from "./shop-shared";
 
 export function ShopWaysToBuy() {
   const { fadeRef, isVisible } = useFadeIn<HTMLElement>();
@@ -60,22 +60,22 @@ export function ShopWaysToBuy() {
           {TWO_WAYS_SECTION.cards.map((card) => (
             <article
               key={card.id}
-              className="group relative flex flex-col justify-between border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(14,18,14,0.55)] p-[22px] backdrop-blur-[12px] transition-[border-color,box-shadow] duration-300 hover:border-[rgba(83,216,36,0.45)] hover:shadow-[0px_20px_48px_0px_rgba(83,216,36,0.12)] max-[1023px]:border max-[1023px]:border-white/20 sm:p-[28px] md:p-[36px]"
+              className="relative flex flex-col justify-between border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] p-[22px] max-[1023px]:border max-[1023px]:border-white/20 sm:p-[28px] md:p-[36px]"
+              style={{
+                backgroundImage: "url(/careers/Content.png)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
             >
               <Corners />
 
               <div className="relative z-10 flex flex-col items-start gap-[16px] sm:gap-[18px]">
-                <div className="flex w-full items-center justify-between gap-[12px]">
-                  <span
-                    className={`${dmMono.className} inline-flex min-h-[24px] items-center gap-[6px] border-[0.5px] border-solid border-[rgba(83,216,36,0.35)] bg-[rgba(83,216,36,0.08)] px-[10px] py-[3px] text-[10px] leading-[14px] tracking-[0.6px] text-[#a9e28c] uppercase sm:text-[11px]`}
-                  >
-                    <span className="size-[4px] shrink-0 rounded-full bg-[#53d824]" aria-hidden />
-                    {card.eyebrow}
-                  </span>
-                  <div className="flex size-[44px] shrink-0 items-center justify-center border-[0.5px] border-[rgba(255,255,255,0.14)] bg-white/[0.03] transition-colors group-hover:border-[rgba(83,216,36,0.35)] sm:size-[48px]">
-                    <ShopRouteIcon kind={card.icon} className="size-[26px] sm:size-[30px]" />
-                  </div>
-                </div>
+                <span
+                  className={`${dmMono.className} inline-flex min-h-[24px] items-center gap-[6px] border-[0.5px] border-solid border-[rgba(83,216,36,0.35)] bg-[rgba(83,216,36,0.08)] px-[10px] py-[3px] text-[10px] leading-[14px] tracking-[0.6px] text-[#a9e28c] uppercase sm:text-[11px]`}
+                >
+                  <span className="size-[4px] shrink-0 rounded-full bg-[#53d824]" aria-hidden />
+                  {card.eyebrow}
+                </span>
 
                 <h3
                   className={`${gilroyMedium.className} text-[22px] leading-[28px] font-medium text-white sm:text-[24px] sm:leading-[30px] md:text-[28px] md:leading-[34px]`}
