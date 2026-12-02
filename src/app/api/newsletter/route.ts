@@ -60,25 +60,37 @@ const MARKETING_CONSENT_KEYS = new Set([
 const FORM_NAME_MAP: Record<string, string> = {
   newsletter: "Newsletter Signup",
   waitlist: "Waitlist Signup",
-  "upcoming-products": "Upcoming Products Signup",
-  "upcoming-usecase": "Use Case Inquiry",
-  "upcoming-evalkit": "Eval Kit Request",
-  "upcoming-sdk": "SDK Request",
-  "developer-docs": "Developer Documentation Request",
-  "upcoming-som": "SOM Interest",
-  "upcoming-som-ble": "SOM (BLE) Interest",
-  "upcoming-som-lte": "SOM (LTE) Interest",
-  "upcoming-som-waitlist": "SOM Waitlist",
-  "upcoming-som-waitlist-ble": "SOM (BLE) Waitlist",
-  "upcoming-som-waitlist-lte": "SOM (LTE) Waitlist",
+  "upcoming-products": "Upcoming Products Waitlist",
+  "upcoming-usecase": "Application / Use Case Inquiry",
+  "upcoming-evalkit": "Evaluation Kit (DVK) Request",
+  "upcoming-sdk": "ModelForge SDK Access Request",
+  "developer-docs": "Developer Documentation Download",
+  "upcoming-som": "SOM Inquiry",
+  "upcoming-som-ble": "SOM (BLE) Inquiry",
+  "upcoming-som-lte": "SOM (LTE) Inquiry",
+  "upcoming-som-waitlist": "SOM Waitlist Signup",
+  "upcoming-som-waitlist-ble": "SOM (BLE) Waitlist Signup",
+  "upcoming-som-waitlist-lte": "SOM (LTE) Waitlist Signup",
   "upcoming-waitlist": "Waitlist Signup",
   "upcoming-hardware-design": "Hardware Design Updates Request",
   "upcoming-electronica": "Electronica 2026 Updates Request",
-  "product-brief": "Product Brief Request",
-  "resource-download": "Resource Download",
+  "upcoming-model-zoo": "Model Zoo Access Request",
+  "product-brief": "Product Brief / Document Download",
+  "resource-download": "Resources Page — Resource Download",
   "case-study": "Case Study Download",
-  "whitepaper": "Whitepaper Download",
+  whitepaper: "Technical Whitepaper Download",
 };
+
+function resolveSourcePage(rawSourcePage: unknown, referer: string | null): string | undefined {
+  const explicit = typeof rawSourcePage === "string" ? rawSourcePage.trim() : "";
+  if (explicit) return explicit;
+  if (!referer) return undefined;
+  try {
+    return new URL(referer).pathname || undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export async function POST(req: Request): Promise<Response> {
   let body: Record<string, unknown>;
@@ -104,6 +116,10 @@ export async function POST(req: Request): Promise<Response> {
   const details = String(body.details ?? "").trim() || undefined;
   const product = String(body.product ?? "").trim() || undefined;
   const variant = String(body.variant ?? "").trim() || undefined;
+  const resourceTitle = String(body.resourceTitle ?? "").trim() || undefined;
+  const documentName = String(body.documentName ?? "").trim() || undefined;
+  const formTitle = String(body.formTitle ?? "").trim() || undefined;
+  const sourcePage = resolveSourcePage(body.sourcePage, req.headers.get("referer"));
   const customTags = Array.isArray(body.tags)
     ? (body.tags as unknown[])
         .filter((t): t is string => typeof t === "string" && Boolean(t.trim()))
@@ -136,7 +152,7 @@ export async function POST(req: Request): Promise<Response> {
       : MARKETING_CONSENT_KEYS.has(formKey);
 
   // Team notification with everything the visitor submitted (goes to the
-  // addresses in Strapi → Mail Setting, or MAIL_TO as fallback).
+  // mapped recipients in FORM_RECIPIENT_MAP or Strapi Mail Setting fallback).
   const fields: MailField[] = [
     { label: "Email", value: email },
     ...(firstName ? [{ label: "First Name", value: firstName }] : []),
@@ -145,7 +161,15 @@ export async function POST(req: Request): Promise<Response> {
     ...(phone ? [{ label: "Phone", value: phone }] : []),
     ...(product ? [{ label: "Product / Module", value: product }] : []),
     ...(variant && variant !== product ? [{ label: "Module Variant", value: variant }] : []),
+    ...(resourceTitle ? [{ label: "Resource / Title", value: resourceTitle }] : []),
+    ...(documentName && documentName !== resourceTitle ? [{ label: "Document File", value: documentName }] : []),
+    ...(formTitle && formTitle !== resourceTitle ? [{ label: "Popup Form Title", value: formTitle }] : []),
     ...(details ? [{ label: "Details", value: details }] : []),
+  ];
+
+  const meta: MailField[] = [
+    ...(sourcePage ? [{ label: "Submitted From Page", value: sourcePage }] : []),
+    { label: "Form Key", value: formKey },
   ];
 
   after(async () => {
@@ -158,6 +182,7 @@ export async function POST(req: Request): Promise<Response> {
         formName: FORM_NAME_MAP[formKey] ?? formKey,
         formKey,
         fields,
+        meta,
         replyTo: email,
         requestId,
       }).catch((err) => {

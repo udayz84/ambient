@@ -99,7 +99,8 @@ export async function POST(req: Request): Promise<Response> {
       }
     }
     return {
-      formName: "Job Application",
+      formName: "Careers Page — Job Application",
+      formKey: "job-application",
       replyTo: email,
       fields: [
         { label: "Full name", value: fullName },
@@ -109,6 +110,7 @@ export async function POST(req: Request): Promise<Response> {
         { label: "Cover letter", value: coverLetter },
       ],
       meta: [
+        { label: "Submitted From Page", value: "/careers" },
         { label: "Consent given", value: consent ? "Yes" : "No" },
         ...(attachments.length ? [{ label: "Resume", value: attachments[0].filename }] : []),
       ],

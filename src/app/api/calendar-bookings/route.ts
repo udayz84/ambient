@@ -76,7 +76,8 @@ export async function POST(req: Request): Promise<Response> {
       year: "numeric",
     });
     return {
-      formName: "Calendar Booking",
+      formName: "Contact Page — Calendar Consultation Booking",
+      formKey: "calendar-booking",
       recipients,
       fields: [
         { label: "Meeting", value: meetingTitle },
@@ -86,6 +87,7 @@ export async function POST(req: Request): Promise<Response> {
         { label: "Calendly Meeting Link", value: calendlyUrl },
         { label: "Description", value: meetingDescription },
       ],
+      meta: [{ label: "Submitted From Page", value: "/contact" }],
     };
   };
 

@@ -223,7 +223,15 @@ function FormStep({
     fetch("/api/newsletter", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, formKey: determinedFormKey, popupId: config?.documentId }),
+      body: JSON.stringify({
+        email,
+        formKey: determinedFormKey,
+        popupId: config?.documentId,
+        resourceTitle: title || config?.title || undefined,
+        documentName: pdfName || (pdfUrl ? pdfUrl.split("/").pop() : undefined),
+        formTitle: config?.title || title || undefined,
+        sourcePage: typeof window !== "undefined" ? window.location.pathname : undefined,
+      }),
     })
       .then(async (res) => {
         if (!res.ok) {

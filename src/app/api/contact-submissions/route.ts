@@ -98,6 +98,41 @@ export async function POST(req: Request): Promise<Response> {
 
   // Determine Mailchimp form key from track and source field
   const mailchimpFormKey = isModelZoo ? "model-zoo-request" : `contact-${track}`;
+  const TRACK_LABEL_MAP: Record<string, string> = {
+    sales: "Contact Us — Sales & Enterprise Inquiry",
+    developer: "Contact Us — Developer & Engineering Support",
+    media: "Contact Us — Media & Press Inquiry",
+  };
+  const formName = isModelZoo
+    ? "Model Zoo — Custom Model Request"
+    : TRACK_LABEL_MAP[track] ?? `Contact Us (${track})`;
+  const refererHeader = req.headers.get("referer");
+  let sourcePage: string | undefined;
+  if (refererHeader) {
+    try {
+      sourcePage = new URL(refererHeader).pathname || undefined;
+    } catch {
+      sourcePage = undefined;
+    }
+  }
+  const mailPayload = {
+    formName,
+    formKey: mailchimpFormKey,
+    replyTo: email,
+    requestId,
+    fields: [
+      { label: "Track", value: track },
+      { label: "Email", value: email },
+      { label: "Message", value: message },
+      ...Object.entries(fields).map(([k, v]) => ({ label: k, value: v })),
+    ],
+    meta: [
+      { label: "Subscribed to updates", value: subscribed ? "Yes" : "No" },
+      ...(sourcePage ? [{ label: "Submitted From Page", value: sourcePage }] : []),
+      { label: "Form Key", value: mailchimpFormKey },
+    ],
+  };
+
   const firstName = (fields["First Name"] || fields["First name"] || fields["Name"] || "").trim() || undefined;
   const lastName = (fields["Last Name"] || fields["Last name"] || "").trim() || undefined;
   const company = (fields["Company"] || fields["Company Name"] || "").trim() || undefined;
@@ -115,21 +150,7 @@ export async function POST(req: Request): Promise<Response> {
       console.log("[contact-submission] Strapi unavailable — logged submission:", JSON.stringify(data));
     }
 
-    await sendSubmissionMail({
-      formName: isModelZoo ? "Model Zoo Request" : `Contact Form Submission (${track})`,
-      formKey: mailchimpFormKey,
-      replyTo: email,
-      requestId,
-      fields: [
-        { label: "Track", value: track },
-        { label: "Email", value: email },
-        { label: "Message", value: message },
-        ...Object.entries(fields).map(([k, v]) => ({ label: k, value: v })),
-      ],
-      meta: [
-        { label: "Subscribed to updates", value: subscribed ? "Yes" : "No" },
-      ],
-    });
+    await sendSubmissionMail(mailPayload);
 
     // Sync to Mailchimp (fire-and-forget — never blocks the response)
     after(() => {
@@ -169,21 +190,7 @@ export async function POST(req: Request): Promise<Response> {
   } catch {
     console.log("[contact-submission] Strapi unreachable — logged submission:", JSON.stringify(data));
 
-    await sendSubmissionMail({
-      formName: isModelZoo ? "Model Zoo Request" : `Contact Form Submission (${track})`,
-      formKey: mailchimpFormKey,
-      replyTo: email,
-      requestId,
-      fields: [
-        { label: "Track", value: track },
-        { label: "Email", value: email },
-        { label: "Message", value: message },
-        ...Object.entries(fields).map(([k, v]) => ({ label: k, value: v })),
-      ],
-      meta: [
-        { label: "Subscribed to updates", value: subscribed ? "Yes" : "No" },
-      ],
-    });
+    await sendSubmissionMail(mailPayload);
 
     // Sync to Mailchimp (fire-and-forget — never blocks the response)
     after(() => {

@@ -70,7 +70,8 @@ export async function POST(req: Request): Promise<Response> {
 
 
   const mailPayload = () => ({
-    formName: "Partner Application (Become a Partner)",
+    formName: "Partners Page — Partner Application (Become a Partner)",
+    formKey: "partner-application",
     replyTo: email,
     fields: [
       { label: "Name", value: name },
@@ -81,6 +82,7 @@ export async function POST(req: Request): Promise<Response> {
       { label: "Capability areas", value: capabilities.join(", ") },
       { label: "Experience", value: experience },
     ],
+    meta: [{ label: "Submitted From Page", value: "/partners" }],
   });
 
   try {
