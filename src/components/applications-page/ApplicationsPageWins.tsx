@@ -408,7 +408,7 @@ const CARDS = [
     body: "Predictive maintenance that lives on the machine, continuously analyzing vibration and sound to catch anomalies before it breaks, entirely at the edge. A retrofittable, battery-powered node that runs 2+ years on a single cell, sending alerts, not raw data.",
     visual: WIN_VISUALS[2],
     mobileImg: "/applications/wins-img-3.webp",
-    buttons: [{ label: "Coming Soon", href: "#" }],
+    buttons: [{ label: "DOWNLOAD CASE STUDY", href: "/case-studies/Industrial-Case-study.pdf" }],
   },
 ];
 
@@ -445,16 +445,23 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
           else visual = <VisualWearable img={mobileImg} key={`extra-${i}`} />;
 
           const fallbackButtons = CARDS[i]?.buttons || [];
-          const rawButtons =
+          const cmsButtons =
             Array.isArray(c?.buttons) && c.buttons.length > 0
               ? c.buttons
               : c?.cta_label
               ? [{ label: c.cta_label, href: c?.cta_href || "#" }]
               : fallbackButtons;
+          const isCmsComingSoonOnly =
+            cmsButtons.length > 0 &&
+            cmsButtons.every((b: any) => (b?.label ?? "").trim().toLowerCase() === "coming soon");
+          const rawButtons =
+            i === 2 && isCmsComingSoonOnly ? fallbackButtons : cmsButtons;
           const buttons = rawButtons.map((btn: any) => {
             const isCaseStudy = /case study/i.test(btn?.label || "");
+            const defaultPdf =
+              i === 2 ? "/case-studies/Industrial-Case-study.pdf" : "/case-studies/MAI-case-study.pdf";
             const href = isCaseStudy && (!btn?.href || btn?.href === "#")
-              ? "/case-studies/MAI-case-study.pdf"
+              ? defaultPdf
               : btn?.href || "#";
             return {
               ...btn,
