@@ -15,31 +15,31 @@ const TEXT_GRAY = "#52525B";
 const GREEN_DARK = "#3E8E1C";
 const BORDER_LIGHT = "rgba(20,20,20,0.12)";
 
-/** 6 sample FAQs — answers are sample copy; swap for final text when provided. */
+/** FAQs — final copy. Bracketed values in Q1 ([hotel or venue], [ride arrangements if confirmed]) are intentional placeholders pending details. */
 const FAQS = [
   {
-    q: "Is the Edge AI Wonder Room a booth at CES?",
-    a: "No — it's our private suite at The Venetian Las Vegas, separate from the show floor. Access is complimentary and by appointment only.",
+    q: "Where is the suite?",
+    a: "We're at [hotel or venue] in Las Vegas. Your confirmation includes the suite number, directions, and [ride arrangements if confirmed].",
   },
   {
-    q: "Where is the Wonder Room located?",
-    a: "Inside our private suite at The Venetian Las Vegas. The exact suite details are shared in your confirmation email.",
+    q: "Can I bring a teammate?",
+    a: "Yes. A booking covers up to three people.",
   },
   {
-    q: "Is there a cost to attend?",
-    a: "No. The 30-minute hands-on session is completely complimentary.",
+    q: "Do I need a laptop or an SDK?",
+    a: "The hands-on demo uses a smartphone and a NuraSense EVK. We'll have the setup ready.",
   },
   {
-    q: "How can I win a NuraSense Evaluation Kit?",
-    a: "Book a demo during CES 2027 and submit the booking form — every completed demo request is entered into the draw. Winners are notified after the show, subject to eligibility.",
+    q: "Can I bring my own model?",
+    a: "Yes, tell us after booking. We'll review your model and confirm what we can run at the session.",
   },
   {
-    q: "What if I'm not attending CES?",
-    a: "Select \"Not attending CES 2027\" in the booking form and our team will schedule a virtual demonstration at a time that works for you.",
+    q: "Will I receive an EVK?",
+    a: "Kits are allocated to eligible attending teams planning a product evaluation, subject to availability. We'll confirm your allocation separately.",
   },
   {
-    q: "Does submitting the form confirm my appointment?",
-    a: "No — your preferences are not confirmed bookings. We'll email you to confirm the exact date and time of your session.",
+    q: "Can I join remotely?",
+    a: "Can't make it to Las Vegas? Request a virtual demo and we'll follow up with available times.",
   },
 ];
 

@@ -7,7 +7,7 @@ import {
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
 
 /** Placeholder visual — swap for the coin-cell battery shot when available. */
-const FEATURE_IMAGE = "/electronica/hero-spg-board.jpg";
+const FEATURE_IMAGE = "/electronica/coin-cell-battery.jpg";
 
 /** NOTE: Eyebrow + card descriptions + image caption are SAMPLE text (source screenshot was illegible). */
 const EYEBROW = "AMBIENT SCIENTIFIC · GPX10 PRO";
@@ -131,7 +131,7 @@ export function ElectronicaEnergySection() {
             <div className="relative h-[560px] w-[600px] shrink-0 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
               <img
                 src={FEATURE_IMAGE}
-                alt="Coin-cell battery powering GPX10 Pro — placeholder visual"
+                alt="CR2032 coin-cell battery powering 3 months of continuous on-device AI"
                 className="pointer-events-none absolute inset-0 size-full object-cover"
                 loading="lazy"
                 decoding="async"
@@ -240,7 +240,7 @@ export function ElectronicaEnergySection() {
         <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
           <img
             src={FEATURE_IMAGE}
-            alt="Coin-cell battery powering GPX10 Pro — placeholder visual"
+            alt="CR2032 coin-cell battery powering 3 months of continuous on-device AI"
             className="pointer-events-none absolute inset-0 size-full object-cover"
             loading="lazy"
             decoding="async"

@@ -23,7 +23,8 @@ type Model = {
   title: string;
   modality: string; // tag 1
   type: string; // tag 2
-  img: string;
+  img: string; // static poster
+  video?: string; // lightweight WebM loop (GIF-sourced)
   desc: string;
   videoId?: string; // YouTube id for the demo popup
   comingSoon?: boolean;
@@ -36,6 +37,7 @@ const MODELS: Model[] = [
     modality: "motion",
     type: "in-house",
     img: "/model-zoo/fall-detection.webp",
+    video: "/electronica/models/fall-detection.webm",
     videoId: "9HM7szuyXOs",
     desc: "Detect falls and sudden posture changes from motion data for always-on safety monitoring and rapid incident detection.",
   },
@@ -44,6 +46,7 @@ const MODELS: Model[] = [
     modality: "motion",
     type: "in-house",
     img: "/model-zoo/gesture-glider.webp",
+    video: "/electronica/models/gesture-glider.webm",
     videoId: "6Pn0PM5een4",
     desc: "Control gameplay through natural wrist gestures, demonstrating responsive, real-time motion inference running entirely on-device.",
   },
@@ -52,6 +55,7 @@ const MODELS: Model[] = [
     modality: "audio",
     type: "in-house",
     img: "/model-zoo/voice-activity-detection.webp",
+    video: "/electronica/models/voice-activity.webm",
     videoId: "N7GbCh7WCMM",
     desc: "Detect when speech begins and transcribe spoken audio in real time for efficient, responsive voice applications.",
   },
@@ -60,6 +64,7 @@ const MODELS: Model[] = [
     modality: "audio",
     type: "in-house",
     img: "/model-zoo/glass-break-detection.webp",
+    video: "/electronica/models/glass-break.webm",
     videoId: "HV1rKxovOug",
     desc: "Detect the distinctive acoustic signature of breaking glass for continuous, low-power home and security monitoring.",
   },
@@ -68,15 +73,17 @@ const MODELS: Model[] = [
     modality: "motion",
     type: "in-house",
     img: "/model-zoo/daily-activity-recognition.webp",
+    video: "/electronica/models/daily-activity.webm",
     desc: "Classify everyday activities such as walking, sitting, standing, and movement patterns from continuous motion data.",
     comingSoon: true,
   },
   {
-    title: "Wake Word Detection",
+    title: "Speech Intent Detection",
     modality: "audio",
     type: "in-house",
     img: "/model-zoo/wake-word-detection.webp",
-    desc: "Detect a predefined wake phrase continuously at ultra-low power to activate downstream voice experiences only when needed.",
+    video: "/electronica/models/speech-intent.webm",
+    desc: "Understand user intent from natural speech in real time, entirely on-device. (sample description)",
     comingSoon: true,
   },
 ];
@@ -114,13 +121,27 @@ function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
       data-name="Article"
     >
       <div className="relative h-[259.161px] w-full shrink-0 overflow-clip">
-        <img
-          alt={model.title}
-          src={model.img}
-          className="pointer-events-none size-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
+        {model.video ? (
+          <video
+            className="pointer-events-none size-full object-cover"
+            src={model.video}
+            poster={model.img}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`${model.title} demo animation`}
+          />
+        ) : (
+          <img
+            alt={model.title}
+            src={model.img}
+            className="pointer-events-none size-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </div>
 
       <div className="flex w-full flex-col items-start gap-[12px]">

@@ -8,7 +8,7 @@ import {
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
 
 /** Placeholder visual — swap for the GPX10 Pro die/chip macro shot when available. */
-const CHIP_IMAGE = "/electronica/grinn-som-board.jpg";
+const CHIP_IMAGE = "/electronica/gpx10-pro-chip-render.jpg";
 
 /** NOTE: Eyebrow + image caption + two stat sublabels + disclaimer are SAMPLE text (source screenshot illegible). */
 const EYEBROW = "AMBIENT SCIENTIFIC · GPX10 PRO";
@@ -98,7 +98,7 @@ export function ElectronicaGpx10Section() {
             <div className="relative min-h-[420px] min-w-0 flex-1 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
               <img
                 src={CHIP_IMAGE}
-                alt="GPX10 Pro AI system-on-chip — placeholder visual"
+                alt="GPX10 Pro processor — illustrative render"
                 className="pointer-events-none absolute inset-0 size-full object-cover"
                 loading="lazy"
                 decoding="async"
@@ -116,7 +116,7 @@ export function ElectronicaGpx10Section() {
                 <span
                   className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.06em] text-white/80 not-italic`}
                 >
-                  GPX10 Pro silicon — production package
+                  GPX10 Pro — illustrative processor render
                 </span>
               </div>
             </div>
@@ -216,7 +216,7 @@ export function ElectronicaGpx10Section() {
         <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
           <img
             src={CHIP_IMAGE}
-            alt="GPX10 Pro AI system-on-chip — placeholder visual"
+            alt="GPX10 Pro processor — illustrative render"
             className="pointer-events-none absolute inset-0 size-full object-cover"
             loading="lazy"
             decoding="async"
@@ -233,7 +233,7 @@ export function ElectronicaGpx10Section() {
             <span
               className={`${interMedium.className} text-[10px] font-medium uppercase tracking-[0.06em] text-white/80 not-italic`}
             >
-              GPX10 Pro silicon — production package
+              GPX10 Pro — illustrative processor render
             </span>
           </div>
         </div>

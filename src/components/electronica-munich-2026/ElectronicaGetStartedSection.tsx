@@ -204,8 +204,8 @@ export function ElectronicaGetStartedSection() {
             {/* Right: Dark Media Card */}
             <div className="relative w-[564px] shrink-0 overflow-clip rounded-[16px] bg-[#0a0d0a]">
               <img
-                src="/electronica/nurasense-eval-kit-features.jpg"
-                alt="NuraSync app deploying a model to the NuraSense Evaluation Kit — placeholder visual"
+                src="/electronica/nurasync-evk-coin-cell.jpg"
+                alt="NuraSync app running Application Forge, deploying a model to the NuraSense Evaluation Kit"
                 className="pointer-events-none absolute inset-0 size-full object-cover opacity-80"
                 loading="lazy"
                 decoding="async"
@@ -444,8 +444,8 @@ export function ElectronicaGetStartedSection() {
         {/* Dark Media Card */}
         <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[16px] bg-[#0a0d0a]">
           <img
-            src="/electronica/nurasense-eval-kit-features.jpg"
-            alt="NuraSync app deploying a model to the NuraSense Evaluation Kit — placeholder visual"
+            src="/electronica/nurasync-evk-coin-cell.jpg"
+            alt="NuraSync app running Application Forge, deploying a model to the NuraSense Evaluation Kit"
             className="pointer-events-none absolute inset-0 size-full object-cover opacity-80"
             loading="lazy"
             decoding="async"
