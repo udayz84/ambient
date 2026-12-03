@@ -28,7 +28,7 @@ export function ElectronicaMunich2026({ winsData }: { winsData?: any }) {
       {/* Section 6: Case Studies — same section as the homepage */}
       <div id="case-studies" className="scroll-mt-[90px]">
         <div id="casestudies" className="scroll-mt-[90px]" />
-        <ApplicationsPageWins data={winsData} />
+        <ApplicationsPageWins data={winsData} disableFade />
       </div>
       {/* Section 7: Get Started (light) — 15 minutes + Model Zoo highlight */}
       <ElectronicaGetStartedSection />

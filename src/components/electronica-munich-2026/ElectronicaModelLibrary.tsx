@@ -4,7 +4,6 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { dmMono, gilroyMedium, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
-import { getFadeInClass, useFadeIn } from "../shared/useFadeIn";
 import { TagBadge } from "../hero/TagBadge";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import {
@@ -109,11 +108,9 @@ function Tag({ label, width }: { label: string; width: number }) {
 
 /** Figma 5131:9722 — model card. */
 function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
-  const { fadeRef, isVisible } = useFadeIn<HTMLElement>();
   return (
     <article
-      ref={fadeRef}
-      className={`relative flex snap-center shrink-0 w-[280px] h-auto flex-col items-center gap-[20px] overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(255,255,255,0.04)] px-[12px] pt-[12px] pb-[24px] transition-colors duration-300 hover:border-[#a8ed90] hover:bg-[rgba(68,120,7,0.2)] min-[1024px]:w-full min-[1024px]:shrink ${getFadeInClass(isVisible)}`}
+      className={`relative flex snap-center shrink-0 w-[280px] h-auto flex-col items-center gap-[20px] overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(255,255,255,0.04)] px-[12px] pt-[12px] pb-[24px] transition-colors duration-300 hover:border-[#a8ed90] hover:bg-[rgba(68,120,7,0.2)] min-[1024px]:w-full min-[1024px]:shrink`}
       data-name="Article"
     >
       <div className="relative h-[259.161px] w-full shrink-0 overflow-clip">

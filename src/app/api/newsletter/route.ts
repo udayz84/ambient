@@ -70,7 +70,7 @@ const FORM_NAME_MAP: Record<string, string> = {
   "upcoming-waitlist": "Waitlist Signup",
   "upcoming-hardware-design": "Hardware Design Updates Request",
   "upcoming-electronica": "Electronica 2026 Updates Request",
-  "electronica-evalkit": "Electronica Wonder Room Demo Request",
+  "electronica-evalkit": "CES 2027 Lead",
   "product-brief": "Product Brief Request",
   "resource-download": "Resource Download",
   "case-study": "Case Study Download",
@@ -92,6 +92,7 @@ export async function POST(req: Request): Promise<Response> {
   const company = String(body.company ?? "").trim() || undefined;
   const phone = String(body.phone ?? "").trim() || undefined;
   const details = String(body.details ?? "").trim() || undefined;
+  const visitDate = String(body.visitDate ?? "").trim() || undefined;
   const product = String(body.product ?? "").trim() || undefined;
   const variant = String(body.variant ?? "").trim() || undefined;
   const customTags = Array.isArray(body.tags)
@@ -119,6 +120,7 @@ export async function POST(req: Request): Promise<Response> {
     ...(phone ? [{ label: "Phone", value: phone }] : []),
     ...(product ? [{ label: "Product / Module", value: product }] : []),
     ...(variant && variant !== product ? [{ label: "Module Variant", value: variant }] : []),
+    ...(visitDate ? [{ label: "Preferred Visit Date", value: visitDate }] : []),
     ...(details ? [{ label: "Details", value: details }] : []),
   ];
 
@@ -163,6 +165,7 @@ export async function POST(req: Request): Promise<Response> {
               details: [
                 product ? `Product: ${product}` : "",
                 variant && variant !== product ? `Variant: ${variant}` : "",
+                visitDate ? `Preferred visit date: ${visitDate}` : "",
                 details ? `Details: ${details}` : "",
               ].filter(Boolean).join(" | ") || undefined,
               tags: customTags ?? ["electronica-2026"],

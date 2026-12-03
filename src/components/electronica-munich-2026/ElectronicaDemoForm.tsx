@@ -99,12 +99,9 @@ export function ElectronicaDemoForm({
     try {
       const details = isVirtual
         ? "Not attending CES 2027 | Virtual demo requested"
-        : [
-            visitDate ? `Preferred visit date: ${visitDate}` : "",
-            timeSlot ? `Preferred time slot: ${timeSlot}` : "",
-          ]
+        : [timeSlot ? `Preferred time slot: ${timeSlot}` : ""]
             .filter(Boolean)
-            .join(" | ");
+            .join(" | ") || undefined;
 
       const res = await fetch("/api/newsletter", {
         method: "POST",
@@ -114,6 +111,7 @@ export function ElectronicaDemoForm({
           formKey: "electronica-evalkit",
           firstName: firstName || undefined,
           lastName: lastName || undefined,
+          visitDate: !isVirtual && visitDate ? visitDate : undefined,
           details: details || undefined,
           tags: isVirtual
             ? ["electronica-2026", "electronica-evalkit", "virtual-demo"]

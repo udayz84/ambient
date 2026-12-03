@@ -59,13 +59,13 @@ type WinCardProps = {
   onCaseStudyClick?: (href?: string) => void;
 };
 
-function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseStudyClick }: WinCardProps & { muted?: boolean }) {
+function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseStudyClick, disableFade }: WinCardProps & { muted?: boolean; disableFade?: boolean }) {
   const { fadeRef, isVisible } = useFadeIn();
 
   return (
     <div
       ref={fadeRef}
-      className={`relative h-[640px] w-[426px] shrink-0 overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-black ${getFadeInClass(isVisible)}`}
+      className={`relative h-[640px] w-[426px] shrink-0 overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-black ${disableFade ? "opacity-100 translate-y-0" : getFadeInClass(isVisible)}`}
       data-name="Container"
     >
       {visual}
@@ -217,6 +217,7 @@ function WinCardMobile({
   buttons,
   muted,
   onCaseStudyClick,
+  disableFade,
 }: {
   label: string;
   stat: string;
@@ -226,13 +227,14 @@ function WinCardMobile({
   buttons?: any[];
   muted?: boolean;
   onCaseStudyClick?: (href?: string) => void;
+  disableFade?: boolean;
 }) {
   const { fadeRef, isVisible } = useFadeIn();
 
   return (
     <div
       ref={fadeRef}
-      className={`relative h-[580px] w-full max-w-[355px] shrink-0 overflow-clip border-[0.417px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(0,0,0,0.5)] ${getFadeInClass(isVisible)}`}
+      className={`relative h-[580px] w-full max-w-[355px] shrink-0 overflow-clip border-[0.417px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(0,0,0,0.5)] ${disableFade ? "opacity-100 translate-y-0" : getFadeInClass(isVisible)}`}
       data-name="Container"
     >
       {/* Background image */}
@@ -397,7 +399,7 @@ const CARDS = [
   },
 ];
 
-export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
+export function ApplicationsPageWins({ data, disableFade }: { data?: any; slug?: string; disableFade?: boolean }) {
   const [caseStudyOpen, setCaseStudyOpen] = useState(false);
   const [pdfUrl, setPdfUrl] = useState("/case-studies/MAI-case-study.pdf");
   const [pdfName, setPdfName] = useState("MAI-case-study.pdf");
@@ -528,6 +530,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                 body={card.body || body}
                 muted={(card.buttons ?? []).some((b: any) => (b.label ?? "").trim().toLowerCase() === "coming soon")}
                 onCaseStudyClick={(href) => openCaseStudy(href)}
+                disableFade={disableFade}
               />
               {card.buttons && card.buttons.length > 0 && (
                 <div className="flex flex-col gap-[8px] items-center">
@@ -653,6 +656,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                 body={card.body || body}
                 muted={(card.buttons ?? []).some((b: any) => (b.label ?? "").trim().toLowerCase() === "coming soon")}
                 onCaseStudyClick={(href) => openCaseStudy(href)}
+                disableFade={disableFade}
               />
               {card.buttons && card.buttons.length > 0 && (
                 <div className="flex flex-col gap-[8px] items-center w-full px-[8px]">
