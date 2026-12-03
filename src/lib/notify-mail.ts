@@ -139,10 +139,15 @@ export async function sendSubmissionMail(options: {
   replyTo?: string;
   attachments?: MailAttachment[];
   meta?: MailField[];
+  /** Per-form recipient override. When set, replaces the default recipients for this submission only. */
+  to?: string[];
 }): Promise<void> {
   const { formName, fields, replyTo, attachments, meta = [] } = options;
 
-  const { to: toList, cc: ccList } = await resolveRecipients();
+  const { to: toList, cc: ccList } =
+    options.to && options.to.length > 0
+      ? { to: dedupeEmails(options.to), cc: [] }
+      : await resolveRecipients();
   const to = toList.join(", ");
 
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {

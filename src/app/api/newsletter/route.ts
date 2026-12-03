@@ -70,6 +70,7 @@ const FORM_NAME_MAP: Record<string, string> = {
   "upcoming-waitlist": "Waitlist Signup",
   "upcoming-hardware-design": "Hardware Design Updates Request",
   "upcoming-electronica": "Electronica 2026 Updates Request",
+  "electronica-evalkit": "Electronica Wonder Room Demo Request",
   "product-brief": "Product Brief Request",
   "resource-download": "Resource Download",
   "case-study": "Case Study Download",
@@ -126,6 +127,8 @@ export async function POST(req: Request): Promise<Response> {
       formName: FORM_NAME_MAP[formKey] ?? formKey,
       fields,
       replyTo: email,
+      // Electronica Wonder Room demo requests go straight to the event inbox for now.
+      ...(formKey === "electronica-evalkit" ? { to: ["udayznanam@gmail.com"] } : {}),
     }).catch((err) => {
       console.error("[newsletter-mail] error:", err);
     });
