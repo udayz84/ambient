@@ -51,6 +51,18 @@ export default async function NewsListingPage() {
     data = null;
   }
 
+  // Fallback for Strapi instances that do not yet have the `hero.slides` schema
+  if (!data?.hero) {
+    try {
+      const legacy = await getSingleType<any>("news-listing-page", ["hero"]);
+      if (legacy?.hero) {
+        data = { ...(data || {}), hero: legacy.hero };
+      }
+    } catch {
+      // Ignore if legacy hero fallback also fails
+    }
+  }
+
   try {
     articles = await getCollection<any>(
       "articles",
