@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { mediaUrl } from "@/lib/strapi";
+import { mediaUrl, type StrapiMedia } from "@/lib/strapi";
 import { gilroyMedium, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import { WhiteTag } from "./WhiteTag";
@@ -12,35 +12,56 @@ import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 
 const FALLBACK_HERO_IMAGE = "/news-listing/hero-bg.webp";
 
+type NewsHeroSlide = {
+  tag?: { text?: string } | string | null;
+  title?: string | null;
+  subtitle?: string | null;
+  cta_label?: string | null;
+  cta_href?: string | null;
+  background_image?: StrapiMedia;
+  alt?: string | null;
+};
+
 type NewsListingHeroProps = {
-  data?: any;
+  data?: (NewsHeroSlide & { slides?: NewsHeroSlide[] | null }) | null;
 };
 
 export function NewsListingHero({ data }: NewsListingHeroProps = {}) {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 
-  // Fallback to array with single slide if `data.slides` doesn't exist yet
-  const rawSlides = Array.isArray(data?.slides) && data.slides.length > 0 
-    ? data.slides 
-    : (data ? [data] : []);
+  // Top-level hero fields form the first slide (when populated), followed by any entries in `data.slides`.
+  const hasTopLevelSlide = Boolean(
+    data &&
+      (data.title ||
+        data.subtitle ||
+        data.tag ||
+        data.cta_label ||
+        data.background_image)
+  );
+  const extraSlides: NewsHeroSlide[] = Array.isArray(data?.slides) ? data.slides : [];
+  const slides: NewsHeroSlide[] = [
+    ...(hasTopLevelSlide && data ? [data] : []),
+    ...extraSlides,
+  ];
 
-  // Ensure there are at least 3 slides if only 1 is provided, so it is scrollable
-  const slides = rawSlides.length === 1 
-    ? [rawSlides[0], rawSlides[0], rawSlides[0]]
-    : rawSlides;
-
-  const currentSlide = slides[currentSlideIndex] || {};
+  const safeIndex = slides.length > 0 ? Math.min(currentSlideIndex, slides.length - 1) : 0;
+  const currentSlide: NewsHeroSlide = slides[safeIndex] || {};
 
   // Main banner uses currentSlide
-  const mainBackgroundImage = mediaUrl(currentSlide?.background_image) || FALLBACK_HERO_IMAGE;
-  const tagText = (currentSlide?.tag?.text as string) || (currentSlide?.tag as string) || "";
-  const title = (currentSlide?.title as string) || "";
-  const subtitle = (currentSlide?.subtitle as string) || "";
-  const ctaLabel = (currentSlide?.cta_label as string) || "";  
-  // Dynamic pagination text (e.g. 01/03)
-  const paginationText = slides.length > 0 
-    ? `0${currentSlideIndex + 1}/0${slides.length}` 
-    : "01/01";
+  const mainBackgroundImage = mediaUrl(currentSlide.background_image) || FALLBACK_HERO_IMAGE;
+  const tagText =
+    typeof currentSlide.tag === "string"
+      ? currentSlide.tag
+      : currentSlide.tag?.text || "";
+  const title = currentSlide.title || "";
+  const subtitle = currentSlide.subtitle || "";
+  const ctaLabel = currentSlide.cta_label || "";
+  const ctaHref = currentSlide.cta_href || "#";
+  // Dynamic pagination text based on actual slide count (e.g. 01/01, 01/02, 01/03)
+  const paginationText =
+    slides.length > 0
+      ? `${String(safeIndex + 1).padStart(2, "0")}/${String(slides.length).padStart(2, "0")}`
+      : "00/00";
 
   const handlePrev = () => {
     setCurrentSlideIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -114,28 +135,28 @@ export function NewsListingHero({ data }: NewsListingHeroProps = {}) {
                 {subtitle}
               </p>
             </div>
-            <GreenCta label={ctaLabel} nodeId="2653:697" />
+            <GreenCta label={ctaLabel} href={ctaHref} nodeId="2653:697" />
           </div>
 
           {/* Slider controls */}
           <div className="absolute right-[106px] bottom-[24px] z-10 flex items-center gap-[12px]">
-            <button 
+            <button
               onClick={handlePrev}
               className="relative flex h-[48px] w-[48px] items-center justify-center border border-white/30 bg-white/10 transition-colors hover:bg-white/20"
               aria-label="Previous slide"
             >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
               <Corners />
             </button>
             <span className={`${interRegular.className} text-[14px] leading-[18px] font-normal text-[#D2D2D2] min-[1024px]:text-[16px] min-[1024px]:leading-[24px]`}>
               {paginationText}
             </span>
-            <button 
+            <button
               onClick={handleNext}
               className="relative flex h-[48px] w-[48px] items-center justify-center border border-white/30 bg-white/10 transition-colors hover:bg-white/20"
               aria-label="Next slide"
             >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
               <Corners />
             </button>
           </div>
@@ -182,6 +203,7 @@ export function NewsListingHero({ data }: NewsListingHeroProps = {}) {
             </p>
             <GreenCta
               label={ctaLabel}
+              href={ctaHref}
               widthClass="w-full"
               textSizeClass="text-[14px]"
             />
@@ -193,23 +215,23 @@ export function NewsListingHero({ data }: NewsListingHeroProps = {}) {
           <div className="flex justify-end">
             {/* Slider controls */}
             <div className="flex items-center gap-[12px] w-fit">
-              <button 
+              <button
                 onClick={handlePrev}
                 className="relative flex h-[40px] w-[40px] items-center justify-center border border-white/30 bg-white/10 transition-colors hover:bg-white/20"
                 aria-label="Previous slide"
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
                 <Corners />
               </button>
               <span className={`${interRegular.className} text-[13px] leading-[18px] font-normal text-[#D2D2D2]`}>
                 {paginationText}
               </span>
-              <button 
+              <button
                 onClick={handleNext}
                 className="relative flex h-[40px] w-[40px] items-center justify-center border border-white/30 bg-white/10 transition-colors hover:bg-white/20"
                 aria-label="Next slide"
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                 <Corners />
               </button>
             </div>

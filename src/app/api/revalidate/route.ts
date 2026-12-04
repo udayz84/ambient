@@ -38,6 +38,7 @@ import { STRAPI_CACHE_TAG } from "@/lib/strapi";
 const MODEL_TO_LIST_PATH: Record<string, string> = {
   articles: "/news-listing",
   article: "/news-listing",
+  "news-listing-page": "/news-listing",
   jobs: "/careers",
   job: "/careers",
   "application-pages": "/applications",

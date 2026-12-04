@@ -1725,8 +1725,29 @@ export interface NewsHero extends Struct.ComponentSchema {
     background_image: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
+    cta_href: Schema.Attribute.String;
     cta_label: Schema.Attribute.String;
     pagination_text: Schema.Attribute.String;
+    slides: Schema.Attribute.Component<'news.hero-slide', true>;
+    subtitle: Schema.Attribute.Text;
+    tag: Schema.Attribute.Component<'shared.tag', false>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface NewsHeroSlide extends Struct.ComponentSchema {
+  collectionName: 'components_news_hero_slides';
+  info: {
+    description: 'Slide item for news listing hero carousel';
+    displayName: 'Hero Slide';
+  };
+  attributes: {
+    alt: Schema.Attribute.String;
+    background_image: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    cta_href: Schema.Attribute.String;
+    cta_label: Schema.Attribute.String;
     subtitle: Schema.Attribute.Text;
     tag: Schema.Attribute.Component<'shared.tag', false>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -3699,6 +3720,7 @@ declare module '@strapi/strapi' {
       'news.filter-pill': NewsFilterPill;
       'news.grid': NewsGrid;
       'news.hero': NewsHero;
+      'news.hero-slide': NewsHeroSlide;
       'news.press-kit': NewsPressKit;
       'news.press-menu': NewsPressMenu;
       'partners.become': PartnersBecome;

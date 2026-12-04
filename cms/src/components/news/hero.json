@@ -12,8 +12,7 @@
       "component": "shared.tag"
     },
     "title": {
-      "type": "string",
-      "required": true
+      "type": "string"
     },
     "subtitle": {
       "type": "text"
@@ -23,6 +22,14 @@
     },
     "cta_label": {
       "type": "string"
+    },
+    "cta_href": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "news.hero-slide"
     },
     "background_image": {
       "type": "media",

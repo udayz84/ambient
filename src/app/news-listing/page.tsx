@@ -34,7 +34,11 @@ export default async function NewsListingPage() {
   let articles: any[] = [];
   try {
     data = await getSingleType<any>("news-listing-page", [
-      "hero",
+      {
+        section: "hero",
+        fields: ["tag", "background_image"],
+        nested: ["slides"],
+      },
       "press_kit",
       {
         section: "grid",

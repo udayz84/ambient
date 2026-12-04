@@ -124,12 +124,20 @@ function NewsFilterBar({
 }) {
   const currentIndex = pills.findIndex((p) => p.id === activeId);
   const navRef = useRef<HTMLElement>(null);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
     const raf = requestAnimationFrame(() => {
-      const activeEl = navRef.current?.querySelector('[data-active="true"]');
-      if (activeEl) {
-        activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      const nav = navRef.current;
+      const activeEl = nav?.querySelector('[data-active="true"]') as HTMLElement | null;
+      if (nav && activeEl) {
+        const targetLeft =
+          activeEl.offsetLeft - nav.clientWidth / 2 + activeEl.clientWidth / 2;
+        nav.scrollTo({ left: targetLeft, behavior: "smooth" });
       }
     });
     return () => cancelAnimationFrame(raf);
@@ -157,9 +165,8 @@ function NewsFilterBar({
             <button
               type="button"
               data-active={isActive}
-              onClick={(e) => {
+              onClick={() => {
                 onSelect(pill.id);
-                e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
               }}
               className={`${interRegular.className} snap-center relative flex h-[52px] shrink-0 cursor-pointer items-center justify-center px-[20px] text-[16px] leading-[24px] font-normal whitespace-nowrap not-italic transition-colors ${
                 isActive ? "text-[#0e1a0e]" : "text-[#666] hover:text-white"
