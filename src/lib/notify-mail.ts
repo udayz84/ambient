@@ -142,6 +142,11 @@ export const FORM_RECIPIENT_MAP: Record<string, string[]> = {
     "saharsh@ambientscientific.ai",
     "abdur@ambientscientific.ai",
   ],
+  "electronica-evalkit": [
+    "saharsh@ambientscientific.ai",
+    "abdur@ambientscientific.ai",
+    "rchowdhury@ambientscientific.ai",
+  ],
 };
 
 export type MailAttachment = {

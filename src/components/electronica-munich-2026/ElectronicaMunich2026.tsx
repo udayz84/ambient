@@ -1,42 +1,38 @@
-"use client";
-
+import { ApplicationsPageWins } from "@/components/applications-page/ApplicationsPageWins";
 import { TabletScaleInit } from "@/components/shared/TabletScaleInit";
 import { ElectronicaHero } from "./ElectronicaHero";
-import { ElectronicaWhatChanges } from "./ElectronicaWhatChanges";
-import { ElectronicaProof } from "./ElectronicaProof";
-import { ElectronicaWhatCouldYouBuild } from "./ElectronicaWhatCouldYouBuild";
-import { ElectronicaWaysToBuild } from "./ElectronicaWaysToBuild";
-import { ElectronicaCenterEcosystem } from "./ElectronicaCenterEcosystem";
-import { ElectronicaMeetInPerson } from "./ElectronicaMeetInPerson";
-import { ElectronicaGiveaway } from "./ElectronicaGiveaway";
-import { ElectronicaStayUpdated } from "./ElectronicaStayUpdated";
-// import { ElectronicaClose } from "./ElectronicaClose";
+import { ElectronicaModelLibrary } from "./ElectronicaModelLibrary";
+import { ElectronicaEnergySection } from "./ElectronicaEnergySection";
+import { ElectronicaGpx10Section } from "./ElectronicaGpx10Section";
+import { ElectronicaGetStartedSection } from "./ElectronicaGetStartedSection";
+import { ElectronicaClosingCtaSection } from "./ElectronicaClosingCtaSection";
+import { ElectronicaFaqSection } from "./ElectronicaFaqSection";
 
-export function ElectronicaMunich2026() {
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+export function ElectronicaMunich2026({ winsData }: { winsData?: any }) {
   return (
     <main className="flex min-h-screen w-full flex-col overflow-x-clip bg-black text-white">
       <TabletScaleInit />
-      {/* Section 1: Hero */}
-      <div id="electronica-hero" className="scroll-mt-[90px]"><ElectronicaHero /></div>
-      {/* Section 2: Put GPX10 Pro on Your Bench (Giveaway & Lead Capture) */}
-      <div id="eval-kit-form">
-        <ElectronicaGiveaway />
+      {/* Section 1: Hero — Edge AI Wonder Room (Book a Demo + EVK Giveaway) */}
+      <ElectronicaHero />
+      {/* Section 2: Model Library — "Six experiences. More reasons to rethink AI." */}
+      <ElectronicaModelLibrary />
+      {/* Section 3: Micropower — "It's how little energy it takes to do it." */}
+      <ElectronicaEnergySection />
+      {/* Section 4: GPX10 Pro — "Extraordinary intelligence. Remarkably little silicon." */}
+      <ElectronicaGpx10Section />
+      {/* Section 5: Case Studies — same section as the homepage */}
+      <div id="case-studies" className="scroll-mt-[90px]">
+        <div id="casestudies" className="scroll-mt-[90px]" />
+        <ApplicationsPageWins data={winsData} />
       </div>
-      {/* Section 3: What GPX Changes */}
-      <ElectronicaWhatChanges />
-      {/* Section 4: Proof / Case Studies */}
-      <ElectronicaProof />
-      {/* Section 5: What Could You Build? */}
-      <ElectronicaWhatCouldYouBuild />
-      {/* Section 6: The Ambient Ecosystem */}
-      <div id="electronica-ways-to-build" className="scroll-mt-[90px]"><ElectronicaWaysToBuild /></div>
-      <ElectronicaCenterEcosystem />
-      {/* Section 7: Electronica 2026 */}
-      <div id="electronica-meet-in-person" className="scroll-mt-[90px]"><ElectronicaMeetInPerson /></div>
-      <div id="electronica-stay-updated" className="scroll-mt-[90px]"><ElectronicaStayUpdated /></div>
-      {/* Section 8: Close (hidden per request) */}
-      {/* <ElectronicaClose /> */}
+      {/* Section 7: Get Started (light) — 15 minutes + Model Zoo highlight */}
+      <ElectronicaGetStartedSection />
+      {/* Section 8: Closing CTA — "You've seen what's possible." + demo form */}
+      <ElectronicaClosingCtaSection />
+      {/* Section 9: FAQ (light) — Before you visit */}
+      <ElectronicaFaqSection />
     </main>
   );
 }
-

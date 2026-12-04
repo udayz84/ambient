@@ -74,6 +74,7 @@ const FORM_NAME_MAP: Record<string, string> = {
   "upcoming-waitlist": "Waitlist Signup",
   "upcoming-hardware-design": "Hardware Design Updates Request",
   "upcoming-electronica": "Electronica 2026 Updates Request",
+  "electronica-evalkit": "CES 2027 Lead",
   "upcoming-model-zoo": "Model Zoo Access Request",
   "product-brief": "Product Brief / Document Download",
   "resource-download": "Resources Page — Resource Download",
@@ -114,6 +115,7 @@ export async function POST(req: Request): Promise<Response> {
   const company = String(body.company ?? "").trim() || undefined;
   const phone = String(body.phone ?? "").trim() || undefined;
   const details = String(body.details ?? "").trim() || undefined;
+  const visitDate = String(body.visitDate ?? "").trim() || undefined;
   const product = String(body.product ?? "").trim() || undefined;
   const variant = String(body.variant ?? "").trim() || undefined;
   const resourceTitle = String(body.resourceTitle ?? "").trim() || undefined;
@@ -161,6 +163,7 @@ export async function POST(req: Request): Promise<Response> {
     ...(phone ? [{ label: "Phone", value: phone }] : []),
     ...(product ? [{ label: "Product / Module", value: product }] : []),
     ...(variant && variant !== product ? [{ label: "Module Variant", value: variant }] : []),
+    ...(visitDate ? [{ label: "Preferred Visit Date", value: visitDate }] : []),
     ...(resourceTitle ? [{ label: "Resource / Title", value: resourceTitle }] : []),
     ...(documentName && documentName !== resourceTitle ? [{ label: "Document File", value: documentName }] : []),
     ...(formTitle && formTitle !== resourceTitle ? [{ label: "Popup Form Title", value: formTitle }] : []),
