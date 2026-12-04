@@ -12,6 +12,7 @@ import {
 } from "@/components/products-page/products-data";
 import { GreenCtaCorners } from "@/components/shared/GreenCtaCorners";
 import type { DemoFormMode } from "./ElectronicaHero";
+import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 const VIRTUAL_OPTION = "Not attending CES 2027";
 
@@ -135,7 +136,7 @@ export function ElectronicaDemoForm({
   };
 
   return (
-    <div className="relative rounded-[16px] border border-[#53d824]/40 bg-[#0a0d0a] p-[28px] shadow-[0_0_35px_rgba(83,216,36,0.06)]">
+    <div className="relative rounded-[16px] border border-[#53d824]/40 bg-[#0a0d0a] p-[20px] shadow-[0_0_35px_rgba(83,216,36,0.06)] min-[600px]:p-[28px]">
       {isSubmitted ? (
         <div className="flex flex-col items-center justify-center py-[56px] text-center">
           <div className="mb-[16px] flex size-[52px] items-center justify-center rounded-full border border-[#53d824] bg-[#53d824]/10 text-[#53d824]">
@@ -168,11 +169,7 @@ export function ElectronicaDemoForm({
       ) : (
         <>
           {/* Card Eyebrow */}
-          <span
-            className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-          >
-            Edge AI Wonder Room · CES 2027
-          </span>
+          <ElectronicaEyebrow label="Edge AI Wonder Room · CES 2027" />
 
           {/* Card Title */}
           <h2
@@ -187,7 +184,7 @@ export function ElectronicaDemoForm({
 
           <form onSubmit={handleSubmit} noValidate={false} className="mt-[22px] flex flex-col">
             {/* First / Last Name Row */}
-            <div className="flex gap-[12px]">
+            <div className="flex flex-col gap-[16px] min-[600px]:flex-row min-[600px]:gap-[12px]">
               <div className="flex min-w-0 flex-1 flex-col">
                 <label htmlFor="evk-first-name" className={labelClasses}>
                   First name <span className="text-white/70">*</span>

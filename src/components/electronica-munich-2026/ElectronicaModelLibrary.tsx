@@ -356,7 +356,7 @@ export function ElectronicaModelLibrary() {
   return (
     <section
       className="relative mt-[60px] w-full overflow-x-clip bg-black"
-      aria-label="Six experiences. More reasons to rethink AI."
+      aria-label="Six Edge AI demos. Ready for you to experience."
     >
       {/* DESKTOP & TABLET (>=600px) */}
       <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
@@ -369,18 +369,18 @@ export function ElectronicaModelLibrary() {
                 className={`${gilroyMedium.className} bg-clip-text text-center text-[46px] leading-[49px] font-medium text-transparent not-italic`}
                 style={{ backgroundImage: TITLE_GRADIENT, WebkitBackgroundClip: "text", backgroundClip: "text" }}
               >
-                <span className="whitespace-nowrap">Six experiences.</span>
+                <span className="whitespace-nowrap">Six Edge AI demos.</span>
                 <br />
                 <span
                   className="whitespace-nowrap text-[#53d824]"
                   style={{ WebkitTextFillColor: "#53d824" }}
                 >
-                  More reasons to rethink AI.
+                  Ready for you to experience.
                 </span>
               </h2>
               <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
             </div>
-            <p className={`${interRegular.className} w-full max-w-[800px] text-center text-[16px] leading-[24px] font-normal text-[#f0f0f0] opacity-65 not-italic [word-break:break-word]`}>
+            <p className={`${interRegular.className} w-full max-w-[800px] text-center text-[20px] leading-[30px] font-normal text-[#f0f0f0] opacity-65 not-italic [word-break:break-word]`}>
               Explore open-source and Ambient-built models across Audio, Vision, and Motion.
             </p>
           </div>
@@ -453,18 +453,18 @@ export function ElectronicaModelLibrary() {
               className={`${gilroyMedium.className} bg-clip-text text-center text-[36px] leading-[36px] font-medium text-transparent not-italic`}
               style={{ backgroundImage: TITLE_GRADIENT, WebkitBackgroundClip: "text", backgroundClip: "text" }}
             >
-              Six experiences.
+              Six Edge AI demos.
               <br />
               <span
                 className="text-[#53d824]"
                 style={{ WebkitTextFillColor: "#53d824" }}
               >
-                More reasons to rethink AI.
+                Ready for you to experience.
               </span>
             </h2>
             <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
           </div>
-          <p className={`${interRegular.className} w-full max-w-[800px] text-center text-[14px] leading-[21px] font-normal text-[#f0f0f0] opacity-65 not-italic [word-break:break-word]`}>
+          <p className={`${interRegular.className} w-full max-w-[800px] text-center text-[16px] leading-[24px] font-normal text-[#f0f0f0] opacity-65 not-italic [word-break:break-word]`}>
             Explore open-source and Ambient-built models across Audio, Vision, and Motion.
           </p>
         </div>
@@ -489,7 +489,7 @@ export function ElectronicaModelLibrary() {
               </div>
               <button
                 type="button"
-                className={`${interRegular.className} relative h-[48px] w-[158px] shrink-0 bg-white text-[14px] leading-[21px] font-normal whitespace-nowrap text-[#121212] not-italic shadow-[inset_0px_1px_18px_0px_rgba(45,45,45,0.6)]`}
+                className={`${interRegular.className} relative h-[48px] w-[100px] shrink-0 bg-white text-[14px] leading-[21px] font-normal whitespace-nowrap text-[#121212] not-italic shadow-[inset_0px_1px_18px_0px_rgba(45,45,45,0.6)] min-[600px]:w-[158px]`}
               >
                 Search
               </button>

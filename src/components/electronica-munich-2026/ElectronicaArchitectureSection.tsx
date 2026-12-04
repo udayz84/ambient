@@ -4,6 +4,7 @@ import {
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** NOTE: Eyebrow + pillar card descriptions + spec values marked sample are SAMPLE text (source screenshot illegible). */
 const EYEBROW = "A NEW FOUNDATION FOR AI";
@@ -46,18 +47,8 @@ export function ElectronicaArchitectureSection() {
           <div className="flex w-full flex-row items-stretch gap-[16px]">
             {/* ------------------------------ Left: Copy ------------------------------ */}
             <div className="flex min-w-0 flex-1 flex-col items-start">
-              {/* Eyebrow: Dash + Label (sample text) */}
-              <div className="flex items-center gap-[14px]">
-                <span
-                  aria-hidden="true"
-                  className="h-[2px] w-[36px] bg-[#53d824]"
-                />
-                <span
-                  className={`${interMedium.className} text-[12px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-                >
-                  {EYEBROW}
-                </span>
-              </div>
+              {/* Eyebrow */}
+              <ElectronicaEyebrow label={EYEBROW} />
 
               {/* Title */}
               <h2
@@ -144,14 +135,7 @@ export function ElectronicaArchitectureSection() {
           ========================================================================= */}
       <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden">
         {/* Eyebrow */}
-        <div className="flex items-center gap-[12px]">
-          <span aria-hidden="true" className="h-[2px] w-[28px] bg-[#53d824]" />
-          <span
-            className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-          >
-            {EYEBROW}
-          </span>
-        </div>
+        <ElectronicaEyebrow label={EYEBROW} />
 
         {/* Title */}
         <h2
