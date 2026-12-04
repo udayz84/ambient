@@ -390,7 +390,7 @@ const CARDS = [
     body: "A pendant that watches over you, running fall detection and SOS voice recognition continuously, on-device, for 90 days on a single charge. No phone to carry, no cloud to depend on. Protection that never goes dark.",
     visual: WIN_VISUALS[0],
     mobileImg: "/applications/wins-img-1.webp",
-    buttons: [{ label: "Coming Soon", href: "#" }],
+    buttons: [{ label: "DOWNLOAD CASE STUDY", href: "/case-studies/Safety-Case-study.pdf" }],
   },
   {
     label: "The Women’s-Health Win",
@@ -455,11 +455,15 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
             cmsButtons.length > 0 &&
             cmsButtons.every((b: any) => (b?.label ?? "").trim().toLowerCase() === "coming soon");
           const rawButtons =
-            i === 2 && isCmsComingSoonOnly ? fallbackButtons : cmsButtons;
+            (i === 0 || i === 2) && isCmsComingSoonOnly ? fallbackButtons : cmsButtons;
           const buttons = rawButtons.map((btn: any) => {
             const isCaseStudy = /case study/i.test(btn?.label || "");
             const defaultPdf =
-              i === 2 ? "/case-studies/Industrial-Case-study.pdf" : "/case-studies/MAI-case-study.pdf";
+              i === 0
+                ? "/case-studies/Safety-Case-study.pdf"
+                : i === 2
+                ? "/case-studies/Industrial-Case-study.pdf"
+                : "/case-studies/MAI-case-study.pdf";
             const href = isCaseStudy && (!btn?.href || btn?.href === "#")
               ? defaultPdf
               : btn?.href || "#";

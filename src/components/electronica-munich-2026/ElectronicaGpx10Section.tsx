@@ -11,17 +11,7 @@ import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 /** Placeholder visual — swap for the GPX10 Pro die/chip macro shot when available. */
 const CHIP_IMAGE = "/electronica/gpx10-pro-chip-render.jpg";
 
-/** NOTE: Eyebrow + image caption + two stat sublabels + disclaimer are SAMPLE text (source screenshot illegible). */
 const EYEBROW = "AMBIENT SCIENTIFIC · GPX10 PRO";
-
-const STATS: { value: string; label: string }[] = [
-  { value: "512 GOPS", label: "Peak AI compute" },
-  { value: "<100 µW", label: "Always-on AI power draw" },
-  { value: "2 MB", label: "Unified on-chip SRAM" },
-  { value: "10", label: "NPU engines (sample label)" },
-  { value: "2,560", label: "MACs per cycle" },
-  { value: "8 × 8 mm", label: "Package dimensions" },
-];
 
 export function ElectronicaGpx10Section() {
   return (
@@ -38,11 +28,11 @@ export function ElectronicaGpx10Section() {
           <ElectronicaEyebrow label={EYEBROW} />
 
           {/* Feature Row: Copy + Chip Image */}
-          <div className="mt-[24px] flex w-full flex-row items-start gap-[16px]">
+          <div className="mt-[28px] flex w-full flex-row items-center gap-[32px]">
             {/* Left: Copy Stack */}
             <div className="flex w-[620px] shrink-0 flex-col items-start">
               <h2
-                className={`${gilroySemiBold.className} m-0 text-[46px] font-semibold leading-[52px] tracking-[-0.01em] text-white not-italic [word-break:break-word]`}
+                className={`${gilroySemiBold.className} m-0 text-[52px] font-semibold leading-[58px] tracking-[-0.01em] text-white not-italic [word-break:break-word]`}
               >
                 Extraordinary
                 <br />
@@ -57,21 +47,21 @@ export function ElectronicaGpx10Section() {
 
               {/* Product Wordmark */}
               <p
-                className={`${gilroySemiBold.className} mt-[24px] m-0 text-[56px] font-semibold leading-[60px] tracking-[-0.01em] text-white not-italic`}
+                className={`${gilroySemiBold.className} mt-[28px] m-0 text-[64px] font-semibold leading-[68px] tracking-[-0.01em] text-white not-italic`}
               >
                 GPX10 <span className="text-[#53d824]">PRO</span>
               </p>
 
               {/* Tagline */}
               <p
-                className={`${gilroySemiBold.className} mt-[12px] m-0 text-[18px] font-semibold leading-[24px] text-white not-italic`}
+                className={`${gilroySemiBold.className} mt-[16px] m-0 text-[22px] font-semibold leading-[30px] text-white not-italic`}
               >
                 Built for AI. Engineered around energy.
               </p>
 
               {/* Description */}
               <p
-                className={`${interRegular.className} mt-[12px] max-w-[560px] text-[16px] font-normal leading-[25px] text-[#f0f0f0] opacity-85 [word-break:break-word]`}
+                className={`${interRegular.className} mt-[14px] max-w-[560px] text-[18px] font-normal leading-[28px] text-[#f0f0f0] opacity-90 [word-break:break-word]`}
               >
                 A fully programmable, ultra-low-power AI system-on-chip
                 designed to bring continuous neural intelligence to
@@ -81,7 +71,7 @@ export function ElectronicaGpx10Section() {
               {/* Explore Link */}
               <Link
                 href="/products"
-                className={`${interMedium.className} mt-[16px] flex items-center gap-[6px] text-[14px] font-medium text-[#53d824] not-italic hover:underline`}
+                className={`${interMedium.className} mt-[20px] flex items-center gap-[6px] text-[16px] font-medium text-[#53d824] not-italic hover:underline`}
               >
                 Explore GPX10 Pro with our engineers
                 <span aria-hidden="true">→</span>
@@ -89,7 +79,7 @@ export function ElectronicaGpx10Section() {
             </div>
 
             {/* Right: Chip Image Card */}
-            <div className="relative min-h-[420px] min-w-0 flex-1 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
+            <div className="relative min-h-[480px] min-w-0 flex-1 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
               <img
                 src={CHIP_IMAGE}
                 alt="GPX10 Pro processor — illustrative render"
@@ -115,40 +105,6 @@ export function ElectronicaGpx10Section() {
               </div>
             </div>
           </div>
-
-          {/* Stats Grid: 3 × 2 with hairline dividers */}
-          <div className="mt-[48px] grid w-full grid-cols-3">
-            {STATS.map((stat, i) => {
-              const isRowStart = i % 3 === 0;
-              const showLeftBorder = i % 3 !== 0;
-              const showTopBorder = i >= 3;
-              return (
-                <div
-                  key={stat.value + stat.label}
-                  className={`flex flex-col items-start px-[28px] py-[24px] ${showLeftBorder ? "border-l border-[rgba(240,240,240,0.15)]" : ""} ${showTopBorder ? "border-t border-[rgba(240,240,240,0.15)]" : ""} ${isRowStart ? "pl-0" : ""}`}
-                >
-                  <span
-                    className={`${gilroySemiBold.className} text-[48px] font-semibold leading-[52px] text-white not-italic`}
-                  >
-                    {stat.value}
-                  </span>
-                  <span
-                    className={`${interRegular.className} mt-[6px] text-[16px] font-normal leading-[22px] text-white/50 not-italic`}
-                  >
-                    {stat.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Disclaimer (sample text) */}
-          <p
-            className={`${interRegular.className} mt-[16px] text-[13px] font-normal leading-[18px] text-white/40 not-italic`}
-          >
-            Measured at typical workloads. Actual results vary by application
-            and model configuration.
-          </p>
         </div>
       </TabletScaleCanvas>
 
@@ -161,7 +117,7 @@ export function ElectronicaGpx10Section() {
 
         {/* Title */}
         <h2
-          className={`${gilroySemiBold.className} mt-[18px] m-0 text-[30px] font-semibold leading-[36px] tracking-[-0.01em] text-white not-italic [word-break:break-word]`}
+          className={`${gilroySemiBold.className} mt-[18px] m-0 text-[34px] font-semibold leading-[40px] tracking-[-0.01em] text-white not-italic [word-break:break-word]`}
         >
           Extraordinary intelligence.
           <br />
@@ -170,21 +126,21 @@ export function ElectronicaGpx10Section() {
 
         {/* Product Wordmark */}
         <p
-          className={`${gilroySemiBold.className} mt-[20px] m-0 text-[40px] font-semibold leading-[44px] tracking-[-0.01em] text-white not-italic`}
+          className={`${gilroySemiBold.className} mt-[20px] m-0 text-[46px] font-semibold leading-[50px] tracking-[-0.01em] text-white not-italic`}
         >
           GPX10 <span className="text-[#53d824]">PRO</span>
         </p>
 
         {/* Tagline */}
         <p
-          className={`${gilroySemiBold.className} mt-[10px] m-0 text-[17px] font-semibold leading-[23px] text-white not-italic`}
+          className={`${gilroySemiBold.className} mt-[12px] m-0 text-[20px] font-semibold leading-[26px] text-white not-italic`}
         >
           Built for AI. Engineered around energy.
         </p>
 
         {/* Description */}
         <p
-          className={`${interRegular.className} mt-[10px] w-full text-[16px] font-normal leading-[25px] text-[#f0f0f0] opacity-85`}
+          className={`${interRegular.className} mt-[12px] w-full text-[17px] font-normal leading-[26px] text-[#f0f0f0] opacity-90`}
         >
           A fully programmable, ultra-low-power AI system-on-chip designed to
           bring continuous neural intelligence to energy-constrained devices.
@@ -193,7 +149,7 @@ export function ElectronicaGpx10Section() {
         {/* Explore Link */}
         <Link
           href="/products"
-          className={`${interMedium.className} mt-[14px] flex items-center gap-[6px] text-[14px] font-medium text-[#53d824] not-italic hover:underline`}
+          className={`${interMedium.className} mt-[16px] flex items-center gap-[6px] text-[15px] font-medium text-[#53d824] not-italic hover:underline`}
         >
           Explore GPX10 Pro with our engineers
           <span aria-hidden="true">→</span>
@@ -224,35 +180,6 @@ export function ElectronicaGpx10Section() {
             </span>
           </div>
         </div>
-
-        {/* Stats (stacked) */}
-        <div className="mt-[28px] flex w-full flex-col">
-          {STATS.map((stat, i) => (
-            <div
-              key={stat.value + stat.label}
-              className={`flex flex-col items-start py-[16px] ${i > 0 ? "border-t border-[rgba(240,240,240,0.15)]" : ""}`}
-            >
-              <span
-                className={`${gilroySemiBold.className} text-[36px] font-semibold leading-[40px] text-white not-italic`}
-              >
-                {stat.value}
-              </span>
-              <span
-                className={`${interRegular.className} mt-[2px] text-[15px] font-normal leading-[21px] text-white/50 not-italic`}
-              >
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Disclaimer */}
-        <p
-          className={`${interRegular.className} mt-[14px] text-[13px] font-normal leading-[18px] text-white/40 not-italic`}
-        >
-          Measured at typical workloads. Actual results vary by application
-          and model configuration.
-        </p>
       </div>
     </section>
   );
