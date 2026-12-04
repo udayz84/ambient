@@ -5,9 +5,11 @@ import {
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
-/** Placeholder visual — swap for the coin-cell battery shot when available. */
-const FEATURE_IMAGE = "/electronica/coin-cell-battery.jpg";
+/** GPX10 Pro hero image (coin-cell + chipset). */
+const FEATURE_IMAGE =
+  "https://ambientwebasset.blob.core.windows.net/website-assets/strapi-uploads/Hero_Section_1_038b164629.png";
 
 /** NOTE: Eyebrow + card descriptions + image caption are SAMPLE text (source screenshot was illegible). */
 const EYEBROW = "AMBIENT SCIENTIFIC · GPX10 PRO";
@@ -96,15 +98,8 @@ export function ElectronicaEnergySection() {
           ========================================================================= */}
       <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
         <div className="w-[1240px] pb-[81px] pt-[80px]">
-          {/* Eyebrow: Dash + Label (sample text) */}
-          <div className="flex items-center gap-[14px]">
-            <span aria-hidden="true" className="h-[2px] w-[36px] bg-[#53d824]" />
-            <span
-              className={`${interMedium.className} text-[12px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-            >
-              {EYEBROW}
-            </span>
-          </div>
+          {/* Eyebrow */}
+          <ElectronicaEyebrow label={EYEBROW} />
 
           {/* Title */}
           <h2
@@ -128,11 +123,11 @@ export function ElectronicaEnergySection() {
           {/* Feature Row: Image Card + 2×2 Benefit Grid */}
           <div className="mt-[32px] flex w-full flex-row items-stretch gap-[16px]">
             {/* Left: Image Card with Overlay Copy */}
-            <div className="relative h-[560px] w-[600px] shrink-0 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
+            <div className="relative h-[560px] w-[600px] shrink-0 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-black">
               <img
                 src={FEATURE_IMAGE}
                 alt="CR2032 coin-cell battery powering 3 months of continuous on-device AI"
-                className="pointer-events-none absolute inset-0 size-full object-cover"
+                className="pointer-events-none absolute inset-0 size-full object-cover object-[80%_20%]"
                 loading="lazy"
                 decoding="async"
               />
@@ -208,14 +203,7 @@ export function ElectronicaEnergySection() {
           ========================================================================= */}
       <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden">
         {/* Eyebrow */}
-        <div className="flex items-center gap-[12px]">
-          <span aria-hidden="true" className="h-[2px] w-[28px] bg-[#53d824]" />
-          <span
-            className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-          >
-            {EYEBROW}
-          </span>
-        </div>
+        <ElectronicaEyebrow label={EYEBROW} />
 
         {/* Title */}
         <h2
@@ -237,11 +225,11 @@ export function ElectronicaEnergySection() {
         </p>
 
         {/* Image Card */}
-        <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
+        <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-black">
           <img
             src={FEATURE_IMAGE}
             alt="CR2032 coin-cell battery powering 3 months of continuous on-device AI"
-            className="pointer-events-none absolute inset-0 size-full object-cover"
+            className="pointer-events-none absolute inset-0 size-full object-cover object-[80%_20%]"
             loading="lazy"
             decoding="async"
           />

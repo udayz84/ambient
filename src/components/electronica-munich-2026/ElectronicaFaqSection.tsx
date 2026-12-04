@@ -7,6 +7,7 @@ import {
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** Light-theme tokens (same palette as the Get Started section). */
 const SECTION_BG = "#F4F4EF";
@@ -63,19 +64,7 @@ export function ElectronicaFaqSection() {
             {/* ------------------------- Left: Sticky Intro ------------------------- */}
             <div className="flex w-[380px] shrink-0 flex-col items-start">
               {/* Eyebrow */}
-              <div className="flex items-center gap-[14px]">
-                <span
-                  aria-hidden="true"
-                  className="h-[2px] w-[36px]"
-                  style={{ background: GREEN_DARK }}
-                />
-                <span
-                  className={`${interMedium.className} text-[12px] font-medium uppercase tracking-[0.08em] not-italic`}
-                  style={{ color: GREEN_DARK }}
-                >
-                  Need to know
-                </span>
-              </div>
+              <ElectronicaEyebrow label="Need to know" variant="light" />
 
               {/* Title */}
               <h2
@@ -174,15 +163,7 @@ export function ElectronicaFaqSection() {
         style={{ background: SECTION_BG }}
       >
         {/* Eyebrow */}
-        <div className="flex items-center gap-[12px]">
-          <span aria-hidden="true" className="h-[2px] w-[28px]" style={{ background: GREEN_DARK }} />
-          <span
-            className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.08em] not-italic`}
-            style={{ color: GREEN_DARK }}
-          >
-            Need to know
-          </span>
-        </div>
+        <ElectronicaEyebrow label="Need to know" variant="light" />
 
         {/* Title */}
         <h2

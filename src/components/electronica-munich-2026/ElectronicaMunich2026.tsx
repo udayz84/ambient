@@ -4,7 +4,6 @@ import { ElectronicaHero } from "./ElectronicaHero";
 import { ElectronicaModelLibrary } from "./ElectronicaModelLibrary";
 import { ElectronicaEnergySection } from "./ElectronicaEnergySection";
 import { ElectronicaGpx10Section } from "./ElectronicaGpx10Section";
-import { ElectronicaArchitectureSection } from "./ElectronicaArchitectureSection";
 import { ElectronicaGetStartedSection } from "./ElectronicaGetStartedSection";
 import { ElectronicaClosingCtaSection } from "./ElectronicaClosingCtaSection";
 import { ElectronicaFaqSection } from "./ElectronicaFaqSection";
@@ -23,9 +22,7 @@ export function ElectronicaMunich2026({ winsData }: { winsData?: any }) {
       <ElectronicaEnergySection />
       {/* Section 4: GPX10 Pro — "Extraordinary intelligence. Remarkably little silicon." */}
       <ElectronicaGpx10Section />
-      {/* Section 5: A-Core Architecture — spec table + pillars */}
-      <ElectronicaArchitectureSection />
-      {/* Section 6: Case Studies — same section as the homepage */}
+      {/* Section 5: Case Studies — same section as the homepage */}
       <div id="case-studies" className="scroll-mt-[90px]">
         <div id="casestudies" className="scroll-mt-[90px]" />
         <ApplicationsPageWins data={winsData} disableFade />

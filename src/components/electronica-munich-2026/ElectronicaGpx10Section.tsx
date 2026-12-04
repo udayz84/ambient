@@ -6,6 +6,7 @@ import {
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** Placeholder visual — swap for the GPX10 Pro die/chip macro shot when available. */
 const CHIP_IMAGE = "/electronica/gpx10-pro-chip-render.jpg";
@@ -33,15 +34,8 @@ export function ElectronicaGpx10Section() {
           ========================================================================= */}
       <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
         <div className="w-[1240px] pb-[81px] pt-[80px]">
-          {/* Eyebrow: Dash + Label (sample text) */}
-          <div className="flex items-center gap-[14px]">
-            <span aria-hidden="true" className="h-[2px] w-[36px] bg-[#53d824]" />
-            <span
-              className={`${interMedium.className} text-[12px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-            >
-              {EYEBROW}
-            </span>
-          </div>
+          {/* Eyebrow */}
+          <ElectronicaEyebrow label={EYEBROW} />
 
           {/* Feature Row: Copy + Chip Image */}
           <div className="mt-[24px] flex w-full flex-row items-start gap-[16px]">
@@ -163,14 +157,7 @@ export function ElectronicaGpx10Section() {
           ========================================================================= */}
       <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden">
         {/* Eyebrow */}
-        <div className="flex items-center gap-[12px]">
-          <span aria-hidden="true" className="h-[2px] w-[28px] bg-[#53d824]" />
-          <span
-            className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-          >
-            {EYEBROW}
-          </span>
-        </div>
+        <ElectronicaEyebrow label={EYEBROW} />
 
         {/* Title */}
         <h2

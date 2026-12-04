@@ -1,10 +1,10 @@
 import {
   gilroySemiBold,
-  interMedium,
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
 import { ElectronicaDemoFormSelfContained } from "./ElectronicaDemoForm";
+import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** NOTE: Eyebrow is best-guess read; checklist items transcribed from source screenshot. */
 const EYEBROW = "YOUR NEXT INNOVATION STARTS HERE";
@@ -55,14 +55,7 @@ export function ElectronicaClosingCtaSection() {
         {/* Left: Copy + Checklist */}
         <div className="absolute left-[100px] top-[80px] z-20 flex w-[660px] flex-col items-start">
           {/* Eyebrow */}
-          <div className="flex items-center gap-[14px]">
-            <span aria-hidden="true" className="h-[2px] w-[36px] bg-[#53d824]" />
-            <span
-              className={`${interMedium.className} text-[12px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-            >
-              {EYEBROW}
-            </span>
-          </div>
+          <ElectronicaEyebrow label={EYEBROW} />
 
           {/* Title */}
           <h2
@@ -124,14 +117,7 @@ export function ElectronicaClosingCtaSection() {
           ========================================================================= */}
       <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden">
         {/* Eyebrow */}
-        <div className="flex items-center gap-[12px]">
-          <span aria-hidden="true" className="h-[2px] w-[28px] bg-[#53d824]" />
-          <span
-            className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
-          >
-            {EYEBROW}
-          </span>
-        </div>
+        <ElectronicaEyebrow label={EYEBROW} />
 
         {/* Title */}
         <h2

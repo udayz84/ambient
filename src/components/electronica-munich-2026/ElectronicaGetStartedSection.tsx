@@ -6,6 +6,7 @@ import {
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** Light-theme section tokens (per source screenshot). */
 const SECTION_BG = "#F4F4EF";
@@ -104,20 +105,8 @@ export function ElectronicaGetStartedSection() {
           <div className="flex w-full flex-row items-stretch gap-[16px]">
             {/* Left: Copy + Steps */}
             <div className="flex min-w-0 flex-1 flex-col items-start">
-              {/* Eyebrow (sample text) */}
-              <div className="flex items-center gap-[14px]">
-                <span
-                  aria-hidden="true"
-                  className="h-[2px] w-[36px]"
-                  style={{ background: GREEN_DARK }}
-                />
-                <span
-                  className={`${interMedium.className} text-[12px] font-medium uppercase tracking-[0.08em] not-italic`}
-                  style={{ color: GREEN_DARK }}
-                >
-                  {EYEBROW}
-                </span>
-              </div>
+              {/* Eyebrow */}
+              <ElectronicaEyebrow label={EYEBROW} variant="light" />
 
               {/* Title */}
               <h2
@@ -354,15 +343,7 @@ export function ElectronicaGetStartedSection() {
         style={{ background: SECTION_BG }}
       >
         {/* Eyebrow */}
-        <div className="flex items-center gap-[12px]">
-          <span aria-hidden="true" className="h-[2px] w-[28px]" style={{ background: GREEN_DARK }} />
-          <span
-            className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.08em] not-italic`}
-            style={{ color: GREEN_DARK }}
-          >
-            {EYEBROW}
-          </span>
-        </div>
+        <ElectronicaEyebrow label={EYEBROW} variant="light" />
 
         {/* Title */}
         <h2

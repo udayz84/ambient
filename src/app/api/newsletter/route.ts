@@ -129,8 +129,15 @@ export async function POST(req: Request): Promise<Response> {
       formName: FORM_NAME_MAP[formKey] ?? formKey,
       fields,
       replyTo: email,
-      // Electronica Wonder Room demo requests go straight to the event inbox for now.
-      ...(formKey === "electronica-evalkit" ? { to: ["udayznanam@gmail.com"] } : {}),
+      ...(formKey === "electronica-evalkit"
+        ? {
+            to: [
+              "saharsh@ambientscientific.ai",
+              "abdur@ambientscientific.ai",
+              "rchowdhury@ambientscientific.ai",
+            ],
+          }
+        : {}),
     }).catch((err) => {
       console.error("[newsletter-mail] error:", err);
     });
