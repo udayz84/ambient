@@ -42,12 +42,12 @@ const MODELS: Model[] = [
     desc: "Detect falls and sudden posture changes from motion data for always-on safety monitoring and rapid incident detection.",
   },
   {
-    title: "Gesture Glider",
+    title: "Air Gesture Recognition",
     modality: "motion",
     type: "in-house",
     img: "/model-zoo/gesture-glider.webp",
     video: "/electronica/models/gesture-glider.webm",
-    videoId: "6Pn0PM5een4",
+    videoId: "6XgEqk_KTTk",
     desc: "Control gameplay through natural wrist gestures, demonstrating responsive, real-time motion inference running entirely on-device.",
   },
   {
@@ -56,7 +56,7 @@ const MODELS: Model[] = [
     type: "in-house",
     img: "/model-zoo/voice-activity-detection.webp",
     video: "/electronica/models/voice-activity.webm",
-    videoId: "N7GbCh7WCMM",
+    videoId: "oR9EQIYdbtU",
     desc: "Detect when speech begins and transcribe spoken audio in real time for efficient, responsive voice applications.",
   },
   {
@@ -74,8 +74,8 @@ const MODELS: Model[] = [
     type: "in-house",
     img: "/model-zoo/daily-activity-recognition.webp",
     video: "/electronica/models/daily-activity.webm",
+    videoId: "oMxmnAl-saI",
     desc: "Classify everyday activities such as walking, sitting, standing, and movement patterns from continuous motion data.",
-    comingSoon: true,
   },
   {
     title: "Speech Intent Detection",
@@ -83,8 +83,8 @@ const MODELS: Model[] = [
     type: "in-house",
     img: "/model-zoo/wake-word-detection.webp",
     video: "/electronica/models/speech-intent.webm",
+    videoId: "FkZbtHqJyYo",
     desc: "Understand user intent from natural speech in real time, entirely on-device. (sample description)",
-    comingSoon: true,
   },
 ];
 
