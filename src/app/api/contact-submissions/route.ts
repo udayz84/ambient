@@ -161,7 +161,7 @@ export async function POST(req: Request): Promise<Response> {
       ).catch(() => { /* logged inside addContactAndTag */ });
 
       const referer = req.headers.get("referer") || "";
-      if (referer.includes("electronica-munich-2026") || isModelZoo) {
+      if (referer.includes("CES-2027") || referer.includes("electronica-munich-2026") || isModelZoo) {
         fetch(`${STRAPI_URL}/api/electronica-leads/submit`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -175,7 +175,7 @@ export async function POST(req: Request): Promise<Response> {
               formKey: isModelZoo ? "upcoming-model-zoo" : `contact-${track}`,
               details: message || fields["What are the applications are you looking for?"] || undefined,
               tags: ["electronica-2026", isModelZoo ? "model-zoo" : `contact-${track}`],
-              sourceUrl: "/electronica-munich-2026",
+              sourceUrl: "/CES-2027",
               subscribed,
             },
           }),
@@ -201,7 +201,7 @@ export async function POST(req: Request): Promise<Response> {
       ).catch(() => { /* logged inside addContactAndTag */ });
 
       const referer = req.headers.get("referer") || "";
-      if (referer.includes("electronica-munich-2026") || isModelZoo) {
+      if (referer.includes("CES-2027") || referer.includes("electronica-munich-2026") || isModelZoo) {
         fetch(`${STRAPI_URL}/api/electronica-leads/submit`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -215,7 +215,7 @@ export async function POST(req: Request): Promise<Response> {
               formKey: isModelZoo ? "upcoming-model-zoo" : `contact-${track}`,
               details: message || fields["What are the applications are you looking for?"] || undefined,
               tags: ["electronica-2026", isModelZoo ? "model-zoo" : `contact-${track}`],
-              sourceUrl: "/electronica-munich-2026",
+              sourceUrl: "/CES-2027",
               subscribed,
             },
           }),

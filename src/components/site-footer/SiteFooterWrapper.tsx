@@ -18,7 +18,7 @@ export function SiteFooterWrapper({
   const showNewsletter =
     normalizedPathname === "/" ||
     normalizedPathname === "/company" ||
-    normalizedPathname === "/electronica-munich-2026";
+    normalizedPathname === "/ces-2027";
 
   return (
     <SiteFooter

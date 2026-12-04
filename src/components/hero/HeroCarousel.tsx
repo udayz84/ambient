@@ -31,7 +31,7 @@ const DEFAULT_ANNOUNCEMENTS: AnnouncementItem[] = [
     subtitle:
       "Join us in Munich to experience our groundbreaking mixed-signal AI silicon and live ultra-low-power demos.",
     ctas: [
-      { label: "Book a meeting", href: "/electronica-munich-2026", primary: true },
+      { label: "Book a meeting", href: "/CES-2027", primary: true },
       { label: "Learn more", href: "/news-listing", primary: false },
     ],
     image: "",

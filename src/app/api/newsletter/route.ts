@@ -227,7 +227,7 @@ export async function POST(req: Request): Promise<Response> {
                 details ? `Details: ${details}` : "",
               ].filter(Boolean).join(" | ") || undefined,
               tags: customTags ?? ["electronica-2026"],
-              sourceUrl: "/electronica-munich-2026",
+              sourceUrl: "/CES-2027",
               subscribed: marketingConsent,
             },
           }),

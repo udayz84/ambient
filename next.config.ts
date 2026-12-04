@@ -49,6 +49,11 @@ const nextConfig: NextConfig = {
         destination: "/developer/:path*",
         permanent: true,
       },
+      {
+        source: "/electronica-munich-2026",
+        destination: "/CES-2027",
+        permanent: true,
+      },
     ];
   },
   // Strapi redirects are now handled dynamically by src/middleware.ts
