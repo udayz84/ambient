@@ -15,12 +15,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const CES_CARD_OVERRIDES = [
-  { stat: "90 Days", stat_label: "Fall Detection on a single charge" },
-  { stat: ">98%", stat_label: "Assault recognition" },
-  { stat: "2+ Years", stat_label: "Edge AI on one cell" },
-];
-
 export default async function ElectronicaMunich2026Page() {
   // Case Studies: fetch applications-page wins so all pages share the same
   // content and images (same fetch as the homepage).
@@ -34,19 +28,5 @@ export default async function ElectronicaMunich2026Page() {
     winsData = null;
   }
 
-  const baseCards =
-    Array.isArray(winsData?.cards) && winsData.cards.length > 0
-      ? winsData.cards
-      : [{}, {}, {}];
-
-  const cesWinsData = {
-    ...(winsData ?? {}),
-    heading: "Customers had a vision. We powered it.",
-    cards: baseCards.map((card: any, i: number) => ({
-      ...card,
-      ...(CES_CARD_OVERRIDES[i] ?? {}),
-    })),
-  };
-
-  return <ElectronicaMunich2026 winsData={cesWinsData} />;
+  return <ElectronicaMunich2026 winsData={winsData} />;
 }

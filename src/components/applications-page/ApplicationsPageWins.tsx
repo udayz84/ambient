@@ -31,7 +31,7 @@ const BG_OVERLAY =
 const STAT_GRADIENT =
   "linear-gradient(to bottom, rgb(255, 255, 255) 37.312%, rgba(255, 255, 255, 0))";
 
-const FALLBACK_HEADING = "The empirical advantage.";
+const FALLBACK_HEADING = "Customers had a vision. We powered it.";
 const FALLBACK_SUBHEADING =
   "Real products, real numbers, with the AI running the whole time.";
 
@@ -386,29 +386,29 @@ const CARDS = [
   {
     label: "The Safety Win",
     stat: "90 Days",
-    statLabel: "on a single charge",
+    statLabel: "Fall Detection on a single charge",
     body: "A pendant that watches over you, running fall detection and SOS voice recognition continuously, on-device, for 90 days on a single charge. No phone to carry, no cloud to depend on. Protection that never goes dark.",
     visual: WIN_VISUALS[0],
     mobileImg: "/applications/wins-img-1.webp",
-    buttons: [{ label: "DOWNLOAD CASE STUDY", href: "/case-studies/Safety-Case-study.pdf" }],
+    buttons: [{ label: "READ CASE STUDY", href: "/case-studies/Safety-Case-study.pdf" }],
   },
   {
     label: "The Women’s-Health Win",
     stat: ">98%",
-    statLabel: "fall & assault recognition",
+    statLabel: "Assault recognition",
     body: "In DimensionNXG’s MAI wearable, GPX10 Pro recognizes falls and assault patterns on-device at >98% accuracy and still runs 14 days on a 200 mAh cell. Detection stays local and private; the radio fires only when there’s a real event to report.",
     visual: WIN_VISUALS[1],
     mobileImg: "/applications/wins-img-2.webp",
-    buttons: [{ label: "DOWNLOAD CASE STUDY", href: "/case-studies/MAI-case-study.pdf" }],
+    buttons: [{ label: "READ CASE STUDY", href: "/case-studies/MAI-case-study.pdf" }],
   },
   {
     label: "The Industrial Win",
     stat: "2+ Years",
-    statLabel: "on one cell",
+    statLabel: "Edge AI on one cell",
     body: "Predictive maintenance that lives on the machine, continuously analyzing vibration and sound to catch anomalies before it breaks, entirely at the edge. A retrofittable, battery-powered node that runs 2+ years on a single cell, sending alerts, not raw data.",
     visual: WIN_VISUALS[2],
     mobileImg: "/applications/wins-img-3.webp",
-    buttons: [{ label: "DOWNLOAD CASE STUDY", href: "/case-studies/Industrial-Case-study.pdf" }],
+    buttons: [{ label: "READ CASE STUDY", href: "/case-studies/Industrial-Case-study.pdf" }],
   },
 ];
 
@@ -427,7 +427,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
 
   const eyebrow = data?.eyebrow || "Proven in production";
   const fitRef = useFitText<HTMLHeadingElement>({ maxLines: 2 });
-  const heading = data?.heading || data?.title || FALLBACK_HEADING;
+  const heading = FALLBACK_HEADING;
   const subheading = (data?.subheading as string) || (data?.subtitle as string) || FALLBACK_SUBHEADING;
   const body = data?.body || BODY;
   const bgImg = "/applications/wins-bg.webp";
@@ -469,14 +469,15 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
               : btn?.href || "#";
             return {
               ...btn,
+              label: isCaseStudy ? "READ CASE STUDY" : btn?.label,
               href,
             };
           });
 
           return {
             label: c?.label || c?.tag || CARDS[i]?.label || "",
-            stat: c?.stat || c?.oversized_result || CARDS[i]?.stat || "",
-            statLabel: c?.stat_label || c?.metric_label || CARDS[i]?.statLabel || "",
+            stat: CARDS[i]?.stat || c?.stat || c?.oversized_result || "",
+            statLabel: CARDS[i]?.statLabel || c?.stat_label || c?.metric_label || "",
             visual,
             mobileImg,
             body: c?.body || c?.context || CARDS[i]?.body || body,
