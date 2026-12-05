@@ -117,7 +117,7 @@ export default async function Home() {
     <main className="flex w-full flex-col overflow-x-clip bg-black">
       <TabletScaleInit />
       {data?.hero && <HeroCarousel data={data.hero} formConfig={data.hero_form} />}
-      {data?.measured_proof && <MeasuredProof data={data.measured_proof} />}
+      <MeasuredProof data={data?.measured_proof} />
       <div id="case-studies" className="scroll-mt-[90px]">
         <div id="casestudies" className="scroll-mt-[90px]" />
         <ApplicationsPageWins data={winsData || data?.case_studies || data?.wins} />
@@ -130,8 +130,8 @@ export default async function Home() {
       {data?.developer_platform && (
         <DeveloperPlatform data={data.developer_platform} />
       )}
-      {data?.ecosystem && <Ecosystem data={data.ecosystem} />}
-      {data?.latest_news && <LatestNews data={data.latest_news} />}
+      <Ecosystem data={data?.ecosystem} />
+      <LatestNews data={data?.latest_news} />
     </main>
   );
 }
