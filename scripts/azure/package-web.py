@@ -7,6 +7,8 @@ import subprocess
 import zipfile
 from pathlib import Path
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((Path(__file__).with_name("deployment-config.json")).read_text())
 ASSET_EXTENSIONS = set("avif bin bmp doc docx eot gif ico jpeg jpg mid mov mp3 mp4 oga ogg ogv otf pdf png ppt pptx psd svg tif tiff ttf wav webm webp woff woff2 xls xlsx zip".split())
