@@ -63,10 +63,11 @@ export function Ces2027TimerNavbar() {
           <Image
             src="/navbar/logo.png"
             alt="Ambient Scientific"
-            width={180}
-            height={38}
-            className="h-[34px] w-auto object-contain min-[600px]:h-[42px]"
+            width={250}
+            height={52}
+            className="h-[38px] w-auto object-contain object-left min-[600px]:h-[52px]"
             priority
+            unoptimized
           />
         </a>
 
