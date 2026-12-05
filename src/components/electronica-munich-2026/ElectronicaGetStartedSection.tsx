@@ -237,6 +237,18 @@ export function ElectronicaGetStartedSection() {
               >
                 No code. No laptop. Faster evaluation.
               </p>
+
+              {/* Download NuraSense Product Brief CTA */}
+              <a
+                href="https://ambientwebasset.blob.core.windows.net/website-assets/NuraSense-Product-Brief.pdf"
+                download="NuraSense-Product-Brief.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${gilroySemiBold.className} mt-[16px] inline-flex h-[42px] items-center justify-center rounded-[8px] px-[20px] text-[14px] font-semibold not-italic transition-transform duration-200 hover:scale-[1.01]`}
+                style={{ background: "#53D824", color: "#0A0A0A" }}
+              >
+                Download NuraSense Product Brief
+              </a>
             </div>
 
             {/* Right: Dark Media Card */}
@@ -475,6 +487,18 @@ export function ElectronicaGetStartedSection() {
         >
           No code. No laptop. Faster evaluation.
         </p>
+
+        {/* Download NuraSense Product Brief CTA */}
+        <a
+          href="https://ambientwebasset.blob.core.windows.net/website-assets/NuraSense-Product-Brief.pdf"
+          download="NuraSense-Product-Brief.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${gilroySemiBold.className} mt-[14px] inline-flex h-[42px] items-center justify-center rounded-[8px] px-[20px] text-[14px] font-semibold not-italic transition-transform duration-200 hover:scale-[1.01]`}
+          style={{ background: "#53D824", color: "#0A0A0A" }}
+        >
+          Download NuraSense Product Brief
+        </a>
 
         {/* Dark Media Card */}
         <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[16px] bg-[#0a0d0a]">

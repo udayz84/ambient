@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { dmMono, gilroyMedium, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import { TagBadge } from "../hero/TagBadge";
@@ -87,9 +87,6 @@ const MODELS: Model[] = [
     desc: "Understand user intent from natural speech in real time, entirely on-device.",
   },
 ];
-
-const MODALITIES = ["all", "audio", "motion"];
-const TYPES = ["all", "in-house"];
 
 /* ------------------------------ subcomponents ------------------------------ */
 
@@ -277,81 +274,14 @@ function VideoModal({ title, videoId, onClose }: { title: string; videoId?: stri
   );
 }
 
-/** Figma 5286:7504 — filter dropdown button (200×48, text + chevron). */
-function FilterSelect({
-  label,
-  options,
-  onChange,
-}: {
-  label: string;
-  options: string[];
-  onChange: (v: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  return (
-    <div ref={containerRef} className="relative h-[48px] w-full flex-1 min-[1024px]:w-[200px] min-[1024px]:flex-none min-[1024px]:shrink-0">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className={`${interRegular.className} relative flex h-full w-full items-center gap-[10px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[12px] text-left text-[14px] leading-[1.4] text-white not-italic hover:border-[rgba(240,240,240,0.4)] min-[1024px]:px-[20px]`}
-      >
-        <span className="truncate flex-1">{label}</span>
-        <img alt="" src="/model-zoo/filter-chevron.svg" className={`size-[24px] shrink-0 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
-      </button>
-      <ul className={`${open ? "block" : "hidden"} absolute top-[52px] left-0 z-30 w-full border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-black`}>
-        {options.map((opt) => (
-          <li key={opt}>
-            <button
-              type="button"
-              onClick={() => {
-                onChange(opt);
-                setOpen(false);
-              }}
-              className={`${interRegular.className} block w-full px-[20px] py-[10px] text-left text-[14px] text-white not-italic hover:bg-[rgba(255,255,255,0.08)] min-[1024px]:text-[16px]`}
-            >
-              {opt === "all" ? "All" : opt.replace(/\b\w/g, (c) => c.toUpperCase())}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 /* ------------------------------ section ------------------------------ */
 
 /**
- * "A model for every sense." library section — fetched from the Model Zoo
- * page (header, filter bar, 3×2 card grid with demo video popups) and placed
- * as the second section of the Electronica page.
+ * "Six Edge AI demos." library section — header + 3×2 card grid with demo
+ * video popups.
  */
 export function ElectronicaModelLibrary() {
-  const [modality, setModality] = useState("all");
-  const [type, setType] = useState("all");
-  const [query, setQuery] = useState("");
   const [video, setVideo] = useState<Model | null>(null);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return MODELS.filter(
-      (m) =>
-        (modality === "all" || m.modality === modality) &&
-        (type === "all" || m.type === type) &&
-        (!q || m.title.toLowerCase().includes(q))
-    );
-  }, [modality, type, query]);
 
   return (
     <section
@@ -385,60 +315,13 @@ export function ElectronicaModelLibrary() {
             </p>
           </div>
 
-          {/* Filter bar */}
-          <div className="mt-[48px] flex w-full flex-row items-center justify-between flex-nowrap">
-            <div className="flex w-auto flex-row gap-[20px] items-center">
-              <FilterSelect label="Filter By Modality" options={MODALITIES} onChange={setModality} />
-              <FilterSelect label="Filter By Type" options={TYPES} onChange={setType} />
-            </div>
-            <div className="flex w-auto flex-row items-center gap-[20px]">
-              <div className="flex w-[400px] items-center">
-                <div className="relative h-[48px] min-w-px flex-1 border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(0,0,0,0.3)] px-[20px]">
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search by model or use case…"
-                    aria-label="Search by model or use case"
-                    className={`${interRegular.className} h-full w-full border-0 bg-transparent text-[16px] leading-[24px] text-white not-italic outline-none placeholder:text-[13px] placeholder:text-[#8e8e8e]`}
-                  />
-                </div>
-                <button
-                  type="button"
-                  className={`${interRegular.className} relative h-[48px] w-[158px] shrink-0 bg-white text-[14px] leading-[21px] font-normal whitespace-nowrap text-[#121212] not-italic shadow-[inset_0px_1px_18px_0px_rgba(45,45,45,0.6)]`}
-                >
-                  Search
-                </button>
-              </div>
-              <div className="flex w-auto justify-start">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setModality("all");
-                    setType("all");
-                    setQuery("");
-                  }}
-                  className={`${interRegular.className} text-[16px] leading-[24px] font-normal whitespace-nowrap text-[#53d824] not-italic hover:underline`}
-                >
-                  Reset Filters
-                </button>
-              </div>
-            </div>
-          </div>
-
           {/* Card grid */}
-          <div className="mt-[40px] pb-[81px]">
-            {filtered.length > 0 ? (
-              <div className="w-full grid grid-cols-3 gap-[20px] overflow-visible">
-                {filtered.map((model) => (
-                  <ModelCard key={model.title} model={model} onWatch={() => setVideo(model)} />
-                ))}
-              </div>
-            ) : (
-              <p className={`${interRegular.className} py-[80px] text-center text-[16px] text-[#99a1af] not-italic`}>
-                No models match your filters.
-              </p>
-            )}
+          <div className="mt-[48px] pb-[81px]">
+            <div className="w-full grid grid-cols-3 gap-[20px] overflow-visible">
+              {MODELS.map((model) => (
+                <ModelCard key={model.title} model={model} onWatch={() => setVideo(model)} />
+              ))}
+            </div>
           </div>
         </div>
       </TabletScaleCanvas>
@@ -469,60 +352,13 @@ export function ElectronicaModelLibrary() {
           </p>
         </div>
 
-        {/* Filter bar */}
-        <div className="mt-[24px] flex w-full flex-col">
-          <div className="order-2 mt-[16px] flex w-full flex-row gap-[12px]">
-            <FilterSelect label="Filter By Modality" options={MODALITIES} onChange={setModality} />
-            <FilterSelect label="Filter By Type" options={TYPES} onChange={setType} />
-          </div>
-          <div className="contents">
-            <div className="order-1 flex w-full items-center">
-              <div className="relative h-[48px] min-w-px flex-1 border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(0,0,0,0.3)] px-[12px]">
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by model or use case…"
-                  aria-label="Search by model or use case"
-                  className={`${interRegular.className} h-full w-full border-0 bg-transparent text-[14px] leading-[21px] text-white not-italic outline-none placeholder:text-[12px] placeholder:text-[#8e8e8e]`}
-                />
-              </div>
-              <button
-                type="button"
-                className={`${interRegular.className} relative h-[48px] w-[100px] shrink-0 bg-white text-[14px] leading-[21px] font-normal whitespace-nowrap text-[#121212] not-italic shadow-[inset_0px_1px_18px_0px_rgba(45,45,45,0.6)] min-[600px]:w-[158px]`}
-              >
-                Search
-              </button>
-            </div>
-            <div className="order-3 mt-[16px] flex w-full justify-end">
-              <button
-                type="button"
-                onClick={() => {
-                  setModality("all");
-                  setType("all");
-                  setQuery("");
-                }}
-                className={`${interRegular.className} text-[14px] leading-[21px] font-normal whitespace-nowrap text-[#53d824] not-italic hover:underline`}
-              >
-                Reset Filters
-              </button>
-            </div>
-          </div>
-        </div>
-
         {/* Card grid */}
-        <div className="mt-[24px] w-full pb-[40px]">
-          {filtered.length > 0 ? (
-            <div className="flex w-[calc(100%+32px)] snap-x snap-mandatory overflow-x-auto gap-[16px] mx-[-16px] px-[16px] pb-[16px] after:content-[''] after:w-[1px] after:shrink-0">
-              {filtered.map((model) => (
-                <ModelCard key={model.title} model={model} onWatch={() => setVideo(model)} />
-              ))}
-            </div>
-          ) : (
-            <p className={`${interRegular.className} py-[80px] text-center text-[16px] text-[#99a1af] not-italic`}>
-              No models match your filters.
-            </p>
-          )}
+        <div className="mt-[28px] w-full pb-[40px]">
+          <div className="flex w-[calc(100%+32px)] snap-x snap-mandatory overflow-x-auto gap-[16px] mx-[-16px] px-[16px] pb-[16px] after:content-[''] after:w-[1px] after:shrink-0">
+            {MODELS.map((model) => (
+              <ModelCard key={model.title} model={model} onWatch={() => setVideo(model)} />
+            ))}
+          </div>
         </div>
       </div>
 

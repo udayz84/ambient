@@ -1,8 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import {
+  gilroyMedium,
   gilroySemiBold,
   interRegular,
 } from "@/components/hero/fonts";
+import {
+  PRIMARY_CTA_INSET,
+  PRIMARY_CTA_SHADOW,
+} from "@/components/products-page/products-data";
+import { GreenCtaCorners } from "@/components/shared/GreenCtaCorners";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
 import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
@@ -65,6 +71,29 @@ export function ElectronicaGpx10Section() {
                 designed to bring continuous neural intelligence to
                 energy-constrained devices.
               </p>
+
+              {/* Download Datasheet CTA */}
+              <a
+                href="/GPX10-Pro-Datasheet.pdf"
+                download="GPX10-Pro-Datasheet.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative mt-[24px] inline-flex h-[48px] items-center justify-center px-[24px]`}
+                data-name="Cta"
+              >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+                />
+                <span className="relative text-[15px] font-medium uppercase leading-[28px] tracking-[0.02em] text-white not-italic">
+                  Download Datasheet
+                </span>
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
+                />
+                <GreenCtaCorners />
+              </a>
             </div>
 
             {/* Right: Chip Image Card */}
@@ -126,6 +155,29 @@ export function ElectronicaGpx10Section() {
           A fully programmable, ultra-low-power AI system-on-chip designed to
           bring continuous neural intelligence to energy-constrained devices.
         </p>
+
+        {/* Download Datasheet CTA */}
+        <a
+          href="/GPX10-Pro-Datasheet.pdf"
+          download="GPX10-Pro-Datasheet.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative mt-[20px] inline-flex h-[48px] items-center justify-center px-[24px]`}
+          data-name="Cta"
+        >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+          />
+          <span className="relative text-[15px] font-medium uppercase leading-[28px] tracking-[0.02em] text-white not-italic">
+            Download Datasheet
+          </span>
+          <span
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
+          />
+          <GreenCtaCorners />
+        </a>
 
         {/* Chip Image Card */}
         <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
