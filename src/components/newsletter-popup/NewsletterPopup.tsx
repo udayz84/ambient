@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import { gilroySemiBold, interLight, interRegular } from "../hero/fonts";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { popupField, type PopupConfig } from "@/lib/popup";
@@ -21,6 +22,8 @@ const DISMISSED_KEY = "newsletter-popup-dismissed";
 const SUBSCRIBED_KEY = "newsletter-popup-subscribed";
 
 export function NewsletterPopup({ config }: { config?: PopupConfig }) {
+  const pathname = usePathname();
+  const isCes2027 = pathname?.toLowerCase() === "/ces-2027";
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -28,6 +31,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
   // CMS copy from the footer relation; null = hardcoded fallbacks.
 
   useEffect(() => {
+    if (isCes2027) return;
     // Shows only after cookie consent is decided; stays dismissed for the rest of the
     // session once closed or submitted.
     if (
@@ -70,7 +74,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
       unsubscribe();
       window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onCookieReopen);
     };
-  }, []);
+  }, [isCes2027]);
 
   const close = () => {
     setOpen(false);
@@ -133,7 +137,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
     return () => window.clearTimeout(timer);
   }, [submitted]);
 
-  if (!open) return null;
+  if (isCes2027 || !open) return null;
   if (typeof document === "undefined") return null;
 
   return createPortal(

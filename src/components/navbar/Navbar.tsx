@@ -20,6 +20,7 @@ import { MobileMenu } from "./MobileMenu";
 import { NavbarCta } from "./NavbarCta";
 import { ShopNavButton } from "./ShopNavButton";
 import { DropdownCta } from "./DropdownCta";
+import { Ces2027TimerNavbar } from "./Ces2027TimerNavbar";
 
 function ProductsMegaMenu({
   columns,
@@ -414,6 +415,10 @@ export function Navbar({
     }
     setActiveDropdown(null);
   };
+
+  if (pathname?.toLowerCase() === "/ces-2027") {
+    return <Ces2027TimerNavbar />;
+  }
 
   return (
     <header

@@ -35,8 +35,9 @@ function CheckIcon() {
 export function ElectronicaClosingCtaSection() {
   return (
     <section
+      id="closing-book-demo"
       aria-label="You've seen what's possible — book your Wonder Room demo"
-      className="relative flex w-full justify-center overflow-hidden bg-black text-white"
+      className="relative flex w-full scroll-mt-[78px] justify-center overflow-hidden bg-black text-white"
     >
       {/* Background Subtle Radial Glow (matches hero) */}
       <div

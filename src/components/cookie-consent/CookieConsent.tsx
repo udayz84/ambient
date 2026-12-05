@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import { gilroySemiBold, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
@@ -21,6 +22,8 @@ export function CookieConsent({
 }: {
   policyHref?: string;
 }) {
+  const pathname = usePathname();
+  const isCes2027 = pathname?.toLowerCase() === "/ces-2027";
   const hasChosen = useSyncExternalStore(
     subscribeCookieConsent,
     getHasCookieConsentSnapshot,
@@ -39,7 +42,7 @@ export function CookieConsent({
     setReopened(false);
   }, []);
 
-  if (hasChosen && !reopened) return null;
+  if (isCes2027 || (hasChosen && !reopened)) return null;
   if (typeof document === "undefined") return null;
 
   return createPortal(

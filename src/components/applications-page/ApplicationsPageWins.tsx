@@ -479,7 +479,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
             statLabel: c?.stat_label || c?.metric_label || CARDS[i]?.statLabel || "",
             visual,
             mobileImg,
-            body: c?.body || c?.context || body,
+            body: c?.body || c?.context || CARDS[i]?.body || body,
             buttons,
           };
         })

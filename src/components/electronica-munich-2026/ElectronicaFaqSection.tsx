@@ -16,11 +16,11 @@ const TEXT_GRAY = "#52525B";
 const GREEN_DARK = "#3E8E1C";
 const BORDER_LIGHT = "rgba(20,20,20,0.12)";
 
-/** FAQs — final copy. Bracketed values in Q1 ([hotel or venue], [ride arrangements if confirmed]) are intentional placeholders pending details. */
+/** FAQs — final copy. */
 const FAQS = [
   {
     q: "Where is the suite?",
-    a: "We're at [hotel or venue] in Las Vegas. Your confirmation includes the suite number, directions, and [ride arrangements if confirmed].",
+    a: "We're at The Venetian Las Vegas, Exhibit Suite 30-217. Your confirmation includes directions and meeting details.",
   },
   {
     q: "Can I bring a teammate?",
@@ -86,7 +86,7 @@ export function ElectronicaFaqSection() {
 
               {/* Link */}
               <a
-                href="#book-demo"
+                href="#closing-book-demo"
                 className={`${interMedium.className} mt-[20px] flex items-center gap-[6px] text-[14px] font-medium not-italic hover:underline`}
                 style={{ color: GREEN_DARK }}
               >
@@ -183,7 +183,7 @@ export function ElectronicaFaqSection() {
 
         {/* Link */}
         <a
-          href="#book-demo"
+          href="#closing-book-demo"
           className={`${interMedium.className} mt-[14px] flex items-center gap-[6px] text-[14px] font-medium not-italic hover:underline`}
           style={{ color: GREEN_DARK }}
         >

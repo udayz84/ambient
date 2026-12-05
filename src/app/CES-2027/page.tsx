@@ -9,11 +9,17 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata(null, {
-    title: "Electronica Munich 2026 | Ambient Scientific",
+    title: "CES 2027 | Ambient Scientific",
     description:
-      "Join Ambient Scientific at Electronica Munich 2026 to experience breakthroughs in ultra-low-power edge AI processors and solutions.",
+      "Join Ambient Scientific at CES 2027 in Las Vegas (Venetian Exhibit Suite 30-217) to experience always-on, ultra-low-power edge AI on real silicon.",
   });
 }
+
+const CES_CARD_OVERRIDES = [
+  { stat: "90 Days", stat_label: "Fall Detection on a single charge" },
+  { stat: ">98%", stat_label: "Assault recognition" },
+  { stat: "2+ Years", stat_label: "Edge AI on one cell" },
+];
 
 export default async function ElectronicaMunich2026Page() {
   // Case Studies: fetch applications-page wins so all pages share the same
@@ -28,5 +34,19 @@ export default async function ElectronicaMunich2026Page() {
     winsData = null;
   }
 
-  return <ElectronicaMunich2026 winsData={winsData} />;
+  const baseCards =
+    Array.isArray(winsData?.cards) && winsData.cards.length > 0
+      ? winsData.cards
+      : [{}, {}, {}];
+
+  const cesWinsData = {
+    ...(winsData ?? {}),
+    heading: "Customers had a vision. We powered it.",
+    cards: baseCards.map((card: any, i: number) => ({
+      ...card,
+      ...(CES_CARD_OVERRIDES[i] ?? {}),
+    })),
+  };
+
+  return <ElectronicaMunich2026 winsData={cesWinsData} />;
 }

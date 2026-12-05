@@ -84,7 +84,7 @@ const MODELS: Model[] = [
     img: "/model-zoo/wake-word-detection.webp",
     video: "/electronica/models/speech-intent.webm",
     videoId: "FkZbtHqJyYo",
-    desc: "Understand user intent from natural speech in real time, entirely on-device. (sample description)",
+    desc: "Understand user intent from natural speech in real time, entirely on-device.",
   },
 ];
 

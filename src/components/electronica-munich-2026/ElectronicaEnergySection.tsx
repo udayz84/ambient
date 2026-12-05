@@ -97,13 +97,13 @@ export function ElectronicaEnergySection() {
           DESKTOP & TABLET VIEWPORT (>= 600px) — 1440px canvas (source of truth).
           ========================================================================= */}
       <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
-        <div className="w-[1240px] pb-[81px] pt-[80px]">
+        <div className="w-[1240px] pb-[44px] pt-[40px]">
           {/* Eyebrow */}
           <ElectronicaEyebrow label={EYEBROW} />
 
           {/* Title */}
           <h2
-            className={`${gilroySemiBold.className} mt-[20px] m-0 max-w-[960px] text-[46px] font-semibold leading-[52px] tracking-[-0.01em] text-white not-italic [word-break:break-word]`}
+            className={`${gilroySemiBold.className} mt-[12px] m-0 max-w-[960px] text-[46px] font-semibold leading-[52px] tracking-[-0.01em] text-white not-italic [word-break:break-word]`}
           >
             The remarkable part isn&apos;t just what it does.
             <br />
@@ -114,16 +114,16 @@ export function ElectronicaEnergySection() {
 
           {/* Subtitle */}
           <p
-            className={`${interRegular.className} mt-[16px] max-w-[520px] text-[16px] font-normal leading-[25px] text-[#f0f0f0] opacity-85 [word-break:break-word]`}
+            className={`${interRegular.className} mt-[10px] text-[16px] font-normal leading-[24px] text-[#f0f0f0] opacity-85 [word-break:break-word]`}
           >
             Real neural networks. Real-world signals. Real-time decisions,
             directly on the device.
           </p>
 
           {/* Feature Row: Image Card + 2×2 Benefit Grid */}
-          <div className="mt-[32px] flex w-full flex-row items-stretch gap-[16px]">
+          <div className="mt-[20px] flex w-full flex-row items-stretch gap-[14px]">
             {/* Left: Image Card with Overlay Copy */}
-            <div className="relative h-[560px] w-[600px] shrink-0 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-black">
+            <div className="relative h-[350px] w-[600px] shrink-0 overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-black">
               <img
                 src={FEATURE_IMAGE}
                 alt="CR2032 coin-cell battery powering 3 months of continuous on-device AI"
@@ -141,46 +141,46 @@ export function ElectronicaEnergySection() {
                 }}
               />
               {/* Overlay Copy */}
-              <div className="absolute bottom-0 left-0 flex w-full flex-col items-start p-[28px]">
+              <div className="absolute bottom-0 left-0 flex w-full flex-col items-start p-[20px]">
                 <span
                   className={`${interMedium.className} text-[12px] font-medium uppercase tracking-[0.08em] text-[#53d824] not-italic`}
                 >
                   Up to
                 </span>
                 <span
-                  className={`${gilroySemiBold.className} mt-[6px] text-[64px] font-semibold leading-[64px] tracking-[-0.01em] text-[#53d824] not-italic`}
+                  className={`${gilroySemiBold.className} mt-[2px] text-[48px] font-semibold leading-[48px] tracking-[-0.01em] text-[#53d824] not-italic`}
                 >
                   3 months.
                 </span>
                 <span
-                  className={`${gilroySemiBold.className} mt-[8px] text-[20px] font-semibold leading-[26px] text-white not-italic`}
+                  className={`${gilroySemiBold.className} mt-[4px] text-[18px] font-semibold leading-[24px] text-white not-italic`}
                 >
                   On a single coin-cell battery.
                 </span>
                 <span
-                  className={`${interRegular.className} mt-[8px] text-[12px] font-normal leading-[17px] text-white/60 not-italic`}
+                  className={`${interRegular.className} mt-[4px] text-[12px] font-normal leading-[16px] text-white/60 not-italic`}
                 >
-                  Sample caption — continuous neural inference for months, not
-                  hours, on a coin cell.
+                  Continuous neural inference for months, not hours, on a coin
+                  cell.
                 </span>
               </div>
             </div>
 
             {/* Right: 2×2 Benefit Cards */}
-            <div className="grid min-w-0 flex-1 grid-cols-2 grid-rows-2 gap-[16px]">
+            <div className="grid min-w-0 flex-1 grid-cols-2 grid-rows-2 gap-[12px]">
               {CARDS.map((card) => (
                 <div
                   key={card.title}
-                  className="flex h-full flex-col items-start justify-center rounded-[8px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(255,255,255,0.04)] p-[28px]"
+                  className="flex h-full flex-col items-start justify-center rounded-[8px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(255,255,255,0.04)] p-[18px]"
                 >
                   <CardIcon kind={card.icon} />
                   <h3
-                    className={`${gilroySemiBold.className} mt-[16px] text-[22px] font-semibold leading-[28px] text-white not-italic`}
+                    className={`${gilroySemiBold.className} mt-[10px] text-[20px] font-semibold leading-[26px] text-white not-italic`}
                   >
                     {card.title}
                   </h3>
                   <p
-                    className={`${interRegular.className} mt-[8px] text-[16px] font-normal leading-[24px] text-[rgba(240,240,240,0.6)] not-italic [word-break:break-word]`}
+                    className={`${interRegular.className} mt-[4px] text-[15px] font-normal leading-[21px] text-[rgba(240,240,240,0.6)] not-italic [word-break:break-word]`}
                   >
                     {card.desc}
                   </p>
@@ -191,7 +191,7 @@ export function ElectronicaEnergySection() {
 
           {/* Closing Line */}
           <p
-            className={`${gilroySemiBold.className} mt-[28px] text-[18px] font-semibold leading-[24px] text-white not-italic`}
+            className={`${gilroySemiBold.className} mt-[18px] text-[18px] font-semibold leading-[24px] text-white not-italic`}
           >
             Build AI around your battery. Not the other way around.
           </p>
@@ -260,8 +260,7 @@ export function ElectronicaEnergySection() {
             <span
               className={`${interRegular.className} mt-[6px] text-[12px] font-normal leading-[17px] text-white/60 not-italic`}
             >
-              Sample caption — continuous neural inference for months, not
-              hours, on a coin cell.
+              Continuous neural inference for months, not hours, on a coin cell.
             </span>
           </div>
         </div>

@@ -1,8 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
 import {
   gilroySemiBold,
-  interMedium,
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
@@ -67,15 +65,6 @@ export function ElectronicaGpx10Section() {
                 designed to bring continuous neural intelligence to
                 energy-constrained devices.
               </p>
-
-              {/* Explore Link */}
-              <Link
-                href="/products"
-                className={`${interMedium.className} mt-[20px] flex items-center gap-[6px] text-[16px] font-medium text-[#53d824] not-italic hover:underline`}
-              >
-                Explore GPX10 Pro with our engineers
-                <span aria-hidden="true">→</span>
-              </Link>
             </div>
 
             {/* Right: Chip Image Card */}
@@ -95,14 +84,6 @@ export function ElectronicaGpx10Section() {
                     "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.7) 100%)",
                 }}
               />
-              {/* Caption badge (sample text) */}
-              <div className="absolute bottom-[16px] left-[16px] rounded-[6px] border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] bg-[rgba(0,0,0,0.6)] px-[12px] py-[6px]">
-                <span
-                  className={`${interMedium.className} text-[11px] font-medium uppercase tracking-[0.06em] text-white/80 not-italic`}
-                >
-                  GPX10 Pro — illustrative processor render
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -146,15 +127,6 @@ export function ElectronicaGpx10Section() {
           bring continuous neural intelligence to energy-constrained devices.
         </p>
 
-        {/* Explore Link */}
-        <Link
-          href="/products"
-          className={`${interMedium.className} mt-[16px] flex items-center gap-[6px] text-[15px] font-medium text-[#53d824] not-italic hover:underline`}
-        >
-          Explore GPX10 Pro with our engineers
-          <span aria-hidden="true">→</span>
-        </Link>
-
         {/* Chip Image Card */}
         <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[12px] border-[0.5px] border-solid border-[rgba(240,240,240,0.2)]">
           <img
@@ -172,13 +144,6 @@ export function ElectronicaGpx10Section() {
                 "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.7) 100%)",
             }}
           />
-          <div className="absolute bottom-[12px] left-[12px] rounded-[6px] border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] bg-[rgba(0,0,0,0.6)] px-[10px] py-[5px]">
-            <span
-              className={`${interMedium.className} text-[10px] font-medium uppercase tracking-[0.06em] text-white/80 not-italic`}
-            >
-              GPX10 Pro — illustrative processor render
-            </span>
-          </div>
         </div>
       </div>
     </section>
