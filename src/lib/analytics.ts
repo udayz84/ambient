@@ -1,5 +1,6 @@
 export const GA4_MEASUREMENT_ID = "G-R9CNVQ4SYG";
 export const GTM_ID = "GTM-TPJQQR8N";
+export const LINKEDIN_PARTNER_ID = "11267353";
 
 declare global {
   interface Window {
