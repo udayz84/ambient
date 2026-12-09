@@ -3,7 +3,6 @@ import { TabletScaleInit } from "@/components/shared/TabletScaleInit";
 import { ElectronicaHero } from "./ElectronicaHero";
 import { ElectronicaModelLibrary } from "./ElectronicaModelLibrary";
 import { ElectronicaEnergySection } from "./ElectronicaEnergySection";
-import { ElectronicaGetStartedSection } from "./ElectronicaGetStartedSection";
 import { ElectronicaLabToProductSection } from "./ElectronicaLabToProductSection";
 import { ElectronicaWholeModelZooSection } from "./ElectronicaWholeModelZooSection";
 import { ElectronicaClosingCtaSection } from "./ElectronicaClosingCtaSection";
@@ -30,8 +29,6 @@ export function ElectronicaMunich2026({ winsData }: { winsData?: any }) {
       <ElectronicaLabToProductSection />
       {/* Section 7: The whole Model Zoo — 30+ AI Models */}
       <ElectronicaWholeModelZooSection />
-      {/* Section 8: Get Started (light) — Model Zoo & EVK highlight */}
-      <ElectronicaGetStartedSection />
       {/* Section 8: Closing CTA — "You've seen what's possible." + demo form */}
       <ElectronicaClosingCtaSection />
       {/* Section 9: FAQ (light) — Before you visit */}
