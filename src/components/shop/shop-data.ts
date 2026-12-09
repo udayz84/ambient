@@ -154,15 +154,6 @@ export const DISTRIBUTORS: readonly Distributor[] = [
     contactHref: "/contact",
   },
   {
-    id: "endrich",
-    name: "Endrich",
-    monogram: "EN",
-    regionLabel: "Europe",
-    regions: ["Europe"],
-    description: "Procurement and distribution across European markets.",
-    contactHref: "/contact",
-  },
-  {
     id: "glyn",
     name: "Glyn",
     monogram: "GL",
