@@ -21,19 +21,19 @@ const CARDS: CardData[] = [
     number: "01",
     title: "VALIDATE",
     body: "Test your TensorFlow/PyTorch models on the NuraSense Evaluation Kit and flash demos wirelessly with ApplicationForge.",
-    image: "/applications/lab-to-product/1.png",
+    image: "/electronica/lab-workflow-1.jpg",
   },
   {
     number: "02",
     title: "COMPILE",
     body: "Use ModelForge to quantize and compile your models for ultra-low-power A-Cube execution.",
-    image: "/applications/lab-to-product/2.png",
+    image: "/electronica/lab-workflow-2.jpg",
   },
   {
     number: "03",
     title: "INTEGRATE",
     body: "Drop our production System-on-Modules (SOMs) into your space-constrained carrier board.",
-    image: "/applications/lab-to-product/3.png",
+    image: "/electronica/lab-workflow-3.jpg",
   },
 ];
 
@@ -58,7 +58,7 @@ function LabCard({ data }: { data: CardData }) {
                 decoding="async"
                 alt=""
                 src={data.image}
-                className="absolute inset-0 size-full object-contain"
+                className="absolute inset-0 size-full scale-[1.18] object-contain"
               />
             </div>
             <div
@@ -159,13 +159,13 @@ export function ElectronicaLabToProductSection() {
                 leftSrc="/applications/wearables/vector-42.svg"
                 rightSrc="/applications/wearables/vector-43.svg"
               />
-              <div className="relative h-[160px] w-full overflow-hidden">
+              <div className="relative h-[180px] w-full overflow-hidden">
                 <img
                   loading="lazy"
                   decoding="async"
                   alt=""
                   src={card.image}
-                  className="size-full object-contain"
+                  className="size-full scale-[1.15] object-contain"
                 />
               </div>
               <p
