@@ -140,6 +140,7 @@ export default async function ProductsPage() {
       <div id="products-hero" className="scroll-mt-[90px]"><ProductsHero data={data?.hero} evalkitForm={data?.evalkit_form} /></div>
       <ProductsStickyNav items={stickyItems} />
       <div id="features"><ProductsFeatures data={data?.features} /></div>
+      <div id="architecture" className="scroll-mt-[90px]"><ProductsArchitecture data={data?.architecture} /></div>
       <div id="always-on"><ProductsAlwaysOn data={data?.always_on} /></div>
       <div id="metrics" className="scroll-mt-[90px]"><div id="datasheet" className="scroll-mt-[90px]"><ProductsMeasured data={data?.measured} formConfig={data?.brief_form} /></div></div>
       <div id="case-studies" className="scroll-mt-[90px]"><ApplicationsPageWins data={winsData || data?.case_studies} /></div>
@@ -160,7 +161,6 @@ export default async function ProductsPage() {
       {/* <ProductsAppForge data={data?.appforge} /> */}
       <div id="products-modelforge" className="scroll-mt-[90px]"><ProductsModelForge data={data?.modelforge} formConfig={data?.sdk_form} /></div>
       <div id="products-bench-to-volume" className="scroll-mt-[90px]"><ProductsBenchToVolume data={data?.bench_to_volume} /></div>
-      <div id="architecture"><ProductsArchitecture data={data?.architecture} /></div>
       {/* <SomFamily data={data?.som_family} /> */}
       <div id="full-picture"><ProductsFullPicture data={data?.full_picture} /></div>
       <div id="products-start-building" className="scroll-mt-[90px]">

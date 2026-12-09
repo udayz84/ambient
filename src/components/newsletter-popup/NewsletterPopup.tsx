@@ -32,17 +32,18 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
 
   useEffect(() => {
     if (isCes2027) return;
-    // Shows only after cookie consent is decided; stays dismissed for the rest of the
-    // session once closed or submitted.
+    // Shows 6 seconds after page load (after cookie consent is decided);
+    // stays dismissed for the rest of the session once closed or submitted.
     if (
       localStorage.getItem(SUBSCRIBED_KEY) ||
       sessionStorage.getItem(DISMISSED_KEY)
     )
       return;
 
+    const POPUP_DELAY_MS = 6000;
     let timer: number | undefined;
 
-    const tryShow = () => {
+    const scheduleShow = () => {
       if (
         localStorage.getItem(SUBSCRIBED_KEY) ||
         sessionStorage.getItem(DISMISSED_KEY)
@@ -50,27 +51,37 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
         return;
       // Priority order: First cookie consent, then newsletter
       if (!getHasCookieConsentSnapshot()) return;
-      timer = window.setTimeout(() => setOpen(true), 600);
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => setOpen(true), POPUP_DELAY_MS);
     };
 
-    if (getHasCookieConsentSnapshot()) {
-      // Cookie consent already resolved on previous visit
-      timer = window.setTimeout(() => setOpen(true), 600);
+    const startAfterLoad = () => {
+      if (getHasCookieConsentSnapshot()) {
+        scheduleShow();
+      }
+    };
+
+    if (document.readyState === "complete") {
+      startAfterLoad();
+    } else {
+      window.addEventListener("load", startAfterLoad, { once: true });
     }
 
-    // When cookie consent is chosen (accept/reject), show newsletter
+    // When cookie consent is chosen (accept/reject), wait a full 6s before showing newsletter
     const unsubscribe = subscribeCookieConsent(() => {
-      tryShow();
+      scheduleShow();
     });
 
     // If cookie banner is explicitly reopened, hide newsletter to prevent overlap
     const onCookieReopen = () => {
+      if (timer) window.clearTimeout(timer);
       setOpen(false);
     };
     window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, onCookieReopen);
 
     return () => {
       if (timer) window.clearTimeout(timer);
+      window.removeEventListener("load", startAfterLoad);
       unsubscribe();
       window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onCookieReopen);
     };
