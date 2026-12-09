@@ -25,26 +25,43 @@ const VISIT_DATE_OPTIONS = [
 ];
 
 const TIME_SLOT_OPTIONS = [
-  "Morning session",
-  "Afternoon session",
-  "Evening session",
+  "10:00 AM – 11:00 AM",
+  "11:00 AM – 12:00 PM",
+  "12:00 PM – 1:00 PM",
+  "1:00 PM – 2:00 PM",
+  "2:00 PM – 3:00 PM",
+  "3:00 PM – 4:00 PM",
+  "4:00 PM – 5:00 PM",
+  "5:00 PM – 6:00 PM",
 ];
 
 /**
  * Self-contained variant that owns its own mode state — used by sections
  * that render the demo form without the hero's toggle controls.
  */
-export function ElectronicaDemoFormSelfContained() {
+export function ElectronicaDemoFormSelfContained({
+  submitId,
+}: {
+  submitId?: string;
+} = {}) {
   const [mode, setMode] = useState<DemoFormMode>("onsite");
-  return <ElectronicaDemoForm mode={mode} onModeChange={setMode} />;
+  return (
+    <ElectronicaDemoForm
+      mode={mode}
+      onModeChange={setMode}
+      submitId={submitId}
+    />
+  );
 }
 
 export function ElectronicaDemoForm({
   mode,
   onModeChange,
+  submitId,
 }: {
   mode: DemoFormMode;
   onModeChange: (mode: DemoFormMode) => void;
+  submitId?: string;
 }) {
   const isVirtual = mode === "virtual";
 
@@ -327,6 +344,8 @@ export function ElectronicaDemoForm({
 
             {/* Submit — Global Primary CTA */}
             <button
+              id={submitId}
+              data-analytics-id={submitId}
               type="submit"
               disabled={isSubmitting}
               className={`${PRIMARY_CTA_SHADOW} ${gilroySemiBold.className} relative mt-[20px] flex h-[48px] w-full shrink-0 cursor-pointer items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-[1.005] disabled:opacity-60`}

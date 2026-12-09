@@ -1,11 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import {
   gilroySemiBold,
   interMedium,
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
-import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** Light-theme section tokens (per source screenshot). */
 const SECTION_BG = "#F4F4EF";
@@ -14,27 +12,6 @@ const TEXT_DARK = "#141414";
 const TEXT_GRAY = "#52525B";
 const GREEN_DARK = "#3E8E1C";
 const BORDER_LIGHT = "rgba(20,20,20,0.12)";
-
-/** NOTE: eyebrow, small copy lines + media captions marked sample are SAMPLE text (source screenshot illegible). */
-const EYEBROW = "YOUR IDEA. YOUR MODEL. YOUR NEXT INNOVATION";
-
-const STEPS = [
-  {
-    no: "01",
-    title: "Choose.",
-    desc: "Pick a supported AI model.",
-  },
-  {
-    no: "02",
-    title: "Deploy.",
-    desc: "Send it from your smartphone with NuraSync.",
-  },
-  {
-    no: "03",
-    title: "Experience.",
-    desc: "Watch AI run on real silicon.",
-  },
-];
 
 const EVK_BENEFIT_CARDS = [
   {
@@ -169,103 +146,9 @@ export function ElectronicaGetStartedSection() {
           ========================================================================= */}
       <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
         <div className="w-[1240px] pb-[56px] pt-[56px]">
-          {/* ------------------------------ Top Row ------------------------------ */}
-          <div className="flex w-full flex-row items-stretch gap-[24px]">
-            {/* Left: Copy + Steps */}
-            <div className="flex min-w-0 flex-1 flex-col items-start">
-              {/* Eyebrow */}
-              <ElectronicaEyebrow label={EYEBROW} variant="light" />
-
-              {/* Title */}
-              <h2
-                className={`${gilroySemiBold.className} mt-[18px] m-0 text-[48px] font-semibold leading-[54px] tracking-[-0.01em] not-italic [word-break:break-word]`}
-                style={{ color: TEXT_DARK }}
-              >
-                Give us 15 minutes.
-                <br />
-                <span style={{ color: GREEN_DARK }}>
-                  We&apos;ll show you why
-                  <br />
-                  NuraSense EVK matters.
-                </span>
-              </h2>
-
-              {/* Description */}
-              <p
-                className={`${interRegular.className} mt-[16px] max-w-[540px] text-[15px] font-normal leading-[23px] [word-break:break-word]`}
-                style={{ color: TEXT_GRAY }}
-              >
-                NuraSense EVK helps teams evaluate on-device AI faster by moving
-                from model to real hardware quickly, using NuraSync and the
-                Model Zoo.
-              </p>
-
-              {/* Steps */}
-              <div className="mt-[24px] grid w-full max-w-[560px] grid-cols-3 gap-[20px]">
-                {STEPS.map((step) => (
-                  <div
-                    key={step.no}
-                    className="flex flex-col items-start border-t"
-                    style={{ borderColor: BORDER_LIGHT }}
-                  >
-                    <span
-                      className={`${interMedium.className} mt-[10px] text-[11px] font-medium tracking-[0.06em] not-italic`}
-                      style={{ color: TEXT_GRAY }}
-                    >
-                      {step.no}
-                    </span>
-                    <span
-                      className={`${gilroySemiBold.className} mt-[4px] text-[18px] font-semibold leading-[24px] not-italic`}
-                      style={{ color: TEXT_DARK }}
-                    >
-                      {step.title}
-                    </span>
-                    <span
-                      className={`${interRegular.className} mt-[4px] text-[13px] font-normal leading-[18px] [word-break:break-word]`}
-                      style={{ color: TEXT_GRAY }}
-                    >
-                      {step.desc}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Green Highlight Line */}
-              <p
-                className={`${gilroySemiBold.className} mt-[22px] text-[16px] font-semibold leading-[22px] not-italic`}
-                style={{ color: GREEN_DARK }}
-              >
-                No code. No laptop. Faster evaluation.
-              </p>
-
-              {/* Download NuraSense Product Brief CTA */}
-              <a
-                href="https://ambientwebasset.blob.core.windows.net/website-assets/NuraSense-Product-Brief.pdf"
-                download="NuraSense-Product-Brief.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${gilroySemiBold.className} mt-[16px] inline-flex h-[42px] items-center justify-center rounded-[8px] px-[20px] text-[14px] font-semibold not-italic transition-transform duration-200 hover:scale-[1.01]`}
-                style={{ background: "#53D824", color: "#0A0A0A" }}
-              >
-                Download NuraSense Product Brief
-              </a>
-            </div>
-
-            {/* Right: Dark Media Card */}
-            <div className="relative w-[620px] shrink-0 overflow-clip rounded-[16px] bg-[#0a0d0a]">
-              <img
-                src="/electronica/nurasync-evk-coin-cell.jpg"
-                alt="NuraSync app deploying a model wirelessly to the NuraSense Evaluation Kit"
-                className="pointer-events-none absolute inset-0 size-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-
           {/* ------------------------- Model Zoo & EVK Highlight Card ------------------------- */}
           <div
-            className="relative mt-[32px] overflow-hidden rounded-[16px] border p-[36px]"
+            className="relative overflow-hidden rounded-[16px] border p-[36px]"
             style={{ background: CARD_BG, borderColor: BORDER_LIGHT }}
           >
             <div className="flex w-full flex-row items-stretch gap-[32px]">
@@ -426,94 +309,9 @@ export function ElectronicaGetStartedSection() {
         className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden"
         style={{ background: SECTION_BG }}
       >
-        {/* Eyebrow */}
-        <ElectronicaEyebrow label={EYEBROW} variant="light" />
-
-        {/* Title */}
-        <h2
-          className={`${gilroySemiBold.className} mt-[18px] m-0 text-[32px] font-semibold leading-[38px] tracking-[-0.01em] not-italic [word-break:break-word]`}
-          style={{ color: TEXT_DARK }}
-        >
-          Give us 15 minutes.
-          <br />
-          <span style={{ color: GREEN_DARK }}>
-            We&apos;ll show you why NuraSense EVK matters.
-          </span>
-        </h2>
-
-        {/* Description */}
-        <p
-          className={`${interRegular.className} mt-[14px] w-full text-[16px] font-normal leading-[25px]`}
-          style={{ color: TEXT_GRAY }}
-        >
-          NuraSense EVK helps teams evaluate on-device AI faster by moving from
-          model to real hardware quickly, using NuraSync and the Model Zoo.
-        </p>
-
-        {/* Steps */}
-        <div className="mt-[24px] flex w-full flex-col">
-          {STEPS.map((step, i) => (
-            <div
-              key={step.no}
-              className={`flex flex-col items-start py-[14px] ${i > 0 ? "border-t" : ""}`}
-              style={{ borderColor: BORDER_LIGHT }}
-            >
-              <span
-                className={`${interMedium.className} text-[11px] font-medium tracking-[0.06em] not-italic`}
-                style={{ color: TEXT_GRAY }}
-              >
-                {step.no}
-              </span>
-              <span
-                className={`${gilroySemiBold.className} mt-[2px] text-[18px] font-semibold leading-[24px] not-italic`}
-                style={{ color: TEXT_DARK }}
-              >
-                {step.title}
-              </span>
-              <span
-                className={`${interRegular.className} mt-[4px] text-[13px] font-normal leading-[19px]`}
-                style={{ color: TEXT_GRAY }}
-              >
-                {step.desc}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Green Highlight */}
-        <p
-          className={`${gilroySemiBold.className} mt-[20px] text-[15px] font-semibold leading-[21px] not-italic`}
-          style={{ color: GREEN_DARK }}
-        >
-          No code. No laptop. Faster evaluation.
-        </p>
-
-        {/* Download NuraSense Product Brief CTA */}
-        <a
-          href="https://ambientwebasset.blob.core.windows.net/website-assets/NuraSense-Product-Brief.pdf"
-          download="NuraSense-Product-Brief.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${gilroySemiBold.className} mt-[14px] inline-flex h-[42px] items-center justify-center rounded-[8px] px-[20px] text-[14px] font-semibold not-italic transition-transform duration-200 hover:scale-[1.01]`}
-          style={{ background: "#53D824", color: "#0A0A0A" }}
-        >
-          Download NuraSense Product Brief
-        </a>
-
-        {/* Dark Media Card */}
-        <div className="relative mt-[24px] aspect-[4/3] w-full overflow-clip rounded-[16px] bg-[#0a0d0a]">
-          <img
-            src="/electronica/nurasync-evk-coin-cell.jpg"
-            alt="NuraSync app deploying a model wirelessly to the NuraSense Evaluation Kit"
-            className="pointer-events-none absolute inset-0 size-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
         {/* Model Zoo Highlight Card */}
         <div
-          className="mt-[32px] w-full rounded-[16px] border p-[20px]"
+          className="w-full rounded-[16px] border p-[20px]"
           style={{ background: CARD_BG, borderColor: BORDER_LIGHT }}
         >
           <div className="flex items-center gap-[12px]">

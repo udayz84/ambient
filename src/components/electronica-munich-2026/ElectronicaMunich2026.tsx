@@ -5,6 +5,7 @@ import { ElectronicaModelLibrary } from "./ElectronicaModelLibrary";
 import { ElectronicaEnergySection } from "./ElectronicaEnergySection";
 import { ElectronicaGpx10Section } from "./ElectronicaGpx10Section";
 import { ElectronicaGetStartedSection } from "./ElectronicaGetStartedSection";
+import { ElectronicaLabToProductSection } from "./ElectronicaLabToProductSection";
 import { ElectronicaClosingCtaSection } from "./ElectronicaClosingCtaSection";
 import { ElectronicaFaqSection } from "./ElectronicaFaqSection";
 
@@ -27,7 +28,9 @@ export function ElectronicaMunich2026({ winsData }: { winsData?: any }) {
         <div id="casestudies" className="scroll-mt-[90px]" />
         <ApplicationsPageWins data={winsData} />
       </div>
-      {/* Section 7: Get Started (light) — 15 minutes + Model Zoo highlight */}
+      {/* Section 6: 01 Validate / 02 Compile / 03 Integrate */}
+      <ElectronicaLabToProductSection />
+      {/* Section 7: Get Started (light) — Model Zoo & EVK highlight */}
       <ElectronicaGetStartedSection />
       {/* Section 8: Closing CTA — "You've seen what's possible." + demo form */}
       <ElectronicaClosingCtaSection />

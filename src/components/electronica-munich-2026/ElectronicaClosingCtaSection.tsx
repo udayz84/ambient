@@ -109,7 +109,7 @@ export function ElectronicaClosingCtaSection() {
 
         {/* Right: Demo Booking Form Card (same form as the hero) */}
         <div className="absolute left-[820px] top-[80px] z-20 w-[520px]">
-          <ElectronicaDemoFormSelfContained />
+          <ElectronicaDemoFormSelfContained submitId="ces2027_closing_cta_submit" />
         </div>
       </TabletScaleCanvas>
 
@@ -166,7 +166,7 @@ export function ElectronicaClosingCtaSection() {
 
         {/* Form Card */}
         <div className="mt-[24px] w-full">
-          <ElectronicaDemoFormSelfContained />
+          <ElectronicaDemoFormSelfContained submitId="ces2027_closing_cta_submit" />
         </div>
       </div>
     </section>

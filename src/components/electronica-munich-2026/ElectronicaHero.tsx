@@ -12,7 +12,7 @@ import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
 import { ElectronicaDemoForm } from "./ElectronicaDemoForm";
 import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
-const GIVEAWAY_IMAGE = "/electronica/nurasense-eval-kit-hardware.jpg";
+const GIVEAWAY_IMAGE = "/electronica/nurasense-eval-kit-board.jpg";
 const SUITE_IMAGE = "/electronica/venetian-private-suite.jpg";
 
 export type DemoFormMode = "onsite" | "virtual";
@@ -100,11 +100,11 @@ export function ElectronicaHero() {
             </div>
 
             {/* Giveaway Card overlapping bottom of suite visual */}
-            <div className="relative z-10 -mt-[64px] ml-[44px] flex w-[460px] items-center gap-[16px] rounded-[10px] border border-[rgba(83,216,36,0.45)] bg-[#0b130a]/95 p-[12px] shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-md">
+            <div className="relative z-10 mx-auto -mt-[64px] flex w-[460px] items-center gap-[16px] rounded-[10px] border border-[rgba(83,216,36,0.45)] bg-[#0b130a]/95 p-[12px] shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-md">
               <img
                 src={GIVEAWAY_IMAGE}
                 alt="NuraSense Evaluation Kit with GPX10 Pro Silicon"
-                className="h-[96px] w-[176px] shrink-0 rounded-[6px] object-cover"
+                className="h-[120px] w-[176px] shrink-0 rounded-[6px] object-contain"
               />
               <div className="flex min-w-0 flex-col items-start">
                 <span
@@ -155,7 +155,11 @@ export function ElectronicaHero() {
         {/* Right Column: Demo Booking Form Card                */}
         {/* --------------------------------------------------+ */}
         <div ref={formAnchorRef} className="absolute left-[820px] top-[64px] z-20 w-[520px]">
-          <ElectronicaDemoForm mode={mode} onModeChange={setMode} />
+          <ElectronicaDemoForm
+            mode={mode}
+            onModeChange={setMode}
+            submitId="ces2027_hero_cta_submit"
+          />
         </div>
 
         {/* --------------------------------------------------+ */}
@@ -179,7 +183,7 @@ export function ElectronicaHero() {
               <span
                 className={`${gilroySemiBold.className} text-[22px] font-semibold leading-[28px] text-white not-italic`}
               >
-                Private suite
+                Exhibit Suite 30-217
               </span>
               <span
                 className={`${interRegular.className} mt-[4px] text-[14px] font-normal leading-[20px] text-white/60 not-italic`}
@@ -256,7 +260,7 @@ export function ElectronicaHero() {
           <img
             src={GIVEAWAY_IMAGE}
             alt="NuraSense Evaluation Kit with GPX10 Pro Silicon"
-            className="h-[140px] w-full shrink-0 rounded-[6px] object-cover sm:h-[96px] sm:w-[176px]"
+            className="h-[160px] w-full shrink-0 rounded-[6px] object-contain sm:h-[120px] sm:w-[176px]"
           />
           <div className="flex min-w-0 flex-col items-start">
             <span
@@ -301,7 +305,11 @@ export function ElectronicaHero() {
 
         {/* Form Card */}
         <div ref={formAnchorRef} className="mt-[28px] w-full">
-          <ElectronicaDemoForm mode={mode} onModeChange={setMode} />
+          <ElectronicaDemoForm
+            mode={mode}
+            onModeChange={setMode}
+            submitId="ces2027_hero_cta_submit"
+          />
         </div>
 
         {/* Stats Row */}
@@ -323,7 +331,7 @@ export function ElectronicaHero() {
               <span
                 className={`${gilroySemiBold.className} text-[20px] font-semibold leading-[26px] text-white not-italic`}
               >
-                Private suite
+                Exhibit Suite 30-217
               </span>
               <span
                 className={`${interRegular.className} mt-[2px] text-[14px] font-normal leading-[20px] text-white/60 not-italic`}

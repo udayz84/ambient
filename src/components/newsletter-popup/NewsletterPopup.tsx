@@ -32,7 +32,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
 
   useEffect(() => {
     if (isCes2027) return;
-    // Shows 6 seconds after page load (after cookie consent is decided);
+    // Shows 8 seconds after page load (after cookie consent is decided);
     // stays dismissed for the rest of the session once closed or submitted.
     if (
       localStorage.getItem(SUBSCRIBED_KEY) ||
@@ -40,7 +40,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
     )
       return;
 
-    const POPUP_DELAY_MS = 6000;
+    const POPUP_DELAY_MS = 8000;
     let timer: number | undefined;
 
     const scheduleShow = () => {
@@ -67,7 +67,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
       window.addEventListener("load", startAfterLoad, { once: true });
     }
 
-    // When cookie consent is chosen (accept/reject), wait a full 6s before showing newsletter
+    // When cookie consent is chosen (accept/reject), wait a full 8s before showing newsletter
     const unsubscribe = subscribeCookieConsent(() => {
       scheduleShow();
     });
