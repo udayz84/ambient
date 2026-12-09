@@ -80,7 +80,21 @@ export function ShopWaysToBuy() {
                 <h3
                   className={`${gilroyMedium.className} text-[22px] leading-[28px] font-medium text-white sm:text-[24px] sm:leading-[30px] md:text-[28px] md:leading-[34px]`}
                 >
-                  {card.title}
+                  {card.id === "samples" ? (
+                    <span className="inline-flex flex-wrap items-center gap-x-[8px] gap-y-[4px]">
+                      <span>Buy on</span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/shop/digikey-logo.webp"
+                        alt="DigiKey"
+                        width={644}
+                        height={180}
+                        className="h-[22px] w-auto translate-y-[1px] object-contain sm:h-[24px] md:h-[28px]"
+                      />
+                    </span>
+                  ) : (
+                    card.title
+                  )}
                 </h3>
 
                 <div className="relative h-[1px] w-[151.832px] max-w-full">

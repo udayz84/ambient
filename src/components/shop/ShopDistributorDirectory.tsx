@@ -291,7 +291,7 @@ export function ShopDistributorDirectory() {
         {/* Distributor card grid */}
         <div
           id="distributor-grid"
-          className="grid w-full scroll-mt-[120px] grid-cols-1 gap-[16px] sm:gap-[20px] md:grid-cols-2 lg:grid-cols-3"
+          className="grid w-full scroll-mt-[240px] grid-cols-1 gap-[16px] sm:scroll-mt-[320px] sm:gap-[20px] md:grid-cols-2 md:scroll-mt-[360px] lg:grid-cols-3"
         >
           {filteredDistributors.map((distributor) => (
             <DistributorCard key={distributor.id} distributor={distributor} />
