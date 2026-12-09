@@ -28,11 +28,11 @@ export function ArticleDetail({
   const dateStr = data?.date;
   const formattedDate = dateStr
     ? new Date(dateStr).toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-        timeZone: "UTC"
-      })
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC"
+    })
     : null;
 
   const cards: LatestNewsArticle[] =
@@ -100,7 +100,7 @@ export function ArticleDetail({
                 </span>
               )}
             </div>
-            
+
             <h1
               className={`${gilroyMedium.className} text-[32px] leading-[1.2] min-[1024px]:text-[64px] min-[1024px]:leading-[1.1] font-medium text-white tracking-[-0.02em] w-full max-w-[1200px] px-[20px]`}
             >
@@ -124,7 +124,14 @@ export function ArticleDetail({
                 [&_a]:text-[#53d824] [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-white hover:[&_a]:decoration-[#53d824] transition-all 
                 [&_img]:rounded-[12px] [&_img]:w-full [&_img]:h-auto [&_img]:object-cover [&_img]:my-[32px] min-[1024px]:[&_img]:my-[40px] [&_img]:border [&_img]:border-white/10 [&_img]:shadow-xl 
                 [&>blockquote]:border-l-[4px] [&>blockquote]:border-[#53d824] [&>blockquote]:bg-white/5 [&>blockquote]:rounded-r-[8px] [&>blockquote]:py-[16px] min-[1024px]:[&>blockquote]:py-[24px] [&>blockquote]:px-[20px] min-[1024px]:[&>blockquote]:px-[32px] [&>blockquote]:italic [&>blockquote]:text-white/90 [&>blockquote]:my-[32px] min-[1024px]:[&>blockquote]:my-[40px] [&>blockquote>p]:mb-0
-                [&>hr]:border-white/10 [&>hr]:my-[48px]`}
+                [&>hr]:border-white/10 [&>hr]:my-[48px]
+                [&_.table]:my-[32px] [&_.table]:w-full [&_.table]:overflow-x-auto [&_.table]:rounded-[12px] [&_.table]:border [&_.table]:border-white/15
+                [&>table]:my-[32px] [&>table]:border [&>table]:border-white/15
+                [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-[14px] min-[1024px]:[&_table]:text-[15px] [&_table]:leading-[1.6]
+                [&_thead]:bg-white/[0.06] [&_thead]:border-b [&_thead]:border-white/15
+                [&_th]:px-[16px] [&_th]:py-[14px] [&_th]:font-semibold [&_th]:text-white [&_th_*]:!text-white [&_th]:border-r [&_th]:border-white/10 last:[&_th]:border-r-0
+                [&_tbody_tr]:border-b [&_tbody_tr]:border-white/10 last:[&_tbody_tr]:border-b-0 odd:[&_tbody_tr]:bg-white/[0.015] hover:[&_tbody_tr]:bg-white/[0.04] [&_tbody_tr]:transition-colors
+                [&_td]:px-[16px] [&_td]:py-[14px] [&_td]:align-top [&_td]:text-[#d4d4d4] [&_td_*]:!text-[#d4d4d4] [&_td_a]:!text-[#53d824] [&_td]:border-r [&_td]:border-white/10 last:[&_td]:border-r-0 [&_td_p]:mb-0`}
                 dangerouslySetInnerHTML={{ __html: body }}
               />
             ) : (
