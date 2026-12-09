@@ -115,7 +115,10 @@ export async function POST(req: Request): Promise<Response> {
   const company = String(body.company ?? "").trim() || undefined;
   const phone = String(body.phone ?? "").trim() || undefined;
   const details = String(body.details ?? "").trim() || undefined;
+  const demoType = String(body.demoType ?? "").trim() || undefined;
   const visitDate = String(body.visitDate ?? "").trim() || undefined;
+  const timeSlot = String(body.timeSlot ?? "").trim() || undefined;
+  const formSource = String(body.formSource ?? "").trim() || undefined;
   const product = String(body.product ?? "").trim() || undefined;
   const variant = String(body.variant ?? "").trim() || undefined;
   const resourceTitle = String(body.resourceTitle ?? "").trim() || undefined;
@@ -202,15 +205,16 @@ export async function POST(req: Request): Promise<Response> {
       console.error("[newsletter-mailchimp] error:", err);
     });
 
-    // If lead is from the Electronica landing page or tagged for Electronica, store in Strapi
-    const isElectronicaLead =
-      formKey.includes("electronica") ||
-      formKey.includes("evalkit") ||
-      Boolean(customTags && customTags.some((t) => t.includes("electronica")));
+    // Store CES 2027 demo leads in the dedicated Strapi `ces-2027-lead` collection type
+    const isCes2027Lead =
+      sourcePage === "/CES-2027" ||
+      formKey === "electronica-evalkit" ||
+      formKey.includes("ces-2027") ||
+      Boolean(customTags && customTags.some((t) => t.includes("ces-2027")));
 
-    if (isElectronicaLead) {
+    if (isCes2027Lead) {
       try {
-        await fetch(`${STRAPI_URL}/api/electronica-leads/submit`, {
+        const strapiRes = await fetch(`${STRAPI_URL}/api/ces-2027-leads/submit`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -220,21 +224,68 @@ export async function POST(req: Request): Promise<Response> {
               lastName,
               company,
               phone,
+              demoType: demoType ?? "onsite",
+              visitDate,
+              timeSlot,
+              formSource,
               formKey,
               details: [
                 product ? `Product: ${product}` : "",
                 variant && variant !== product ? `Variant: ${variant}` : "",
                 details ? `Details: ${details}` : "",
               ].filter(Boolean).join(" | ") || undefined,
-              tags: customTags ?? ["electronica-2026"],
-              sourceUrl: "/CES-2027",
+              tags: customTags ?? ["ces-2027"],
+              sourceUrl: sourcePage || "/CES-2027",
               subscribed: marketingConsent,
             },
           }),
           signal: AbortSignal.timeout(5000),
         });
+        if (!strapiRes.ok) {
+          const errText = await strapiRes.text().catch(() => "");
+          console.error(
+            `[newsletter-strapi-lead] ces-2027-leads/submit returned ${strapiRes.status}:`,
+            errText,
+          );
+        }
       } catch (err) {
-        console.error("[newsletter-strapi-lead] error saving electronica lead:", err);
+        console.error("[newsletter-strapi-lead] error saving CES 2027 lead:", err);
+      }
+    } else {
+      // If lead is from the Electronica landing page or tagged for Electronica, store in Strapi
+      const isElectronicaLead =
+        formKey.includes("electronica") ||
+        formKey.includes("evalkit") ||
+        Boolean(customTags && customTags.some((t) => t.includes("electronica")));
+
+      if (isElectronicaLead) {
+        try {
+          await fetch(`${STRAPI_URL}/api/electronica-leads/submit`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              data: {
+                email,
+                firstName,
+                lastName,
+                company,
+                phone,
+                formKey,
+                details: [
+                  product ? `Product: ${product}` : "",
+                  variant && variant !== product ? `Variant: ${variant}` : "",
+                  details ? `Details: ${details}` : "",
+                ].filter(Boolean).join(" | ") || undefined,
+                tags: customTags ?? ["electronica-2026"],
+                sourceUrl: sourcePage || "/CES-2027",
+                subscribed: marketingConsent,
+              },
+            }),
+            signal: AbortSignal.timeout(5000),
+          });
+        } catch (err) {
+          console.error("[newsletter-strapi-lead] error saving electronica lead:", err);
+        }
       }
     }
   });

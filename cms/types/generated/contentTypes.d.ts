@@ -687,6 +687,51 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiCes2027LeadCes2027Lead extends Struct.CollectionTypeSchema {
+  collectionName: 'ces_2027_leads';
+  info: {
+    description: 'Demo booking and EVK giveaway leads from the CES 2027 landing page';
+    displayName: 'CES 2027 Leads';
+    pluralName: 'ces-2027-leads';
+    singularName: 'ces-2027-lead';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    company: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    demoType: Schema.Attribute.String & Schema.Attribute.DefaultTo<'onsite'>;
+    details: Schema.Attribute.Text;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    firstName: Schema.Attribute.String;
+    formKey: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'electronica-evalkit'>;
+    formSource: Schema.Attribute.String;
+    lastName: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ces-2027-lead.ces-2027-lead'
+    > &
+      Schema.Attribute.Private;
+    phone: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    sourceUrl: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/CES-2027'>;
+    subscribed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    tags: Schema.Attribute.JSON;
+    timeSlot: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    visitDate: Schema.Attribute.String;
+  };
+}
+
 export interface ApiCompanyPageCompanyPage extends Struct.SingleTypeSchema {
   collectionName: 'company_pages';
   info: {
@@ -2283,6 +2328,7 @@ declare module '@strapi/strapi' {
       'api::article.article': ApiArticleArticle;
       'api::calendar-booking.calendar-booking': ApiCalendarBookingCalendarBooking;
       'api::careers-page.careers-page': ApiCareersPageCareersPage;
+      'api::ces-2027-lead.ces-2027-lead': ApiCes2027LeadCes2027Lead;
       'api::company-page.company-page': ApiCompanyPageCompanyPage;
       'api::contact-form-detail.contact-form-detail': ApiContactFormDetailContactFormDetail;
       'api::contact-page.contact-page': ApiContactPageContactPage;

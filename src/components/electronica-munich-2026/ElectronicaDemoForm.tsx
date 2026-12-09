@@ -129,11 +129,17 @@ export function ElectronicaDemoForm({
           formKey: "electronica-evalkit",
           firstName: firstName || undefined,
           lastName: lastName || undefined,
-          visitDate: !isVirtual && visitDate ? visitDate : undefined,
+          demoType: isVirtual ? "virtual" : "onsite",
+          visitDate: isVirtual ? VIRTUAL_OPTION : visitDate || undefined,
+          timeSlot: isVirtual
+            ? "Book a virtual demo with us"
+            : timeSlot || undefined,
+          formSource: submitId || undefined,
+          sourcePage: "/CES-2027",
           details: details || undefined,
           tags: isVirtual
-            ? ["electronica-2026", "electronica-evalkit", "virtual-demo"]
-            : ["electronica-2026", "electronica-evalkit"],
+            ? ["ces-2027", "electronica-evalkit", "virtual-demo"]
+            : ["ces-2027", "electronica-evalkit"],
         }),
       });
       if (!res.ok) {

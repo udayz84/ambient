@@ -51,7 +51,7 @@ export function ElectronicaHero() {
           TabletScaleCanvas auto-scales proportionately down to 600px / 768px tablet
           with exact ±0px deviation from desktop specifications.
           ========================================================================= */}
-      <TabletScaleCanvas className="relative hidden h-[880px] w-[1440px] shrink-0 min-[600px]:block">
+      <TabletScaleCanvas className="relative hidden h-[908px] w-[1440px] shrink-0 min-[600px]:block">
         {/* --------------------------------------------------+ */}
         {/* Left Column: Eyebrow, Title, Copy, Suite, Giveaway */}
         {/* --------------------------------------------------+ */}

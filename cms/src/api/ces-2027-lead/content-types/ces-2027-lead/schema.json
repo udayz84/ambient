@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ces_2027_leads",
+  "info": {
+    "singularName": "ces-2027-lead",
+    "pluralName": "ces-2027-leads",
+    "displayName": "CES 2027 Leads",
+    "description": "Demo booking and EVK giveaway leads from the CES 2027 landing page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "firstName": {
+      "type": "string"
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "demoType": {
+      "type": "string",
+      "default": "onsite"
+    },
+    "visitDate": {
+      "type": "string"
+    },
+    "timeSlot": {
+      "type": "string"
+    },
+    "formSource": {
+      "type": "string"
+    },
+    "formKey": {
+      "type": "string",
+      "default": "electronica-evalkit",
+      "required": true
+    },
+    "details": {
+      "type": "text"
+    },
+    "tags": {
+      "type": "json"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "default": "/CES-2027"
+    },
+    "subscribed": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
