@@ -19,21 +19,21 @@ type CardData = {
 const CARDS: CardData[] = [
   {
     number: "01",
-    title: "VALIDATE",
-    body: "Test your TensorFlow/PyTorch models on the NuraSense Evaluation Kit and flash demos wirelessly with ApplicationForge.",
+    title: "CHOOSE.",
+    body: "Pick a ready-to-run AI model from the Ambient Model Zoo.",
     image: "/electronica/lab-workflow-1.jpg",
   },
   {
     number: "02",
-    title: "COMPILE",
-    body: "Use ModelForge to quantize and compile your models for ultra-low-power A-Cube execution.",
-    image: "/electronica/lab-workflow-2.jpg",
+    title: "DEPLOY.",
+    body: "Send it wirelessly from your smartphone to the NuraSense EVK using NuraSync.",
+    image: "/electronica/lab-workflow-3.jpg",
   },
   {
     number: "03",
-    title: "INTEGRATE",
-    body: "Drop our production System-on-Modules (SOMs) into your space-constrained carrier board.",
-    image: "/electronica/lab-workflow-3.jpg",
+    title: "EXPERIENCE.",
+    body: "See AI process real-world signals and deliver live inference results on real silicon.",
+    image: "/electronica/lab-workflow-2.jpg",
   },
 ];
 
