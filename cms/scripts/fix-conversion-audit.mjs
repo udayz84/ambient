@@ -139,21 +139,22 @@ async function run() {
     if (!form || !Array.isArray(form.tracks)) {
       warn('contact-page form/tracks not found — skipping');
     } else {
-      for (const track of form.tracks) {
-        const fields = Array.isArray(track.form) ? track.form : [];
+      const cleanField = (f) => ({ label: f.label, placeholder: f.placeholder, field_type: f.field_type });
+      // Trim EVERY track and write the whole form back in ONE PUT — per-track
+      // writes each carried stale siblings and overwrote earlier trims.
+      const trimmedTracks = form.tracks.map((t) => {
+        const fields = Array.isArray(t.form) ? t.form : [];
         const kept = fields.filter((f) => KEEP.includes((f.label || '').trim()) || f.field_type === 'textarea');
-        const dropped = fields.filter((f) => !kept.includes(f));
-        if (dropped.length === 0) {
-          log(`  [ok]     ${track.label} — already trimmed (${fields.length} fields)`);
-          continue;
+        return { label: t.label, before: fields.length, after: kept.length, kept, dropped: fields.length - kept.length };
+      });
+      const needsFix = trimmedTracks.some((t) => t.before !== t.after);
+      if (!needsFix) {
+        for (const t of trimmedTracks) log(`  [ok]     ${t.label} — already trimmed (${t.after} fields)`);
+      } else if (DRY_RUN) {
+        for (const t of trimmedTracks) {
+          if (t.before !== t.after) log(`  [dry]    ${t.label}: ${t.before} -> ${t.after} fields`);
         }
-        if (DRY_RUN) {
-          log(`  [dry]    ${track.label}: ${fields.length} -> ${kept.length} fields (drop: ${dropped.map((f) => f.label).join(', ')})`);
-          continue;
-        }
-        // PUT replaces the whole form component; strip component ids and
-        // send editable attributes only.
-        const cleanField = (f) => ({ label: f.label, placeholder: f.placeholder, field_type: f.field_type });
+      } else {
         await putSingle(`/api/contact-page`, {
           data: {
             form: {
@@ -163,16 +164,19 @@ async function run() {
               checkbox_label: form.checkbox_label,
               submit_label: form.submit_label,
               submit_href: form.submit_href,
-              tracks: form.tracks.map((t) => ({
+              tracks: form.tracks.map((t, i) => ({
                 label: t.label,
                 description: t.description,
                 icon: t.icon?.id ?? undefined,
-                form: (t.label === track.label ? kept : t.form || []).map(cleanField),
+                form: trimmedTracks[i].kept.map(cleanField),
               })),
             },
           },
         });
-        log(`  [fixed]  ${track.label}: ${fields.length} -> ${kept.length} fields (dropped: ${dropped.map((f) => f.label).join(', ')})`);
+        for (const t of trimmedTracks) {
+          if (t.before !== t.after) log(`  [fixed]  ${t.label}: ${t.before} -> ${t.after} fields`);
+          else log(`  [ok]     ${t.label} — ${t.after} fields (unchanged)`);
+        }
       }
     }
   }
