@@ -41,7 +41,26 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
       return;
 
     const POPUP_DELAY_MS = 8000;
+    const STACKED_RETRY_MS = 5000;
+    const MAX_STACKED_RETRIES = 6;
+    let retryCount = 0;
     let timer: number | undefined;
+
+    // Every site modal locks body scroll while open — use that as the
+    // "another modal is in front" signal so the newsletter never stacks on
+    // top of the SDK/booking/download forms; retry a few times instead.
+    const openWhenFree = (delay: number) => {
+      timer = window.setTimeout(() => {
+        if (document.body.style.overflow === "hidden") {
+          if (retryCount < MAX_STACKED_RETRIES) {
+            retryCount += 1;
+            openWhenFree(STACKED_RETRY_MS);
+          }
+          return;
+        }
+        setOpen(true);
+      }, delay);
+    };
 
     const scheduleShow = () => {
       if (
@@ -52,7 +71,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
       // Priority order: First cookie consent, then newsletter
       if (!getHasCookieConsentSnapshot()) return;
       if (timer) window.clearTimeout(timer);
-      timer = window.setTimeout(() => setOpen(true), POPUP_DELAY_MS);
+      openWhenFree(POPUP_DELAY_MS);
     };
 
     const startAfterLoad = () => {
@@ -271,14 +290,14 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
         >
           {`By providing your email, you consent to receive promotional emails from Ambient, and acknowledge our `}
           <a
-            href="#"
+            href="/terms-conditions"
             className="underline decoration-solid [text-underline-position:from-font]"
           >
             terms &amp; conditions
           </a>
           {` along with our `}
           <a
-            href="#"
+            href="/privacy-policy"
             className="underline decoration-solid [text-underline-position:from-font]"
           >
             privacy policy

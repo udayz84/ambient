@@ -61,7 +61,15 @@ export function buildMetadata(
   seo: SeoData | null | undefined,
   fallback: Fallback
 ): Metadata {
-  const title = seo?.meta_title?.trim() || fallback.title;
+  const rawTitle = seo?.meta_title?.trim() || fallback.title;
+  // CMS meta_titles sometimes already end with the site suffix, and the root
+  // layout template ("%s | Ambient Scientific") appends it again — producing
+  // "X | Ambient Scientific | Ambient Scientific" in <title>. Strip one
+  // trailing occurrence so the template yields the intended single suffix.
+  const SITE_SUFFIX = " | Ambient Scientific";
+  const title = rawTitle.endsWith(SITE_SUFFIX)
+    ? rawTitle.slice(0, rawTitle.length - SITE_SUFFIX.length)
+    : rawTitle;
   const description = seo?.meta_description?.trim() || fallback.description;
 
   const metadata: Metadata = { title, description };

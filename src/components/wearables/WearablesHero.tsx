@@ -174,7 +174,7 @@ export function WearablesHero({
                 aria-hidden
               />
             </div>
-            <div
+            <h1
               ref={fitRef}
               className={`${gilroyMedium.className} relative w-full text-center text-[46px] leading-[49px] font-medium text-transparent not-italic [word-break:break-word]`}
               style={{
@@ -192,7 +192,7 @@ export function WearablesHero({
                   {line}
                 </span>
               ))}
-            </div>
+            </h1>
           </div>
         </div>
 

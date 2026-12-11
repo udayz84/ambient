@@ -6,6 +6,7 @@ import { useState } from "react";
 import { mediaUrl } from "@/lib/strapi";
 import { useFitText } from "../shared/FitText";
 import { dmMono, gilroyMedium, interRegular } from "../hero/fonts";
+import { ProductBriefModal } from "./ProductBriefModal";
 import { Corners } from "../shared/Corners";
 import { TagBadge } from "../hero/TagBadge";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
@@ -53,6 +54,13 @@ function splitLines(value: string): string[] {
  */
 export function ProductsArchitecture({ data }: { data?: any }) {
   const [hoveredIndex, setHoveredIndex] = useState(-1);
+  // Datasheet gating policy (client decision): ALL datasheet downloads go
+  // through the gated lead-capture modal — no direct PDF links.
+  const [datasheetModalOpen, setDatasheetModalOpen] = useState(false);
+  const handleDatasheetClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setDatasheetModalOpen(true);
+  };
   const label = data?.label || FALLBACK_LABEL;
   const heading = data?.heading || FALLBACK_HEADING;
   const headingLines = splitLines(heading);
@@ -87,6 +95,7 @@ export function ProductsArchitecture({ data }: { data?: any }) {
             stats={stats}
             hoveredIndex={hoveredIndex}
             onHover={setHoveredIndex}
+            onDatasheetClick={handleDatasheetClick}
           />
         </TabletScaleCanvas>
       </section>
@@ -99,6 +108,15 @@ export function ProductsArchitecture({ data }: { data?: any }) {
         image={image}
         caption={caption}
         stats={stats}
+        onDatasheetClick={handleDatasheetClick}
+      />
+
+      <ProductBriefModal
+        isOpen={datasheetModalOpen}
+        onClose={() => setDatasheetModalOpen(false)}
+        title="Download Datasheet"
+        pdfUrl="/GPX10-Pro-Datasheet.pdf"
+        pdfName="GPX10-Pro-Datasheet.pdf"
       />
     </>
   );
@@ -298,6 +316,7 @@ function ProductsArchitectureDesktop({
   stats,
   hoveredIndex,
   onHover,
+  onDatasheetClick,
 }: {
   label: string;
   headingLines: string[];
@@ -307,6 +326,7 @@ function ProductsArchitectureDesktop({
   stats: any[];
   hoveredIndex: number;
   onHover: (i: number) => void;
+  onDatasheetClick: (e: React.MouseEvent) => void;
 }) {
   const fitRef = useFitText<HTMLHeadingElement>({});
   return (
@@ -400,8 +420,7 @@ function ProductsArchitectureDesktop({
           id="product_page_architecture_cta_download_datasheet"
           data-analytics-id="product_page_architecture_cta_download_datasheet"
           href="/GPX10-Pro-Datasheet.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={onDatasheetClick}
           className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[340px] px-[32px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-[1.02] cursor-pointer`}
         >
           <span
@@ -504,6 +523,7 @@ function ProductsArchitectureMobile({
   subtitle,
   image,
   stats,
+  onDatasheetClick,
 }: {
   label: string;
   headingLines: string[];
@@ -511,6 +531,7 @@ function ProductsArchitectureMobile({
   image: string | null;
   caption: string;
   stats: any[];
+  onDatasheetClick: (e: React.MouseEvent) => void;
 }) {
   const fitRef = useFitText<HTMLHeadingElement>({});
   return (
@@ -623,8 +644,7 @@ function ProductsArchitectureMobile({
               id="product_page_architecture_cta_download_datasheet_mobile"
               data-analytics-id="product_page_architecture_cta_download_datasheet_mobile"
               href="/GPX10-Pro-Datasheet.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={onDatasheetClick}
               className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-hidden cursor-pointer`}
             >
               <span

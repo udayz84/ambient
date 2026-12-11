@@ -10,6 +10,7 @@ export function ResourceDownloadModal({
   config,
   title,
   ctaLabel,
+  preview,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -18,6 +19,8 @@ export function ResourceDownloadModal({
   config?: PopupConfig;
   title?: string;
   ctaLabel?: string;
+  /** Optional ungated teaser text shown above the form (e.g. case-study excerpt). */
+  preview?: string;
 }) {
   return (
     <ProductBriefModal
@@ -29,6 +32,7 @@ export function ResourceDownloadModal({
       pdfName={pdfUrl ? pdfUrl.split("/").pop() : "download.pdf"}
       formKey="resource-download"
       ctaLabel={ctaLabel}
+      preview={preview}
     />
   );
 }

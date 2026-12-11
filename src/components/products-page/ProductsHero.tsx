@@ -11,6 +11,7 @@ import { AnimatedDotsBackground } from "../shared/AnimatedDotsBackground";
 import { TagBadge } from "../hero/TagBadge";
 import { ProductsScrollIndicator } from "./ProductsScrollIndicator";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
+import { ProductBriefModal } from "./ProductBriefModal";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 import { useState } from "react";
 import {
@@ -25,8 +26,11 @@ import {
 const FALLBACK_TITLE = "Full AI inference. \nOn a coin cell.";
 const FALLBACK_SUBTITLE =
   "The world's first energy-aware AI processor running real neural networks, not rule-based shortcuts, at microwatt power. Built on the A-Cube architecture.";
-const FALLBACK_PRIMARY = { label: "Request Evaluation Kit", href: "#" };
-const FALLBACK_SECONDARY = { label: "Download Product Brief", href: "#" };
+const FALLBACK_PRIMARY = { label: "Request Evaluation Kit", href: "/dvk" };
+const FALLBACK_SECONDARY = {
+  label: "Download Product Brief",
+  href: "/GPX10-Pro-Product-Brief.pdf",
+};
 
 function splitLines(value: string): string[] {
   return value.split("\n");
@@ -48,6 +52,13 @@ export function ProductsHero({ data, evalkitForm }: { data?: any; evalkitForm?: 
   const chipsetImageMobile = mediaUrl(data?.chipset_image_mobile) || chipsetImage;
   const strapiTags = Array.isArray(data?.tags) ? data.tags : [];
   const [isModalOpen, setIsModalOpen] = useState(false);
+  // Datasheet gating policy (client decision): ALL datasheet/brief downloads
+  // go through the gated lead-capture modal — no direct PDF links.
+  const [isBriefModalOpen, setIsBriefModalOpen] = useState(false);
+  const handleBriefClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsBriefModalOpen(true);
+  };
 
   return (
     <>
@@ -80,6 +91,7 @@ export function ProductsHero({ data, evalkitForm }: { data?: any; evalkitForm?: 
                 e.preventDefault();
                 setIsModalOpen(true);
               }}
+              onBriefClick={handleBriefClick}
             />
           </div>
           {/* Blend the coin image's bright right edge into black on screens
@@ -107,6 +119,7 @@ export function ProductsHero({ data, evalkitForm }: { data?: any; evalkitForm?: 
           e.preventDefault();
           setIsModalOpen(true);
         }}
+        onBriefClick={handleBriefClick}
       />
 
       <UpcomingProductsModal
@@ -115,6 +128,14 @@ export function ProductsHero({ data, evalkitForm }: { data?: any; evalkitForm?: 
         formContext="evalkit"
         config={evalkitForm || data?.evalkit_form}
         closeLabel="Back to Products"
+      />
+
+      <ProductBriefModal
+        isOpen={isBriefModalOpen}
+        onClose={() => setIsBriefModalOpen(false)}
+        title="Download Product Brief"
+        pdfUrl="/GPX10-Pro-Product-Brief.pdf"
+        pdfName="GPX10-Pro-Product-Brief.pdf"
       />
     </>
   );
@@ -127,6 +148,7 @@ function ProductsHeroDesktop({
   secondary,
   strapiTags,
   onCtaClick,
+  onBriefClick,
 }: {
   titleLines: string[];
   subtitle: string;
@@ -134,6 +156,7 @@ function ProductsHeroDesktop({
   secondary: { label: string; href: string };
   strapiTags: any[];
   onCtaClick: (e: React.MouseEvent, label: string) => void;
+  onBriefClick: (e: React.MouseEvent) => void;
 }) {
   const fitRef = useFitText<HTMLHeadingElement>({});
   return (
@@ -272,8 +295,7 @@ function ProductsHeroDesktop({
         <PrimaryCta href={primary.href} label={primary.label} onClick={onCtaClick}>{primary.label}</PrimaryCta>
         <SecondaryCta
           href={secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf"}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={onBriefClick}
           label={secondary.label}
         >
           {secondary.label}
@@ -372,6 +394,7 @@ function ProductsHeroMobile({
   chipsetImage,
   strapiTags,
   onCtaClick,
+  onBriefClick,
 }: {
   titleLines: string[];
   subtitle: string;
@@ -380,6 +403,7 @@ function ProductsHeroMobile({
   chipsetImage: string | null;
   strapiTags: any[];
   onCtaClick: (e: React.MouseEvent, label: string) => void;
+  onBriefClick: (e: React.MouseEvent) => void;
 }) {
   const fitRef = useFitText<HTMLHeadingElement>({});
   return (
@@ -498,8 +522,7 @@ function ProductsHeroMobile({
               id="product_page_hero_cta_download_product_brief"
               data-analytics-id="product_page_hero_cta_download_product_brief"
               href={secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf"}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={onBriefClick}
               className={`${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)]`}
               style={{ backgroundColor: SECONDARY_CTA_BG }}
             >

@@ -325,3 +325,8 @@ export const DEFAULT_SHOP_ITEM: NavSubItem = {
   href: "https://www.digikey.com/en/supplier-centers/ambient-scientific",
 };
 
+/** The specific orderable part on DigiKey (GPX10PRO module) — the header Shop
+ *  CTA deep-links here instead of the generic supplier page or /shop. */
+export const DIGIKEY_PART_URL =
+  "https://www.digikey.com/en/products/detail/ambient-scientific/CRT6P1GPX10S11/28771118";
+

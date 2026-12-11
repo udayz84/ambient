@@ -111,6 +111,7 @@ export function ResourcesFeaturedCard({
           onClose={() => setIsModalOpen(false)}
           pdfUrl={targetUrl}
           title={title}
+          preview={description}
           config={downloadForm}
         />
       )}

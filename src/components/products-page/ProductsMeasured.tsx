@@ -50,8 +50,14 @@ const FALLBACK_HEADING = "Not projected. \nMeasured in silicon.";
 const FALLBACK_SUBTITLE =
   "Here's GPX10 Pro against the alternatives a design team actually weighs.";
 const FALLBACK_MENU = "Measured proof";
-const FALLBACK_PRIMARY = { label: " Download the Full Datasheet", href: "#" };
-const FALLBACK_SECONDARY = { label: " Read the Architecture Whitepaper", href: "#" };
+const FALLBACK_PRIMARY = {
+  label: " Download the Full Datasheet",
+  href: "/GPX10-Pro-Product-Brief.pdf",
+};
+const FALLBACK_SECONDARY = {
+  label: " Read the Architecture Whitepaper",
+  href: "/resources#whitepapers",
+};
 
 function splitLines(value: string): string[] {
   return value.split("\n");
@@ -678,7 +684,7 @@ export function ProductsMeasured({
     secondary.href !== "#" &&
     !secondary.href.includes("Ambient-Subconscious-AI-On-GPX10-Pro")
       ? secondary.href
-      : "/Ambient-Scientific-Architecture-Whitepaper.pdf";
+      : "/resources#whitepapers";
   const cards: MeasuredCard[] =
     Array.isArray(data?.cards) && data.cards.length > 0
       ? data.cards.map(strapiCardToView)
@@ -798,14 +804,11 @@ export function ProductsMeasured({
             <PrimaryCta
               label={primary.label}
               href={datasheetHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={handleCtaClick}
             />
             <SecondaryCta
               label={secondary.label}
               href={whitepaperHref}
-              target="_blank"
-              rel="noopener noreferrer"
             />
           </div>
         </TabletScaleCanvas>
@@ -879,8 +882,10 @@ export function ProductsMeasured({
               id="product_page_specifications_cta_download_datasheet"
               data-analytics-id="product_page_specifications_cta_download_datasheet"
               href={datasheetHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                setBriefModalTitle(primary.label);
+              }}
               className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[240px] shrink-0 items-center justify-center overflow-hidden`}
             >
               <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
@@ -918,9 +923,9 @@ export function ProductsMeasured({
         title={briefModalTitle}
         onClose={() => setBriefModalTitle("")}
         config={formConfig || data?.whitepaper_form}
-        pdfUrl={data?.whitepaper_pdf || (secondary.href && secondary.href !== "#" ? secondary.href : "/Ambient-Subconscious-AI-On-GPX10-Pro.pdf")}
-        pdfName="Ambient-Subconscious-AI-On-GPX10-Pro.pdf"
-        formKey="whitepaper"
+        pdfUrl={datasheetHref}
+        pdfName={datasheetHref.split("/").pop() || "GPX10-Pro-Datasheet.pdf"}
+        formKey="product-brief"
       />
     </>
   );

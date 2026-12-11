@@ -4,7 +4,6 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { mediaUrl } from "@/lib/strapi";
-import { ProductBriefModal } from "../products-page/ProductBriefModal";
 import { gilroyMedium, interRegular } from "../hero/fonts";
 import { TagBadge } from "../hero/TagBadge";
 import { GradientTitle } from "../contact/contact-shared";
@@ -214,13 +213,14 @@ export function TechnologyPageHero({
   data?: any;
   config?: any;
 } = {}) {
-  const [isWhitepaperOpen, setIsWhitepaperOpen] = useState(false);
   const [isExplainerOpen, setIsExplainerOpen] = useState(false);
   const tagText = data?.tag?.text || FALLBACK_TAG;
   const titleText = data?.title || FALLBACK_TITLE;
   const descText = data?.subtitle || FALLBACK_DESCRIPTION;
   const primaryLabel = data?.primary_button?.label || FALLBACK_PRIMARY_LABEL;
-  const primaryHref = data?.primary_button?.href || "#";
+  // Canonical whitepaper destination (client decision): the gated download
+  // card on /resources — one URL, one gate, one analytics event.
+  const CANONICAL_WHITEPAPER_URL = "/resources#whitepapers";
   const secondaryLabel =
     data?.secondary_button?.label || FALLBACK_SECONDARY_LABEL;
   const secondaryHref = data?.secondary_button?.href || "#";
@@ -305,8 +305,7 @@ export function TechnologyPageHero({
             <ReadWhitepaperCta
               id="technology_page_hero_cta_read_whitepaper"
               label={primaryLabel}
-              href={primaryHref}
-              onClick={() => setIsWhitepaperOpen(true)}
+              href={CANONICAL_WHITEPAPER_URL}
             />
             <WatchExplainerCta
               label={secondaryLabel}
@@ -399,8 +398,7 @@ export function TechnologyPageHero({
               id="technology_page_hero_cta_read_whitepaper"
               fullWidth
               label={primaryLabel}
-              href={primaryHref}
-              onClick={() => setIsWhitepaperOpen(true)}
+              href={CANONICAL_WHITEPAPER_URL}
             />
             <WatchExplainerCta
               fullWidth
@@ -412,15 +410,6 @@ export function TechnologyPageHero({
         </div>
       </div>
 
-      <ProductBriefModal
-        isOpen={isWhitepaperOpen}
-        onClose={() => setIsWhitepaperOpen(false)}
-        title="Read the Whitepaper"
-        config={config}
-        pdfUrl="/whitepapers/Ambient-UniqueArchitecture-Whitepaper.pdf"
-        pdfName="Ambient-UniqueArchitecture-Whitepaper.pdf"
-        emailInputId="technology_page_request_info_modal_field_email"
-      />
       {isExplainerOpen && (
         <VideoModal
           title={data?.explainer_video_title || "Why AI Uses So Much Power | A-Cube Architecture Explained"}

@@ -46,6 +46,24 @@ export async function generateStaticParams() {
   ];
 }
 
+/** Per-vertical metadata fallbacks so every vertical gets a unique <title>
+ *  even when its CMS entry has no seo component (analytics attribution reads
+ *  titles — one shared title corrupts per-page reporting). */
+const VERTICAL_META_FALLBACKS: Record<string, { title: string; description: string }> = {
+  wearables: {
+    title: "Wearables",
+    description: "Ambient Scientific Edge AI for wearables.",
+  },
+  smarthomes: {
+    title: "Smart Homes",
+    description: "Ambient Scientific Edge AI for smart homes.",
+  },
+  industrial_iot: {
+    title: "Industrial IoT",
+    description: "Ambient Scientific Edge AI for industrial IoT.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const resolvedParams = await params;
   const strapiSlug = normalizeSlug(resolvedParams.slug);
@@ -60,10 +78,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
-    title: "Applications | Ambient Scientific",
-    description: "Ambient Scientific Applications",
-  });
+  const verticalFallback =
+    VERTICAL_META_FALLBACKS[strapiSlug] ?? {
+      title: "Applications",
+      description: "Ambient Scientific Applications",
+    };
+  return buildMetadata(seo, verticalFallback);
 }
 
 export default async function ApplicationPage({ params }: { params: Promise<{ slug: string }> }) {

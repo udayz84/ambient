@@ -30,6 +30,31 @@ export function CookieConsent({
     () => true
   );
   const [reopened, setReopened] = useState(false);
+  // Keep the banner off the hero at first paint: it appears once the visitor
+  // scrolls past the hero area, or after a fallback delay so consent stays
+  // reachable on short pages. A reopened banner (footer link) shows at once.
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    if (reopened) return;
+    const threshold = Math.max(320, window.innerHeight * 0.6);
+    const onScroll = () => {
+      if (window.scrollY > threshold) {
+        setPastHero(true);
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    const timer = window.setTimeout(() => {
+      setPastHero(true);
+      window.removeEventListener("scroll", onScroll);
+    }, 10000);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [reopened]);
 
   useEffect(() => {
     const onOpen = () => setReopened(true);
@@ -43,6 +68,7 @@ export function CookieConsent({
   }, []);
 
   if (isCes2027 || (hasChosen && !reopened)) return null;
+  if (!reopened && !pastHero) return null;
   if (typeof document === "undefined") return null;
 
   return createPortal(

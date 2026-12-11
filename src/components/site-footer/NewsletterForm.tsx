@@ -21,7 +21,7 @@ export function NewsletterForm({
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!e.currentTarget.reportValidity()) return;
     const formData = new FormData(e.currentTarget);
@@ -34,14 +34,20 @@ export function NewsletterForm({
       return;
     }
     setError("");
-    setSubmitted(true);
 
-    // Sync to Mailchimp via server-side API (fire-and-forget)
-    fetch("/api/newsletter", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, formKey: "newsletter" }),
-    }).catch(() => { /* silently ignore */ });
+    // Only confirm once the server has actually accepted the signup.
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, formKey: "newsletter" }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch {
+      setError("Something went wrong while subscribing. Please try again.");
+      return;
+    }
+    setSubmitted(true);
   };
 
   return (

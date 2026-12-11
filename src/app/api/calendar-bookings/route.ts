@@ -19,7 +19,9 @@ const STRAPI_URL = (
   "http://127.0.0.1:1338"
 ).replace(/\/$/, "").replace("localhost", "127.0.0.1");
 
-const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting?month=2026-11";
+// No `month=` param — Calendly defaults to the current month (the old
+// hardcoded month=2026-11 pinned the picker to a past month).
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
 
 function bad(error: string, status = 422) {
   return NextResponse.json({ ok: false, error }, { status });

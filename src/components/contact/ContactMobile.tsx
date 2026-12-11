@@ -621,14 +621,16 @@ const SCHEDULE_CARDS = [
   },
 ];
 
-const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting?month=2026-11";
+// Fallback only for a card with no Calendly URL in the CMS. No `month=`
+// param — Calendly defaults to the current month. (The old hardcoded
+// schedule-meeting?month=2026-11 override pinned the picker to a past month.)
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
 
 function resolveCalendlyHref(rawHref?: string | null): string {
-  if (!rawHref) return DEFAULT_CALENDLY_URL;
-  if (rawHref.includes("/commercial") || rawHref.includes("/fae")) {
-    return DEFAULT_CALENDLY_URL;
-  }
-  return rawHref;
+  // Use the card's own Calendly event from the CMS (FAE card -> FAE event,
+  // Commercial card -> Commercial event); the old forced override to a single
+  // static URL is removed per client decision — Calendly is the booking flow.
+  return rawHref || DEFAULT_CALENDLY_URL;
 }
 
 function ContactScheduleMobile({ data }: { data?: any; bookingForm?: any }) {

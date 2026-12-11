@@ -7,6 +7,7 @@ import { gilroyMedium, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import type { PopupConfig } from "@/lib/popup";
 import { validateBusinessEmail, WORK_EMAIL_HELP_TEXT } from "@/lib/business-email";
+import { trackEvent } from "@/lib/analytics";
 
 const SUCCESS_IMG = "/careers/apply-success.webp";
 
@@ -24,6 +25,7 @@ export function ProductBriefModal({
   pdfName,
   formKey,
   ctaLabel,
+  preview,
   emailInputId,
   submitButtonId,
   closeButtonId,
@@ -38,6 +40,8 @@ export function ProductBriefModal({
   pdfName?: string;
   formKey?: string;
   ctaLabel?: string;
+  /** Optional ungated teaser text shown above the form (e.g. case-study excerpt). */
+  preview?: string;
   emailInputId?: string;
   submitButtonId?: string;
   closeButtonId?: string;
@@ -146,6 +150,7 @@ export function ProductBriefModal({
               pdfName={pdfName}
               formKey={formKey}
               ctaLabel={ctaLabel}
+              preview={preview}
               emailInputId={finalEmailInputId}
               submitButtonId={submitButtonId}
             />
@@ -166,6 +171,7 @@ function FormStep({
   pdfName,
   formKey,
   ctaLabel,
+  preview,
   emailInputId,
   submitButtonId,
 }: {
@@ -177,6 +183,7 @@ function FormStep({
   pdfName?: string;
   formKey?: string;
   ctaLabel?: string;
+  preview?: string;
   emailInputId?: string;
   submitButtonId?: string;
 }) {
@@ -238,6 +245,11 @@ function FormStep({
           const json = await res.json().catch(() => null);
           throw new Error(json?.error || "Submission failed.");
         }
+        // Lead captured + download opened — the measurable conversion moment.
+        trackEvent("resource_download", {
+          content: pdfName || (pdfUrl ? pdfUrl.split("/").pop() : undefined) || "unknown",
+          form_key: determinedFormKey,
+        });
         onSuccess();
       })
       .catch((err) => {
@@ -257,6 +269,17 @@ function FormStep({
       </div>
 
       <div className="h-px w-full bg-[rgba(255,255,255,0.1)] mb-[32px]" />
+
+      {preview ? (
+        <div className="flex flex-col gap-[8px] mb-[24px]">
+          <p className="text-[11px] leading-[16px] font-medium uppercase tracking-[0.08em] text-[#6ced3f] not-italic">
+            Preview
+          </p>
+          <p className="text-[14px] leading-[21px] font-normal text-[#a4a4a4] not-italic [word-break:break-word]">
+            {preview}
+          </p>
+        </div>
+      ) : null}
 
       <form onSubmit={handleSubmit} className={`${interRegular.className} flex flex-col gap-[24px] font-normal not-italic`}>
         <div className="flex flex-col items-start gap-[8px]">

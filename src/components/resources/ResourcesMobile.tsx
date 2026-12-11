@@ -192,7 +192,11 @@ function ResourcesHeroMobile({ data }: { data?: any } = {}) {
 /* ------------------------------- FEATURED --------------------------------- */
 function ResourcesFeaturedMobile({ data, downloadForm }: { data?: any; downloadForm?: any } = {}) {
   const fitRef = useFitText<HTMLHeadingElement>({ maxLines: 2 });
-  const [activeModalCard, setActiveModalCard] = useState<{ pdfUrl: string; title: string } | null>(null);
+  const [activeModalCard, setActiveModalCard] = useState<{
+    pdfUrl: string;
+    title: string;
+    description?: string;
+  } | null>(null);
 
   const heading = (data?.heading as string) || "";
   const strapiCards = Array.isArray(data?.cards) ? data.cards : [];
@@ -215,7 +219,11 @@ function ResourcesFeaturedMobile({ data, downloadForm }: { data?: any; downloadF
     const targetUrl = card.pdfUrl || card.ctaHref;
     if (card.enableDownloadPopup && targetUrl) {
       e.preventDefault();
-      setActiveModalCard({ pdfUrl: targetUrl, title: card.title });
+      setActiveModalCard({
+        pdfUrl: targetUrl,
+        title: card.title,
+        description: card.description,
+      });
     }
   };
 
@@ -292,6 +300,7 @@ function ResourcesFeaturedMobile({ data, downloadForm }: { data?: any; downloadF
           onClose={() => setActiveModalCard(null)}
           pdfUrl={activeModalCard.pdfUrl}
           title={activeModalCard.title}
+          preview={activeModalCard.description}
           config={downloadForm}
         />
       )}

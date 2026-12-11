@@ -952,15 +952,15 @@ function splitTwoLines(text: string): [string, string] {
   return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
 }
 
-const ARCHITECTURE_WHITEPAPER_PDF =
-  "/whitepapers/Ambient-UniqueArchitecture-Whitepaper.pdf";
+// Canonical whitepaper destination (client decision): the gated download card
+// on /resources — one URL, one gate, one analytics event.
+const ARCHITECTURE_WHITEPAPER_URL = "/resources#whitepapers";
 
 export function TechnologyPageEfficiency({ data }: { data?: any } = {}) {
   const heading = data?.heading || FALLBACK_HEADING;
   const headingLines = splitTwoLines(heading);
   const subtitle = data?.subtitle || FALLBACK_SUBTITLE;
-  const whitepaperUrl =
-    data?.whitepaper_pdf || data?.pdfUrl || ARCHITECTURE_WHITEPAPER_PDF;
+  const whitepaperUrl = ARCHITECTURE_WHITEPAPER_URL;
 
   return (
     <section
@@ -1040,8 +1040,6 @@ export function TechnologyPageEfficiency({ data }: { data?: any } = {}) {
         <div className="absolute top-[702px] left-1/2 -translate-x-1/2">
           <CompanyEngagementCta
             href={whitepaperUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="w-auto px-[20px]"
           >
             Download Architecture Whitepaper
@@ -1133,8 +1131,6 @@ export function TechnologyPageEfficiency({ data }: { data?: any } = {}) {
         <div className="relative z-10 mt-[20px] flex justify-center">
           <CompanyEngagementCta
             href={whitepaperUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="w-[280px]"
           >
             Download Architecture Whitepaper

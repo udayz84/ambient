@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // /evk and /dvk are the same page — /dvk is the canonical URL
+        // (nav + sitemap use it); footer/vertical CTAs historically used /evk.
+        source: "/evk",
+        destination: "/dvk",
+        permanent: true,
+      },
+      {
         source: "/developers/:path*",
         destination: "/developer/:path*",
         permanent: true,

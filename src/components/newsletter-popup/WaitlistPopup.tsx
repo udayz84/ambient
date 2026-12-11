@@ -208,14 +208,14 @@ export function WaitlistPopup({
         >
           {`By providing your email, you consent to receive promotional emails from Ambient, and acknowledge our `}
           <a
-            href="#"
+            href="/terms-conditions"
             className="underline decoration-solid [text-underline-position:from-font]"
           >
             terms &amp; conditions
           </a>
           {` along with our `}
           <a
-            href="#"
+            href="/privacy-policy"
             className="underline decoration-solid [text-underline-position:from-font]"
           >
             privacy policy

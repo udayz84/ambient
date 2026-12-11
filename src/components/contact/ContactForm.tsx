@@ -147,8 +147,10 @@ export function ContactForm({ data }: { data?: any }) {
     (f: any) => f.field_type === "textarea",
   );
 
-  // Build 6 grid-position fields from Strapi data where available (with defaults)
-  const mergedFields = formFields.map((fallback, index) => {
+  // Build grid-position fields from Strapi data where available (with defaults).
+  // The CMS controls the field count — only render slots that actually have a
+  // Strapi field, so trimming fields in the CMS trims the visible form.
+  const mergedFields = formFields.slice(0, strapiInputFields.length).map((fallback, index) => {
     const remote = strapiInputFields[index];
     const defaultField = DEFAULT_CONTACT_FIELDS[index] || {
       label: `Field ${index + 1}`,

@@ -18,6 +18,7 @@ import {
 import { NavbarCta } from "./NavbarCta";
 import { ShopNavButton } from "./ShopNavButton";
 import { DropdownCta } from "./DropdownCta";
+import { DIGIKEY_PART_URL } from "./nav-items";
 
 const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
@@ -103,10 +104,11 @@ export function MobileMenu({
     return l === "shop" || h === "/shop" || (h ? h.includes("shop.ambient") : false);
   };
 
-  const shopItem =
-    propShopItem ??
-    navItems.find(isShopItem) ??
-    DEFAULT_SHOP_ITEM;
+  // Keep the header Shop CTA on the specific DigiKey part (same as desktop).
+  const shopItem = {
+    ...(propShopItem ?? navItems.find(isShopItem) ?? DEFAULT_SHOP_ITEM),
+    href: DIGIKEY_PART_URL,
+  };
 
   const navLinks = navItems.filter((item) => !isShopItem(item));
 
