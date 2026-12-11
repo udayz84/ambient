@@ -54,7 +54,7 @@ export function ProductsStartBuilding({
             titleLines: [titleLines[0] || "", titleLines[1] || ""],
             description: c?.description ?? fallback.description,
             cta: i === 0 ? "Buy Eval Kit" : (c?.cta_label ?? fallback.cta),
-            ctaHref: i === 0 ? "/dvk" : ((c?.cta_href && c.cta_href !== "#") ? c.cta_href : (fallback.ctaHref ?? "#")),
+            ctaHref: i === 0 ? "/evk" : ((c?.cta_href && c.cta_href !== "#") ? c.cta_href : (fallback.ctaHref ?? "#")),
           };
         })
       : START_CARDS;

@@ -7,7 +7,7 @@ import { dmMono, gilroyMedium, interRegular } from "../hero/fonts";
 import { getFadeInClass, useFadeIn } from "../shared/useFadeIn";
 import { Corners } from "../shared/Corners";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
-import { CORNER_LEFT, CORNER_RIGHT, sectionTitleGradient } from "./model-zoo-data";
+import { CORNER_LEFT, CORNER_RIGHT, NURASYNC_PLAY_STORE_URL, sectionTitleGradient } from "./model-zoo-data";
 import { mediaUrl } from "@/lib/strapi";
 import fallbackImg from "@/../public/model-zoo/phone-mockup-new.png";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
@@ -40,33 +40,30 @@ const STEP_ARTICLE: Record<ForgeStep, string> = {
   results: "/model-zoo/af-article-results.webp",
 };
 
-/** Reusable store badges component for App Store and Google Play */
+/** Reusable store badges: Google Play is live (client-provided listing);
+ *  the App Store badge stays non-clickable until the iOS build ships. */
 export function StoreBadges({
-  bothStoresComingSoon,
   className,
 }: {
-  bothStoresComingSoon?: boolean;
   className?: string;
 }) {
   return (
     <div className={`flex flex-wrap items-center gap-[12px] sm:gap-[19.667px] ${className || ""}`} data-node-id="5203:5767">
-      <div className={`group relative h-[52px] w-[156px] sm:h-[59px] sm:w-[177px] shrink-0 rounded-[8px] overflow-hidden ${bothStoresComingSoon ? "cursor-not-allowed" : ""}`}>
+      <a
+        href={NURASYNC_PLAY_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group relative h-[52px] w-[156px] sm:h-[59px] sm:w-[177px] shrink-0 rounded-[8px] overflow-hidden transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+      >
         <img
           alt="Get it on Google Play"
           src="/model-zoo/af-badge-2.webp"
-          className={`h-full w-full object-cover ${bothStoresComingSoon ? "transition-all duration-300 group-hover:blur-[2px] group-hover:brightness-50" : ""}`}
+          className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
           data-node-id="5203:5769"
         />
-        {bothStoresComingSoon ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <span className={`${gilroyMedium.className} text-[13px] sm:text-[14px] text-white text-center font-semibold leading-tight`}>
-              Coming soon<br />on Android
-            </span>
-          </div>
-        ) : null}
-      </div>
+      </a>
       <div className="group relative h-[52px] w-[156px] sm:h-[59px] sm:w-[177px] shrink-0 rounded-[8px] cursor-not-allowed overflow-hidden">
         <img
           alt="Download on the App Store"
@@ -78,7 +75,7 @@ export function StoreBadges({
         />
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <span className={`${gilroyMedium.className} text-[13px] sm:text-[14px] text-white text-center font-semibold leading-tight`}>
-            {bothStoresComingSoon ? "Coming soon" : "Available soon"}<br />on iOS
+            Available soon<br />on iOS
           </span>
         </div>
       </div>
@@ -204,7 +201,6 @@ export function ModelZooAppForge({
   steps,
   hideProcessChip,
   articleHeading,
-  bothStoresComingSoon,
   ctas,
   ctasCaption,
   hideArticleCard,
@@ -215,7 +211,6 @@ export function ModelZooAppForge({
   steps?: { title: string; description: string }[];
   hideProcessChip?: boolean;
   articleHeading?: string;
-  bothStoresComingSoon?: boolean;
   ctas?: { label: string; variant?: "primary" | "secondary" | string }[];
   ctasCaption?: string;
   hideArticleCard?: boolean;
@@ -373,7 +368,7 @@ export function ModelZooAppForge({
               })}
               {storeButtonsUnderSteps && (
                 <div className="w-full pt-[4px] flex flex-col items-center justify-center gap-[16px]">
-                  <StoreBadges className="justify-center" bothStoresComingSoon={bothStoresComingSoon} />
+                  <StoreBadges className="justify-center" />
                   {renderCtaButtons()}
                 </div>
               )}
@@ -417,7 +412,7 @@ export function ModelZooAppForge({
               <p className={`${gilroyMedium.className} w-full text-[32px] leading-[38px] text-white not-italic [word-break:break-word]`} data-node-id="5131:10523">
                 {articleHeading || "Download the app and get it working with Sparsh module"}
               </p>
-              <StoreBadges bothStoresComingSoon={bothStoresComingSoon} />
+              <StoreBadges />
             </div>
             <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
           </div>
@@ -523,7 +518,7 @@ export function ModelZooAppForge({
                 })}
                 {storeButtonsUnderSteps && (
                   <div className="w-full pt-[4px] flex flex-col items-center justify-center gap-[16px]">
-                    <StoreBadges className="justify-center" bothStoresComingSoon={bothStoresComingSoon} />
+                    <StoreBadges className="justify-center" />
                     {renderCtaButtons()}
                   </div>
                 )}
@@ -569,7 +564,7 @@ export function ModelZooAppForge({
                 <p className={`${gilroyMedium.className} w-full text-[32px] leading-[38px] text-white not-italic [word-break:break-word]`} data-node-id="5131:10523">
                   {articleHeading || "Download the app and get it working with Sparsh module"}
                 </p>
-                <StoreBadges bothStoresComingSoon={bothStoresComingSoon} />
+                <StoreBadges />
               </div>
 
               <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />

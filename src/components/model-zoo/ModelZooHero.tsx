@@ -82,7 +82,7 @@ export function ModelZooHero() {
         
         <div className="animate-hero-text-fade-in relative z-10 mt-[12px] flex w-full max-w-[280px] flex-col items-center gap-[12px]" style={{ animationDelay: "150ms", animationFillMode: "both" }}>
           <CtaPrimary label="Browse the Model Zoo" href={`#${APP_FORGE_SECTION_ID}`} onClick={scrollToAppForge} width={280} className="w-[280px]" />
-          <CtaSecondary label="Request Evaluation Kit" href="/dvk" width={280} className="w-[280px]" />
+          <CtaSecondary label="Request Evaluation Kit" href="/evk" width={280} className="w-[280px]" />
         </div>
       </div>
 
@@ -193,7 +193,7 @@ export function ModelZooHero() {
             </p>
             <div className="animate-hero-text-fade-in flex items-start gap-[24px]" style={{ animationDelay: "300ms", animationFillMode: "both" }} data-node-id="5387:7843" data-name="Frame 1984079464">
               <CtaPrimary label="Browse the Model Zoo" href={`#${APP_FORGE_SECTION_ID}`} onClick={scrollToAppForge} width={250} />
-              <CtaSecondary label="Request Evaluation Kit" href="/dvk" width={289} />
+              <CtaSecondary label="Request Evaluation Kit" href="/evk" width={289} />
             </div>
           </div>
         </div>

@@ -41,7 +41,7 @@ const FALLBACK_CARDS: CardData[] = [
     titleLines: ["Get an", "Evaluation Kit."],
     body: "Explore how Ambient AI can unlock new capabilities in your wearable product. Strategic planning session with our applications team.",
     cta: "Buy Eval Kit",
-    ctaHref: "/dvk",
+    ctaHref: "/evk",
     analyticsId: "technology_page_eval_kit_promo_cta_buy_eval_kit",
   },
   {
@@ -170,7 +170,7 @@ export function TechnologyPageBottomCta({
             ],
             body: (c?.description as string) || fb.body,
             cta: i === 0 ? "Buy Eval Kit" : ((c?.cta_label as string) || fb.cta),
-            ctaHref: i === 0 ? "/dvk" : (i === 1 ? "/contact#sales-form" : fb.ctaHref),
+            ctaHref: i === 0 ? "/evk" : (i === 1 ? "/contact#sales-form" : fb.ctaHref),
             onClick: undefined,
             analyticsId: fb.analyticsId,
           };

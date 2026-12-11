@@ -44,13 +44,9 @@ const nextConfig: NextConfig = {
         destination: "/developer",
         permanent: true,
       },
-      {
-        // /evk and /dvk are the same page — /dvk is the canonical URL
-        // (nav + sitemap use it); footer/vertical CTAs historically used /evk.
-        source: "/evk",
-        destination: "/dvk",
-        permanent: true,
-      },
+      // NOTE: /evk and /dvk both serve the eval-kit page. Azure has a
+      // platform-level rule 301ing /dvk -> /evk, so /evk is the canonical
+      // URL — do NOT add a reverse redirect here (it loops).
       {
         source: "/developers/:path*",
         destination: "/developer/:path*",

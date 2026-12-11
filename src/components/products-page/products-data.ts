@@ -827,7 +827,7 @@ export const START_CARDS: StartCard[] = [
     description:
       "Explore how Ambient AI can unlock new capabilities in your wearable product. Strategic planning session with our applications team.",
     cta: "Buy Eval Kit",
-    ctaHref: "/dvk",
+    ctaHref: "/evk",
   },
   {
     nodeId: "2903:2555",

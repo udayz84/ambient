@@ -55,8 +55,8 @@ const DEFAULT_ANNOUNCEMENTS: AnnouncementItem[] = [
     subtitle:
       "Plug-and-play evaluation kits to prototype always-on AI — from wake-word to sensor fusion — in days, not months.",
     ctas: [
-      { label: "Shop DevKit", href: "/dvk", primary: true },
-      { label: "Explore DVK", href: "/dvk", primary: false },
+      { label: "Shop DevKit", href: "/evk", primary: true },
+      { label: "Explore DVK", href: "/evk", primary: false },
     ],
     image: "",
     imageAlt: "GPX10 PRO DevKit board",

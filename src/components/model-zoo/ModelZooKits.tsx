@@ -5,7 +5,7 @@ import { gilroyMedium, interRegular } from "../hero/fonts";
 import { getFadeInClass, useFadeIn } from "../shared/useFadeIn";
 import { Corners } from "../shared/Corners";
 import { CtaPrimary } from "./ModelZooCtas";
-import { CORNER_LEFT, CORNER_RIGHT, sectionTitleGradient } from "./model-zoo-data";
+import { CORNER_LEFT, CORNER_RIGHT, NURASYNC_PLAY_STORE_URL, sectionTitleGradient } from "./model-zoo-data";
 
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 
@@ -21,7 +21,7 @@ const CARDS = [
     desc: "Request an eval kit and run any model from day one.",
     cta: "Buy Eval Kit",
     ctaWidth: 200,
-    href: "/dvk",
+    href: "/evk",
     isComingSoon: false,
   },
   {
@@ -32,7 +32,8 @@ const CARDS = [
     desc: "Download NuraSync and drive live demos from your phone.",
     cta: "Get NuraSync App",
     ctaWidth: 220,
-    isComingSoon: true,
+    href: NURASYNC_PLAY_STORE_URL,
+    isComingSoon: false,
   },
   {
     nodeId: "5246:6416",

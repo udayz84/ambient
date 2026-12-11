@@ -51,7 +51,6 @@ const DVK_APP_FORGE_PROPS = {
   steps: DVK_APP_FORGE_STEPS,
   hideArticleCard: true,
   storeButtonsUnderSteps: true,
-  bothStoresComingSoon: true,
 };
 
 export function Dvk({

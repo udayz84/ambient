@@ -76,7 +76,7 @@ export const DEVELOPER_PLATFORM_CARDS: DeveloperPlatformCardConfig[] = [
     width: 388,
     height: 290,
     title: "Evaluate with evaluation kits",
-    href: "/dvk",
+    href: "/evk",
     titleLeft: 19.822998046875,
     body:
       "Get hands-on with the platform through evaluation kits designed to accelerate validation and shorten time to first insight",

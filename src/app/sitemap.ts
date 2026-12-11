@@ -51,7 +51,7 @@ const ROUTE_OVERRIDES: Record<
   "/technology": { priority: 0.9, changeFrequency: "monthly" },
   "/applications": { priority: 0.9, changeFrequency: "monthly" },
   "/developer": { priority: 0.8, changeFrequency: "monthly" },
-  "/dvk": { priority: 0.8, changeFrequency: "monthly" },
+  "/evk": { priority: 0.8, changeFrequency: "monthly" },
   "/news-listing": { priority: 0.8, changeFrequency: "weekly" },
   "/resources": { priority: 0.7, changeFrequency: "weekly" },
   "/company": { priority: 0.7, changeFrequency: "monthly" },

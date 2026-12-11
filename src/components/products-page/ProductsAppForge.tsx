@@ -8,7 +8,7 @@ import { dmMono, gilroyMedium, interRegular } from "../hero/fonts";
 import { getFadeInClass, useFadeIn } from "../shared/useFadeIn";
 import { Corners } from "../shared/Corners";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
-import { CORNER_LEFT, CORNER_RIGHT, sectionTitleGradient } from "../model-zoo/model-zoo-data";
+import { CORNER_LEFT, CORNER_RIGHT, NURASYNC_PLAY_STORE_URL, sectionTitleGradient } from "../model-zoo/model-zoo-data";
 import { mediaUrl } from "@/lib/strapi";
 import fallbackImg from "@/../public/model-zoo/phone-mockup-new.png";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
@@ -225,7 +225,14 @@ export function ProductsAppForge({ data }: { data?: any }) {
               {data?.card_title || "Download the app and get it working with Sparsh module"}
             </p>
             <div className="flex flex-wrap items-center gap-[19.667px]" data-node-id="5203:5767">
-              <img alt="Get it on Google Play" src="/model-zoo/af-badge-2.webp" className="h-[59px] w-[177px] shrink-0 rounded-[8px]" loading="lazy" decoding="async" data-node-id="5203:5769" />
+              <a
+                href={NURASYNC_PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-[59px] w-[177px] shrink-0 rounded-[8px] transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+              >
+                <img alt="Get it on Google Play" src="/model-zoo/af-badge-2.webp" className="h-full w-full object-cover" loading="lazy" decoding="async" data-node-id="5203:5769" />
+              </a>
               <div className="group relative h-[59px] w-[177px] shrink-0 rounded-[8px] cursor-not-allowed overflow-hidden">
                 <img alt="Download on the App Store" src="/model-zoo/af-badge-1.webp" className="h-full w-full object-cover transition-all duration-300 group-hover:blur-[2px] group-hover:brightness-50" loading="lazy" decoding="async" data-node-id="5203:5768" />
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">

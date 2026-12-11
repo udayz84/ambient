@@ -255,7 +255,7 @@ export const DEFAULT_MEGA_COLUMNS: NavMegaColumn[] = [
     description: "Plug-and-play boards to test your models quickly",
     links: [],
     ctaLabel: "View Evaluation Kits",
-    ctaHref: "/dvk",
+    ctaHref: "/evk",
   },
   {
     title: "Model Zoo",

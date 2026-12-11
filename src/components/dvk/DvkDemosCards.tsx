@@ -5,6 +5,7 @@ import {
   CORNER_LEFT,
   CORNER_RIGHT,
 } from "./dvk-data";
+import { NURASYNC_PLAY_STORE_URL } from "../model-zoo/model-zoo-data";
 import { mediaUrl } from "@/lib/strapi";
 
 type DemoCard = {
@@ -148,7 +149,7 @@ export const PHONE_CARD_FALLBACK = {
   description:
     "Pair the Cranium kit with the NuraSync app over Bluetooth, push any demo to the board, and watch results live including the gesture-controlled game.",
   primary_cta_label: "Get the NuraSync App",
-  primary_cta_href: "#",
+  primary_cta_href: NURASYNC_PLAY_STORE_URL,
   secondary_cta_label: "Browse the Model Zoo",
   secondary_cta_href: "/model-zoo",
 };
