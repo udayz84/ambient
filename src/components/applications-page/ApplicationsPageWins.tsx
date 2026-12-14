@@ -608,9 +608,9 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
           </div>
 
           {/* Title with corner brackets (node 4032:14681) */}
-          <div className="relative h-[81px] w-[356px]" data-name="Group 78">
+          <div className="relative flex min-h-[81px] w-full max-w-[356px] items-center justify-center px-[8px] py-[4px]" data-name="Group 78">
             <h2
-              className={`${gilroyMedium.className} absolute inset-0 flex items-center justify-center bg-clip-text text-center text-[36px] leading-[36px] font-medium text-transparent not-italic [word-break:break-word]`}
+              className={`${gilroyMedium.className} relative w-full bg-clip-text text-center text-[36px] leading-[40px] font-medium text-transparent not-italic [word-break:break-word]`}
               style={{
                 backgroundImage:
                   "linear-gradient(107.28587521021382deg, rgb(255, 255, 255) 1.3527%, rgb(212, 233, 188) 55.161%, rgb(255, 255, 255) 111.67%)",
@@ -624,7 +624,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
               </span>
             </h2>
 
-            <div className="absolute left-[353px] top-[4px] flex h-[2.817px] w-[2.346px] items-center justify-center">
+            <div className="absolute right-[-3px] top-[4px] flex h-[2.817px] w-[2.346px] items-center justify-center">
               <div className="flex-none rotate-180">
                 <div className="relative h-[2.817px] w-[2.346px]">
                   <div className="absolute inset-[0_0_-17.75%_-21.31%]">
@@ -633,7 +633,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                 </div>
               </div>
             </div>
-            <div className="absolute left-[353px] top-[75px] flex h-[2.817px] w-[2.346px] items-center justify-center">
+            <div className="absolute right-[-3px] bottom-[4px] flex h-[2.817px] w-[2.346px] items-center justify-center">
               <div className="-scale-y-100 flex-none rotate-180">
                 <div className="relative h-[2.817px] w-[2.346px]">
                   <div className="absolute inset-[0_0_-17.75%_-21.31%]">
@@ -642,7 +642,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                 </div>
               </div>
             </div>
-            <div className="absolute left-[-3px] top-[75px] h-[2.817px] w-[2.346px]">
+            <div className="absolute left-[-3px] bottom-[4px] h-[2.817px] w-[2.346px]">
               <div className="absolute inset-[0_0_-17.75%_-21.31%]">
                 <img loading="lazy" decoding="async" alt="" aria-hidden src="/hero/corner-tag-1.svg" className="block size-full max-w-none" />
               </div>
