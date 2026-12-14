@@ -110,6 +110,61 @@ function Tag({ label, width }: { label: string; width: number }) {
   );
 }
 
+/** Viewport-lazy model card video: defers downloading .webm until scrolled near
+ *  the viewport so initial /CES-2027 load doesn't pull 6+ MB upfront. */
+function LazyModelVideo({
+  src,
+  poster,
+  label,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { rootMargin: "300px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      className="pointer-events-none size-full object-cover"
+      src={shouldLoad ? src : undefined}
+      poster={poster}
+      autoPlay={shouldLoad}
+      muted
+      loop
+      playsInline
+      preload={shouldLoad ? "metadata" : "none"}
+      aria-label={label}
+    />
+  );
+}
+
 /** Figma 5131:9722 — model card. */
 function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
   return (
@@ -119,16 +174,10 @@ function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
     >
       <div className="relative h-[259.161px] w-full shrink-0 overflow-clip">
         {model.video ? (
-          <video
-            className="pointer-events-none size-full object-cover"
+          <LazyModelVideo
             src={model.video}
             poster={model.img}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={`${model.title} demo animation`}
+            label={`${model.title} demo animation`}
           />
         ) : (
           <img
