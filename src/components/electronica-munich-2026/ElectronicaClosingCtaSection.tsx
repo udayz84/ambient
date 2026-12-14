@@ -1,8 +1,11 @@
+"use client";
+
 import {
   gilroySemiBold,
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { useIsDesktop } from "@/components/shared/useIsDesktop";
 import { ElectronicaDemoFormSelfContained } from "./ElectronicaDemoForm";
 import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
@@ -33,6 +36,7 @@ function CheckIcon() {
 }
 
 export function ElectronicaClosingCtaSection() {
+  const isDesktop = useIsDesktop();
   return (
     <section
       id="closing-book-demo"
@@ -52,7 +56,8 @@ export function ElectronicaClosingCtaSection() {
       {/* =========================================================================
           DESKTOP & TABLET VIEWPORT (>= 600px) — 1440px canvas (source of truth).
           ========================================================================= */}
-      <TabletScaleCanvas className="relative hidden h-[860px] w-[1440px] shrink-0 min-[600px]:block">
+      {isDesktop === true ? (
+      <TabletScaleCanvas className="relative block h-[860px] w-[1440px] shrink-0">
         {/* Left: Copy + Checklist */}
         <div className="absolute left-[100px] top-[80px] z-20 flex w-[660px] flex-col items-start">
           {/* Eyebrow */}
@@ -112,11 +117,13 @@ export function ElectronicaClosingCtaSection() {
           <ElectronicaDemoFormSelfContained submitId="ces2027_closing_cta_submit" />
         </div>
       </TabletScaleCanvas>
+      ) : null}
 
       {/* =========================================================================
           MOBILE VIEWPORT (< 600px) — same content & hierarchy, single column.
           ========================================================================= */}
-      <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden">
+      {isDesktop === false ? (
+      <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px]">
         {/* Eyebrow */}
         <ElectronicaEyebrow label={EYEBROW} />
 
@@ -169,6 +176,7 @@ export function ElectronicaClosingCtaSection() {
           <ElectronicaDemoFormSelfContained submitId="ces2027_closing_cta_submit" />
         </div>
       </div>
+      ) : null}
     </section>
   );
 }

@@ -1,3 +1,5 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import {
   gilroySemiBold,
@@ -5,11 +7,11 @@ import {
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { useIsDesktop } from "@/components/shared/useIsDesktop";
 import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** GPX10 Pro hero image (coin-cell + chipset). */
-const FEATURE_IMAGE =
-  "https://ambientwebasset.blob.core.windows.net/website-assets/strapi-uploads/Hero_Section_1_038b164629.png";
+const FEATURE_IMAGE = "/electronica/energy-feature.webp";
 
 /** NOTE: Eyebrow + card descriptions + image caption are SAMPLE text (source screenshot was illegible). */
 const EYEBROW = "AMBIENT SCIENTIFIC · GPX10 PRO";
@@ -88,6 +90,7 @@ function CardIcon({ kind }: { kind: "bolt" | "chip" | "diamond" | "code" }) {
 }
 
 export function ElectronicaEnergySection() {
+  const isDesktop = useIsDesktop();
   return (
     <section
       aria-label="Micropower — real AI on a coin cell"
@@ -96,7 +99,8 @@ export function ElectronicaEnergySection() {
       {/* =========================================================================
           DESKTOP & TABLET VIEWPORT (>= 600px) — 1440px canvas (source of truth).
           ========================================================================= */}
-      <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
+      {isDesktop === true ? (
+      <TabletScaleCanvas className="relative flex w-[1440px] shrink-0 flex-col items-center mx-auto">
         <div className="w-[1240px] pb-[44px] pt-[40px]">
           {/* Eyebrow */}
           <ElectronicaEyebrow label={EYEBROW} />
@@ -197,11 +201,13 @@ export function ElectronicaEnergySection() {
           </p>
         </div>
       </TabletScaleCanvas>
+      ) : null}
 
       {/* =========================================================================
           MOBILE VIEWPORT (< 600px) — same content & hierarchy, single column.
           ========================================================================= */}
-      <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden">
+      {isDesktop === false ? (
+      <div className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px]">
         {/* Eyebrow */}
         <ElectronicaEyebrow label={EYEBROW} />
 
@@ -294,6 +300,7 @@ export function ElectronicaEnergySection() {
           Build AI around your battery. Not the other way around.
         </p>
       </div>
+      ) : null}
     </section>
   );
 }

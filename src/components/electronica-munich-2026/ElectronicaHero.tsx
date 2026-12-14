@@ -12,8 +12,8 @@ import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
 import { ElectronicaDemoForm } from "./ElectronicaDemoForm";
 import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
-const GIVEAWAY_IMAGE = "/electronica/nurasense-eval-kit-board.jpg";
-const SUITE_IMAGE = "/electronica/venetian-private-suite.jpg";
+const GIVEAWAY_IMAGE = "/electronica/nurasense-eval-kit-board.webp";
+const SUITE_IMAGE = "/electronica/venetian-private-suite.webp";
 
 export type DemoFormMode = "onsite" | "virtual";
 
@@ -236,9 +236,18 @@ export function ElectronicaHero() {
           </span>
         </h1>
 
+        {/* Form Card — placed directly below title on mobile so it's visible on the first fold */}
+        <div ref={formAnchorRef} className="mt-[20px] w-full">
+          <ElectronicaDemoForm
+            mode={mode}
+            onModeChange={setMode}
+            submitId="ces2027_hero_cta_submit"
+          />
+        </div>
+
         {/* Description */}
         <p
-          className={`${interRegular.className} mt-[16px] w-full text-[16px] font-normal leading-[24px] text-[#f0f0f0] opacity-85`}
+          className={`${interRegular.className} mt-[20px] w-full text-[16px] font-normal leading-[24px] text-[#f0f0f0] opacity-85`}
         >
           Step beyond the exhibition floor into Ambient&apos;s private suite at
           The Venetian Las Vegas. Experience always-on AI on real silicon,
@@ -301,15 +310,6 @@ export function ElectronicaHero() {
           >
             Book a virtual demo at a time that works for you.
           </p>
-        </div>
-
-        {/* Form Card */}
-        <div ref={formAnchorRef} className="mt-[28px] w-full">
-          <ElectronicaDemoForm
-            mode={mode}
-            onModeChange={setMode}
-            submitId="ces2027_hero_cta_submit"
-          />
         </div>
 
         {/* Stats Row */}

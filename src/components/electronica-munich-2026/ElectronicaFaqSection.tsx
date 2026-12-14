@@ -7,6 +7,7 @@ import {
   interRegular,
 } from "@/components/hero/fonts";
 import { TabletScaleCanvas } from "@/components/shared/TabletScaleCanvas";
+import { useIsDesktop } from "@/components/shared/useIsDesktop";
 import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 /** Light-theme tokens (same palette as the Get Started section). */
@@ -46,6 +47,7 @@ const FAQS = [
 
 export function ElectronicaFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const isDesktop = useIsDesktop();
 
   const toggle = (i: number) => setOpenIndex((prev) => (prev === i ? null : i));
 
@@ -58,7 +60,8 @@ export function ElectronicaFaqSection() {
       {/* =========================================================================
           DESKTOP & TABLET VIEWPORT (>= 600px) — 1440px canvas (source of truth).
           ========================================================================= */}
-      <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
+      {isDesktop === true ? (
+      <TabletScaleCanvas className="relative flex w-[1440px] shrink-0 flex-col items-center mx-auto">
         <div className="w-[1240px] pb-[81px] pt-[80px]">
           <div className="flex w-full flex-row items-start gap-[40px]">
             {/* ------------------------- Left: Sticky Intro ------------------------- */}
@@ -154,12 +157,14 @@ export function ElectronicaFaqSection() {
           </div>
         </div>
       </TabletScaleCanvas>
+      ) : null}
 
       {/* =========================================================================
           MOBILE VIEWPORT (< 600px) — same content & hierarchy, single column.
           ========================================================================= */}
+      {isDesktop === false ? (
       <div
-        className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px] min-[600px]:hidden"
+        className="relative z-20 flex w-full flex-col items-start px-[20px] py-[48px]"
         style={{ background: SECTION_BG }}
       >
         {/* Eyebrow */}
@@ -248,6 +253,7 @@ export function ElectronicaFaqSection() {
           })}
         </div>
       </div>
+      ) : null}
     </section>
   );
 }

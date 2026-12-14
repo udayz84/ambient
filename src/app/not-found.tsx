@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="relative flex w-full flex-col items-center pt-[40px] lg:pt-[80px] mb-[-300px] lg:mb-[-470px]">
+    <main className="relative flex w-full flex-col items-center pt-[40px] lg:pt-[80px] pb-[60px] lg:pb-[100px]">
       {/* Top gradient to fill empty space below navbar */}
       <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-black via-black/50 to-transparent pointer-events-none" />
       

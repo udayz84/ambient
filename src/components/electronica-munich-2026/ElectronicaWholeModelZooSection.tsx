@@ -4,6 +4,7 @@
 import { gilroyMedium, gilroySemiBold, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
+import { useIsDesktop } from "../shared/useIsDesktop";
 import {
   CORNER_LEFT,
   CORNER_RIGHT,
@@ -13,13 +14,15 @@ import {
 const TITLE_GRADIENT = sectionTitleGradient(123.948);
 
 export function ElectronicaWholeModelZooSection() {
+  const isDesktop = useIsDesktop();
   return (
     <section
       className="relative flex w-full flex-col items-center overflow-x-clip bg-black pb-[64px] text-white"
       aria-label="The whole Model Zoo — 30+ AI Models"
     >
       {/* DESKTOP & TABLET (>=600px) */}
-      <TabletScaleCanvas className="relative mx-auto hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex">
+      {isDesktop === true ? (
+      <TabletScaleCanvas className="relative mx-auto flex w-[1440px] shrink-0 flex-col items-center">
         <div className="w-[1185px]" data-node-id="5348:6505">
           <div className="mb-[28px] flex w-full flex-col items-center gap-[24px] pt-[32px] text-center">
             <div className="relative px-[10px]">
@@ -96,9 +99,11 @@ export function ElectronicaWholeModelZooSection() {
           </div>
         </div>
       </TabletScaleCanvas>
+      ) : null}
 
       {/* MOBILE (<600px) */}
-      <div className="relative mx-auto flex w-full flex-col items-center px-[16px] min-[600px]:hidden">
+      {isDesktop === false ? (
+      <div className="relative mx-auto flex w-full flex-col items-center px-[16px]">
         <div className="w-full" data-node-id="5348:6505">
           <div className="mb-[20px] flex w-full flex-col items-center gap-[24px] pt-[24px] text-center">
             <div className="relative px-[10px]">
@@ -175,6 +180,7 @@ export function ElectronicaWholeModelZooSection() {
           </div>
         </div>
       </div>
+      ) : null}
     </section>
   );
 }

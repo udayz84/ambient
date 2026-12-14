@@ -14,6 +14,7 @@ import {
   sectionTitleGradient,
 } from "../model-zoo/model-zoo-data";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
+import { useIsDesktop } from "../shared/useIsDesktop";
 
 const TITLE_GRADIENT = sectionTitleGradient(123.948);
 
@@ -331,6 +332,7 @@ function VideoModal({ title, videoId, onClose }: { title: string; videoId?: stri
  */
 export function ElectronicaModelLibrary() {
   const [video, setVideo] = useState<Model | null>(null);
+  const isDesktop = useIsDesktop();
 
   return (
     <section
@@ -338,7 +340,8 @@ export function ElectronicaModelLibrary() {
       aria-label="Six Edge AI demos. Ready for you to experience."
     >
       {/* DESKTOP & TABLET (>=600px) */}
-      <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
+      {isDesktop === true ? (
+      <TabletScaleCanvas className="relative flex w-[1440px] shrink-0 flex-col items-center mx-auto">
         <div className="relative mx-auto w-full max-w-[1244px]">
           {/* Header */}
           <div className="flex w-full flex-col items-center gap-[24px]">
@@ -374,9 +377,11 @@ export function ElectronicaModelLibrary() {
           </div>
         </div>
       </TabletScaleCanvas>
+      ) : null}
 
       {/* MOBILE (<600px) */}
-      <div className="relative mx-auto flex w-full flex-col items-center min-[600px]:hidden px-[16px]">
+      {isDesktop === false ? (
+      <div className="relative mx-auto flex w-full flex-col items-center px-[16px]">
         {/* Header */}
         <div className="flex w-full flex-col items-center gap-[24px]">
           <TagBadge label="Demo Ready" />
@@ -410,6 +415,7 @@ export function ElectronicaModelLibrary() {
           </div>
         </div>
       </div>
+      ) : null}
 
       {video ? <VideoModal title={video.title} videoId={video.videoId} onClose={() => setVideo(null)} /> : null}
     </section>

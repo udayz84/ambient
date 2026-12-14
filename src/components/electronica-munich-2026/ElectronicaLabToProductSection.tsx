@@ -4,6 +4,7 @@
 import { gilroyMedium, gilroySemiBold, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
+import { useIsDesktop } from "../shared/useIsDesktop";
 import { ElectronicaEyebrow } from "./ElectronicaEyebrow";
 
 const IMG_OVERLAY =
@@ -94,13 +95,15 @@ function LabCard({ data }: { data: CardData }) {
 }
 
 export function ElectronicaLabToProductSection() {
+  const isDesktop = useIsDesktop();
   return (
     <section
       className="relative flex w-full justify-center overflow-hidden bg-black text-white"
       aria-label="Give us 15 minutes — NuraSense EVK workflow"
     >
       {/* DESKTOP & TABLET (>=600px) */}
-      <TabletScaleCanvas className="relative hidden w-[1440px] shrink-0 flex-col items-center min-[600px]:flex mx-auto">
+      {isDesktop === true ? (
+      <TabletScaleCanvas className="relative flex w-[1440px] shrink-0 flex-col items-center mx-auto">
         <div className="flex w-[1240px] flex-col items-center py-[64px]">
           <div className="flex w-full max-w-[820px] flex-col items-center text-center">
             <ElectronicaEyebrow label="YOUR IDEA. YOUR MODEL. YOUR NEXT INNOVATION" />
@@ -129,9 +132,11 @@ export function ElectronicaLabToProductSection() {
           </div>
         </div>
       </TabletScaleCanvas>
+      ) : null}
 
       {/* MOBILE (<600px) */}
-      <div className="relative z-20 flex w-full flex-col items-center px-[20px] py-[48px] min-[600px]:hidden">
+      {isDesktop === false ? (
+      <div className="relative z-20 flex w-full flex-col items-center px-[20px] py-[48px]">
         <ElectronicaEyebrow label="YOUR IDEA. YOUR MODEL. YOUR NEXT INNOVATION" />
         <h2
           className={`${gilroySemiBold.className} mt-[18px] m-0 text-center text-[32px] font-semibold leading-[38px] tracking-[-0.01em] text-white not-italic`}
@@ -187,6 +192,7 @@ export function ElectronicaLabToProductSection() {
           ))}
         </div>
       </div>
+      ) : null}
     </section>
   );
 }
