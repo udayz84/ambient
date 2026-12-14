@@ -217,13 +217,10 @@ function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
             <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
           </div>
         ) : (
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              onWatch();
-            }}
-            className={`${PRIMARY_CTA_SHADOW} relative flex h-[48px] items-center justify-center px-[24px]`}
+          <button
+            type="button"
+            onClick={onWatch}
+            className={`${PRIMARY_CTA_SHADOW} relative flex h-[48px] cursor-pointer items-center justify-center px-[24px]`}
             data-name="Cta"
             aria-label={`Watch ${model.title} demo`}
           >
@@ -236,7 +233,7 @@ function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
             </span>
             <span aria-hidden className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`} />
             <GreenCtaCorners />
-          </a>
+          </button>
         )}
       </div>
 

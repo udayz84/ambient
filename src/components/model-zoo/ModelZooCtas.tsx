@@ -69,6 +69,20 @@ export function CtaPrimary({
     </>
   );
 
+  if (onClick || href === "#") {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={`${shadowClass} ${gilroyMedium.className} relative inline-flex h-[48px] shrink-0 cursor-pointer items-center justify-center px-[20px] ${className}`}
+        style={style}
+        data-name="Cta"
+      >
+        {inner}
+      </button>
+    );
+  }
+
   if (isExternal) {
     return <a {...sharedProps}>{inner}</a>;
   }
@@ -96,18 +110,38 @@ export function CtaSecondary({
     ? { width: typeof width === "number" ? `${width}px` : width }
     : undefined;
 
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={`${gilroyMedium.className} relative flex h-[48px] shrink-0 items-center justify-center overflow-clip bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px] transition-colors hover:bg-[rgba(226,241,202,0.2)] ${className}`}
-      style={style}
-      data-name="CTA - Secondary"
-    >
+  const sharedClassName = `${gilroyMedium.className} relative flex h-[48px] shrink-0 cursor-pointer items-center justify-center overflow-clip bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px] transition-colors hover:bg-[rgba(226,241,202,0.2)] ${className}`;
+  const inner = (
+    <>
       <p className="relative text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic [word-break:break-word]">
         {label}
       </p>
       <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
+    </>
+  );
+
+  if (onClick || href === "#") {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={sharedClassName}
+        style={style}
+        data-name="CTA - Secondary"
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      className={sharedClassName}
+      style={style}
+      data-name="CTA - Secondary"
+    >
+      {inner}
     </Link>
   );
 }

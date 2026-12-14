@@ -474,16 +474,16 @@ function CareersOpenRolesMobile({ data }: { data?: any }) {
             {generalAppSubtitle}
           </p>
 
-          <a
-            href="#"
-            className="relative z-10 mt-[32px] flex h-[37px] w-[241px] shrink-0 items-center justify-center gap-[10px] overflow-clip bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+          <button
+            type="button"
+            className="relative z-10 mt-[32px] flex h-[37px] w-[241px] shrink-0 cursor-pointer items-center justify-center gap-[10px] overflow-clip bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
             style={{ boxShadow: "0px 32.385px 82.505px 0px rgba(69,196,24,0.2), 0px 19.062px 24.872px 0px rgba(83,216,36,0.15), 0px 7.918px 10.331px 0px rgba(83,216,36,0.15), 0px 2.864px 3.737px 0px rgba(83,216,36,0.1)" }}
           >
             <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_1px_18px_2px_rgba(217,255,240,0.6)]" />
             <span className={`${gilroyMedium.className} relative z-10 max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[12px] leading-[24px] uppercase text-white not-italic`}>
               {generalAppCtaLabel}
             </span>
-          </a>
+          </button>
         </div>
       </div>
     </section>

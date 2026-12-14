@@ -227,15 +227,10 @@ export function DvkHero({ data, formConfig }: { data?: any; formConfig?: any }) 
 
 function PrimaryCta({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
   return (
-    <a
-      href="#"
-      onClick={(e) => {
-        if (onClick) {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[229px] shrink-0 items-center justify-center`}
+    <button
+      type="button"
+      onClick={onClick}
+      className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[229px] shrink-0 cursor-pointer items-center justify-center`}
       data-node-id="2761:2988"
       data-name="Cta"
     >
@@ -251,6 +246,6 @@ function PrimaryCta({ children, onClick }: { children: React.ReactNode; onClick?
         className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
       />
       <GreenCtaCorners />
-    </a>
+    </button>
   );
 }

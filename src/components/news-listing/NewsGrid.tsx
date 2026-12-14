@@ -195,10 +195,10 @@ function NewsFilterBar({
 
 function LoadMoreCta({ label, onClick }: { label: string; onClick?: (e: React.MouseEvent) => void }) {
   return (
-    <a
-      href="#"
+    <button
+      type="button"
       onClick={onClick}
-      className={`${gilroyMedium.className} ${GREEN_GLOW_SHADOW} relative flex h-[48px] w-[231px] min-[1024px]:w-[225px] shrink-0 items-center justify-center`}
+      className={`${gilroyMedium.className} ${GREEN_GLOW_SHADOW} relative flex h-[48px] w-[231px] min-[1024px]:w-[225px] shrink-0 cursor-pointer items-center justify-center`}
       data-node-id="2500:2002"
       data-name="Cta"
     >
@@ -214,7 +214,7 @@ function LoadMoreCta({ label, onClick }: { label: string; onClick?: (e: React.Mo
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
       />
-    </a>
+    </button>
   );
 }
 

@@ -64,13 +64,10 @@ export function SomFooterMerge({ data }: { data?: any }) {
                 <p className={`${interRegular.className} text-[16px] leading-[24px] text-right text-white tracking-[-0.3px]`}>
                   {subtitle}
                 </p>
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setIsModalOpen(true);
-                  }}
-                  className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[231px] shrink-0 items-center justify-center`}
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[231px] shrink-0 cursor-pointer items-center justify-center`}
                 >
                   <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
                   <span className="relative text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
@@ -78,7 +75,7 @@ export function SomFooterMerge({ data }: { data?: any }) {
                   </span>
                   <span aria-hidden className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`} />
                   <GreenCtaCorners />
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -103,13 +100,10 @@ export function SomFooterMerge({ data }: { data?: any }) {
         <p className={`${interRegular.className} max-w-full text-center text-[13px] leading-[20px] font-normal text-white/80 tracking-[-0.3px] [word-break:break-word]`}>
           {subtitle}
         </p>
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            setIsModalOpen(true);
-          }}
-          className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center`}
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 cursor-pointer items-center justify-center`}
         >
           <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
           <span className="relative text-[14px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
@@ -117,7 +111,7 @@ export function SomFooterMerge({ data }: { data?: any }) {
           </span>
           <span aria-hidden className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`} />
           <GreenCtaCorners />
-        </a>
+        </button>
       </div>
       
       <UpcomingProductsModal

@@ -187,26 +187,48 @@ function DeveloperHeroMobile({ data, briefForm }: { data?: any; briefForm?: any 
       {/* CTA block — 4032:21996 (x65 y588 w263 h112) */}
       <div className="mt-[20px] flex w-[263px] flex-col gap-[16px] pb-[24px]">
         {/* Primary CTA — 4032:21997 (w263 h48) */}
-        <a
-          id="developer_page_hero_cta_download_modelforge_sdk"
-          data-analytics-id="developer_page_hero_cta_download_modelforge_sdk"
-          href={primaryHref}
-          onClick={primaryHref === "#" ? (e) => { e.preventDefault(); setModalContext("sdk"); setIsModalOpen(true); } : undefined}
-          className={`${gilroyMedium.className} relative flex h-[48px] w-full items-center justify-center overflow-hidden px-[20px] py-[10px] cursor-pointer shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)]`}
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
-          />
-          <span className="relative text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
-            {primaryLabel}
-          </span>
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
-          />
-          <GreenCtaCorners />
-        </a>
+        {primaryHref === "#" ? (
+          <button
+            type="button"
+            id="developer_page_hero_cta_download_modelforge_sdk"
+            data-analytics-id="developer_page_hero_cta_download_modelforge_sdk"
+            onClick={() => { setModalContext("sdk"); setIsModalOpen(true); }}
+            className={`${gilroyMedium.className} relative flex h-[48px] w-full items-center justify-center overflow-hidden px-[20px] py-[10px] cursor-pointer shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)]`}
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+            />
+            <span className="relative text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
+              {primaryLabel}
+            </span>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
+            />
+            <GreenCtaCorners />
+          </button>
+        ) : (
+          <a
+            id="developer_page_hero_cta_download_modelforge_sdk"
+            data-analytics-id="developer_page_hero_cta_download_modelforge_sdk"
+            href={primaryHref}
+            className={`${gilroyMedium.className} relative flex h-[48px] w-full items-center justify-center overflow-hidden px-[20px] py-[10px] cursor-pointer shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)]`}
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
+            />
+            <span className="relative text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
+              {primaryLabel}
+            </span>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
+            />
+            <GreenCtaCorners />
+          </a>
+        )}
         {/* Secondary CTA — 4032:22008 (w263 h48) */}
         <button
           type="button"
@@ -1093,7 +1115,8 @@ function DeveloperCopilotsMobile({ data }: { data?: any }) {
           const title = copilot?.title || fallback.title;
           const description = copilot?.description || fallback.description;
           const ctaLabel = copilot?.cta_label || fallback.ctaLabel;
-          const ctaHref = copilot?.cta_href || fallback.ctaHref || "#";
+          const rawHref = copilot?.cta_href;
+          const ctaHref = rawHref && rawHref !== "#" ? rawHref : fallback.ctaHref || "#";
           const isPrimary = i === copilots.length - 1;
           const isExternal = ctaHref.startsWith("http");
           const isDocs =

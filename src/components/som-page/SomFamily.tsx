@@ -44,15 +44,10 @@ const FALLBACK_CARDS = [CARD_BLE, CARD_LTE];
 
 function PrimaryButton({ label, onClick }: { label: string; onClick?: () => void }) {
   return (
-    <a
-      href="#"
-      onClick={(e) => {
-        if (onClick) {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      className="relative flex h-[48px] w-full min-[600px]:w-auto items-center justify-center px-[24px] shadow-[0px_42px_107px_0px_rgba(83,216,36,0.15),0px_24.721px_32.257px_0px_rgba(83,216,36,0.10),0px_10.268px_13.398px_0px_rgba(83,216,36,0.10),0px_3.714px_4.846px_0px_rgba(83,216,36,0.05)] transition-transform hover:-translate-y-1"
+    <button
+      type="button"
+      onClick={onClick}
+      className="relative flex h-[48px] w-full min-[600px]:w-auto cursor-pointer items-center justify-center px-[24px] shadow-[0px_42px_107px_0px_rgba(83,216,36,0.15),0px_24.721px_32.257px_0px_rgba(83,216,36,0.10),0px_10.268px_13.398px_0px_rgba(83,216,36,0.10),0px_3.714px_4.846px_0px_rgba(83,216,36,0.05)] transition-transform hover:-translate-y-1"
     >
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
       <span className={`${gilroyMedium.className} relative flex items-center gap-[8px] text-[15px] leading-[28px] font-medium uppercase text-white whitespace-nowrap not-italic`}>
@@ -61,7 +56,7 @@ function PrimaryButton({ label, onClick }: { label: string; onClick?: () => void
       </span>
       <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]" />
       <GreenCtaCorners />
-    </a>
+    </button>
   );
 }
 

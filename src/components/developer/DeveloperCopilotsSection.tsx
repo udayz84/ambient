@@ -124,7 +124,8 @@ function CopilotCard({
   const title = copilot?.title || fallback.title;
   const description = copilot?.description || fallback.description;
   const ctaLabel = copilot?.cta_label || fallback.ctaLabel;
-  const ctaHref = copilot?.cta_href || fallback.ctaHref || "#";
+  const rawHref = copilot?.cta_href;
+  const ctaHref = rawHref && rawHref !== "#" ? rawHref : fallback.ctaHref || "#";
   const ctaFullWidth = fallback.ctaFullWidth;
   const { fadeRef, isVisible } = useFadeIn();
 

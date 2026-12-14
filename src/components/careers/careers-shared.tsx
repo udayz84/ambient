@@ -315,12 +315,9 @@ export function CareersJobCard({
       >
         {location}
       </p>
-      <a
-        href="#"
-        onClick={(e) => {
-          e.preventDefault();
-          onApply?.();
-        }}
+      <button
+        type="button"
+        onClick={() => onApply?.()}
         className={`${interMedium.className} absolute top-[51px] right-[49px] flex h-[48px] cursor-pointer items-center gap-[20px] bg-transparent transition-[background-color] duration-200 hover:bg-[rgba(255,255,255,0.05)] px-[20px] py-[10px] text-[16px] leading-[28px] font-medium whitespace-nowrap text-white uppercase not-italic ${BOX_BORDER_CLASS}`}
       >
         APPLY NOW
@@ -333,7 +330,7 @@ export function CareersJobCard({
           aria-hidden
         />
         <BoxCorners />
-      </a>
+      </button>
     </article>
   );
 }
@@ -378,14 +375,8 @@ export function CareersRolesProfileCta({
   onClick?: (e: React.MouseEvent) => void;
   className?: string;
 } = {}) {
-  return (
-    <a
-      href={href}
-      onClick={onClick}
-      data-node-id="2379:8941"
-      data-name="Cta"
-      className={`${gilroySemiBold.className} relative block h-[48px] w-[248px] shrink-0 overflow-hidden ${GREEN_CTA_SHADOW} ${className}`}
-    >
+  const inner = (
+    <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
@@ -432,6 +423,31 @@ export function CareersRolesProfileCta({
           </div>
         </div>
       </div>
+    </>
+  );
+
+  if (onClick || href === "#") {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        data-node-id="2379:8941"
+        data-name="Cta"
+        className={`${gilroySemiBold.className} relative block h-[48px] w-[248px] shrink-0 cursor-pointer overflow-hidden ${GREEN_CTA_SHADOW} ${className}`}
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      data-node-id="2379:8941"
+      data-name="Cta"
+      className={`${gilroySemiBold.className} relative block h-[48px] w-[248px] shrink-0 overflow-hidden ${GREEN_CTA_SHADOW} ${className}`}
+    >
+      {inner}
     </a>
   );
 }

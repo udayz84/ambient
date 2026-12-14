@@ -271,13 +271,10 @@ function DvkHeroMobile({ data, formConfig }: { data?: any; formConfig?: any }) {
 
       {/* CTA — 4059:10016 (72, 652 / 250×48, bottom-anchored) */}
       <div className="absolute bottom-0 left-[calc(50%+0.5px)] z-10 w-[250px] -translate-x-1/2">
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            setIsModalOpen(true);
-          }}
-          className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[250px] shrink-0 items-center justify-center`}
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[250px] shrink-0 cursor-pointer items-center justify-center`}
           data-node-id="4059:10017"
           data-name="Cta"
         >
@@ -293,7 +290,7 @@ function DvkHeroMobile({ data, formConfig }: { data?: any; formConfig?: any }) {
             className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
           />
           <GreenCtaCorners />
-        </a>
+        </button>
       </div>
       
       <UpcomingProductsModal
