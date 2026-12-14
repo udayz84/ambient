@@ -122,22 +122,9 @@ function PrimaryCta({
   onClick?: () => void;
   id?: string;
 }) {
-  return (
-    <a
-      id={id}
-      data-analytics-id={id}
-      href={href}
-      onClick={
-        onClick
-          ? (e) => {
-              e.preventDefault();
-              onClick();
-            }
-          : undefined
-      }
-      className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[276px] shrink-0 items-center justify-center overflow-hidden px-[20px] py-[10px] cursor-pointer`}
-      data-node-id="2438:4573"
-    >
+  const sharedClassName = `${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[276px] shrink-0 items-center justify-center overflow-hidden px-[20px] py-[10px] cursor-pointer`;
+  const inner = (
+    <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
@@ -150,6 +137,33 @@ function PrimaryCta({
         className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
       />
       <GreenCtaCorners />
+    </>
+  );
+
+  if (onClick || href === "#") {
+    return (
+      <button
+        type="button"
+        id={id}
+        data-analytics-id={id}
+        onClick={onClick}
+        className={sharedClassName}
+        data-node-id="2438:4573"
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      id={id}
+      data-analytics-id={id}
+      href={href}
+      className={sharedClassName}
+      data-node-id="2438:4573"
+    >
+      {inner}
     </a>
   );
 }
@@ -168,25 +182,41 @@ function SecondaryCta({
   download?: boolean | string;
   id?: string;
 }) {
+  const sharedClassName = `${gilroyMedium.className} relative flex h-[48px] w-[249px] shrink-0 cursor-pointer items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px]`;
+  const inner = (
+    <>
+      <span className="relative not-italic text-[16px] font-medium uppercase whitespace-nowrap leading-[28px] text-white">
+        {children}
+      </span>
+      <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
+    </>
+  );
+
+  if (onClick || href === "#") {
+    return (
+      <button
+        type="button"
+        id={id}
+        data-analytics-id={id}
+        onClick={onClick}
+        className={sharedClassName}
+        data-node-id="2438:4580"
+      >
+        {inner}
+      </button>
+    );
+  }
+
   return (
     <a
       id={id}
       data-analytics-id={id}
       href={href}
       download={download}
-      onClick={(e) => {
-        if (onClick) {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      className={`${gilroyMedium.className} relative flex h-[48px] w-[249px] shrink-0 items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px]`}
+      className={sharedClassName}
       data-node-id="2438:4580"
     >
-      <span className="relative not-italic text-[16px] font-medium uppercase whitespace-nowrap leading-[28px] text-white">
-        {children}
-      </span>
-      <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
+      {inner}
     </a>
   );
 }

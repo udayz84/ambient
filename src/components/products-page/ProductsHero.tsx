@@ -364,6 +364,33 @@ function SecondaryCta({
   rel?: string;
   id?: string;
 }) {
+  const sharedClassName = `${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[255px] shrink-0 items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] cursor-pointer`;
+  const inner = (
+    <>
+      <span className="relative max-w-full px-[24px] py-[10px] text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
+        {children}
+      </span>
+      <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        id={id}
+        data-analytics-id={id}
+        onClick={(e) => onClick(e, label)}
+        className={sharedClassName}
+        style={{ backgroundColor: SECONDARY_CTA_BG }}
+        data-node-id="2900:584"
+        data-name="CTA - Secondary"
+      >
+        {inner}
+      </button>
+    );
+  }
+
   return (
     <a
       id={id}
@@ -372,16 +399,12 @@ function SecondaryCta({
       download={download}
       target={target}
       rel={rel}
-      onClick={onClick ? (e) => onClick(e, label) : undefined}
-      className={`${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[255px] shrink-0 items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)]`}
+      className={sharedClassName}
       style={{ backgroundColor: SECONDARY_CTA_BG }}
       data-node-id="2900:584"
       data-name="CTA - Secondary"
     >
-      <span className="relative max-w-full px-[24px] py-[10px] text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
-        {children}
-      </span>
-      <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
+      {inner}
     </a>
   );
 }
@@ -518,19 +541,19 @@ function ProductsHeroMobile({
               />
               <GreenCtaCorners />
             </a>
-            <a
+            <button
+              type="button"
               id="product_page_hero_cta_download_product_brief"
               data-analytics-id="product_page_hero_cta_download_product_brief"
-              href={secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf"}
               onClick={onBriefClick}
-              className={`${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)]`}
+              className={`${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 cursor-pointer items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)]`}
               style={{ backgroundColor: SECONDARY_CTA_BG }}
             >
               <span className="relative max-w-full overflow-hidden text-ellipsis px-[20px] py-[10px] text-[14px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
                 {secondary.label}
               </span>
               <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-            </a>
+            </button>
           </div>
         </div>
       </div>

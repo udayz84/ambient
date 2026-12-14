@@ -244,7 +244,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
                 </span>
                 <span className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-white not-italic`} data-node-id="5428:8641">
                   By submitting the above form, you consent to our{" "}
-                  <a href="#" className="underline">terms and conditions</a>
+                  <a href="/terms-conditions" className="underline">terms and conditions</a>
                   .
                 </span>
               </label>

@@ -565,21 +565,11 @@ function PrimaryCta({
   rel?: string;
   id?: string;
 }) {
-  return (
-    <a
-      id={id}
-      data-analytics-id={id}
-      href={href}
-      target={target}
-      rel={rel}
-      download={download}
-      onClick={onClick ? (e) => onClick(e, label) : undefined}
-      className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] shrink-0 overflow-hidden ${
-        centered ? "w-full max-w-[293px] items-center justify-center" : "w-[293px]"
-      }`}
-      data-node-id="3712:1922"
-      data-name="Cta"
-    >
+  const sharedClassName = `${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] shrink-0 cursor-pointer overflow-hidden ${
+    centered ? "w-full max-w-[293px] items-center justify-center" : "w-[293px]"
+  }`;
+  const inner = (
+    <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
@@ -601,6 +591,38 @@ function PrimaryCta({
       <CornerTick src={CTA_CORNER_L} placement="tl" nodeId="3712:1929" />
       <CornerTick src={CTA_CORNER_R} placement="br" nodeId="3712:1931" />
       <CornerTick src={CTA_CORNER_L} placement="bl" nodeId="3712:1932" />
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        id={id}
+        data-analytics-id={id}
+        onClick={(e) => onClick(e, label)}
+        className={sharedClassName}
+        data-node-id="3712:1922"
+        data-name="Cta"
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      id={id}
+      data-analytics-id={id}
+      href={href}
+      target={target}
+      rel={rel}
+      download={download}
+      className={sharedClassName}
+      data-node-id="3712:1922"
+      data-name="Cta"
+    >
+      {inner}
     </a>
   );
 }
@@ -682,6 +704,7 @@ export function ProductsMeasured({
   const whitepaperHref =
     secondary.href &&
     secondary.href !== "#" &&
+    !secondary.href.toLowerCase().endsWith(".pdf") &&
     !secondary.href.includes("Ambient-Subconscious-AI-On-GPX10-Pro")
       ? secondary.href
       : "/resources#whitepapers";
@@ -878,15 +901,12 @@ export function ProductsMeasured({
           {/* ── CTA column — 4087:9003 (240 wide, gap=14) ── */}
           <div className="mx-auto mt-[32px] flex w-[240px] flex-col gap-[14px] pb-[16px]">
             {/* Primary — 240×48 */}
-            <a
+            <button
+              type="button"
               id="product_page_specifications_cta_download_datasheet"
               data-analytics-id="product_page_specifications_cta_download_datasheet"
-              href={datasheetHref}
-              onClick={(e) => {
-                e.preventDefault();
-                setBriefModalTitle(primary.label);
-              }}
-              className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[240px] shrink-0 items-center justify-center overflow-hidden`}
+              onClick={() => setBriefModalTitle(primary.label)}
+              className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[240px] shrink-0 cursor-pointer items-center justify-center overflow-hidden`}
             >
               <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
               <AnimatedDotsBackground />
@@ -898,7 +918,7 @@ export function ProductsMeasured({
               <CornerTick src={CTA_CORNER_R} placement="tr" />
               <CornerTick src={CTA_CORNER_R} placement="br" />
               <CornerTick src={CTA_CORNER_L} placement="bl" />
-            </a>
+            </button>
             {/* Secondary — 240×48 */}
             <a
               id="product_page_specifications_cta_read_architecture_whitepaper"

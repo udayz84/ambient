@@ -195,15 +195,9 @@ function CopilotCta({
   onClick?: (e: React.MouseEvent) => void;
 }) {
   const isExternal = href.startsWith("http");
-  return (
-    <a
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      onClick={onClick}
-      className={`${gilroyMedium.className} ${CTA_HOVER_GLOW} relative flex h-[48px] ${fullWidth ? "w-full" : "shrink-0"} items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px] not-italic opacity-100 transition-[box-shadow,background-color] duration-200 group-hover:bg-transparent`}
-      data-node-id="2438:4688"
-    >
+  const sharedClassName = `${gilroyMedium.className} ${CTA_HOVER_GLOW} relative flex h-[48px] ${fullWidth ? "w-full" : "shrink-0"} cursor-pointer items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px] not-italic opacity-100 transition-[box-shadow,background-color] duration-200 group-hover:bg-transparent`;
+  const inner = (
+    <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
@@ -218,6 +212,32 @@ function CopilotCta({
         {children}
       </span>
       <GreenCtaCorners disableDots />
+    </>
+  );
+
+  if (!href || href === "#") {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={sharedClassName}
+        data-node-id="2438:4688"
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      onClick={onClick}
+      className={sharedClassName}
+      data-node-id="2438:4688"
+    >
+      {inner}
     </a>
   );
 }

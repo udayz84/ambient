@@ -208,12 +208,11 @@ function DeveloperHeroMobile({ data, briefForm }: { data?: any; briefForm?: any 
           <GreenCtaCorners />
         </a>
         {/* Secondary CTA — 4032:22008 (w263 h48) */}
-        <a
+        <button
+          type="button"
           id="developer_page_hero_cta_read_documentation"
           data-analytics-id="developer_page_hero_cta_read_documentation"
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
+          onClick={() => {
             setModalContext("docs");
             setIsModalOpen(true);
           }}
@@ -223,7 +222,7 @@ function DeveloperHeroMobile({ data, briefForm }: { data?: any; briefForm?: any 
             {secondaryLabel}
           </span>
           <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-        </a>
+        </button>
       </div>
 
       <UpcomingProductsModal
@@ -1151,12 +1150,22 @@ function DeveloperCopilotsMobile({ data }: { data?: any }) {
                     />
                     <GreenCtaCorners disableDots />
                   </a>
+                ) : isDocs && (ctaHref === "#" || !ctaHref) ? (
+                  <button
+                    type="button"
+                    onClick={() => setDocsModalOpen(true)}
+                    className={`${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-clip bg-[rgba(226,241,202,0.12)] px-[16px] py-[10px] cursor-pointer`}
+                  >
+                    <span className="relative text-[12px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
+                      {ctaLabel}
+                    </span>
+                    <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
+                  </button>
                 ) : (
                   <a
                     href={ctaHref}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    onClick={isDocs && (ctaHref === "#" || !ctaHref) ? (e) => { e.preventDefault(); setDocsModalOpen(true); } : undefined}
                     className={`${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-clip bg-[rgba(226,241,202,0.12)] px-[16px] py-[10px] cursor-pointer`}
                   >
                     <span className="relative text-[12px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">

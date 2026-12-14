@@ -231,22 +231,21 @@ export function ModelZooAppForge({
           <div className="flex flex-wrap items-center justify-center gap-[24px]">
             {ctas.map((cta, i) =>
               cta.variant === "secondary" ? (
-                <a
+                <button
                   key={`cta-${i}`}
-                  href="#"
-                  onClick={(e) => { e.preventDefault(); setModalContext("evalkit"); }}
+                  type="button"
+                  onClick={() => setModalContext("evalkit")}
                   className={`${gilroyMedium.className} relative flex h-[48px] w-auto shrink-0 items-center justify-center border border-white/20 bg-[rgba(226,241,202,0.12)] px-[24px] py-[10px] cursor-pointer`}
                 >
                   <span className="relative flex h-full w-auto items-center justify-center text-[16px] leading-[28px] font-medium whitespace-nowrap text-white uppercase not-italic">
                     {cta.label}
                   </span>
-                </a>
+                </button>
               ) : (
-                <a
+                <button
                   key={`cta-${i}`}
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
+                  type="button"
+                  onClick={() => {
                     setModalContext(cta.label.toLowerCase().includes("sdk") ? "sdk" : "evalkit");
                   }}
                   className="shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)] relative flex h-[48px] w-auto shrink-0 items-center justify-center px-[32px] py-[10px] cursor-pointer"
@@ -259,7 +258,7 @@ export function ModelZooAppForge({
                   </span>
                   <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]" />
                   <GreenCtaCorners />
-                </a>
+                </button>
               ),
             )}
           </div>
@@ -272,9 +271,9 @@ export function ModelZooAppForge({
       );
     }
     return (
-      <a
-        href="#"
-        onClick={(e) => { e.preventDefault(); setModalContext("evalkit"); }}
+      <button
+        type="button"
+        onClick={() => setModalContext("evalkit")}
         className="shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)] relative flex h-[48px] w-[280px] shrink-0 items-center justify-center cursor-pointer"
         data-node-id="5131:10556"
         data-name="Cta"
@@ -285,7 +284,7 @@ export function ModelZooAppForge({
         </span>
         <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]" />
         <GreenCtaCorners />
-      </a>
+      </button>
     );
   };
 

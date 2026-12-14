@@ -36,21 +36,24 @@ export function CtaPrimary({
       }
     : undefined;
 
-  return (
-    <Link
-      href={href}
-      onClick={
-        onClick
-          ? (e) => {
-              e.preventDefault();
-              onClick();
-            }
-          : undefined
-      }
-      className={`${shadowClass} ${gilroyMedium.className} relative inline-flex h-[48px] shrink-0 items-center justify-center px-[20px] ${className}`}
-      style={style}
-      data-name="Cta"
-    >
+  const isExternal = /^https?:\/\//i.test(href);
+  const sharedProps = {
+    href,
+    target: isExternal ? "_blank" : undefined,
+    rel: isExternal ? "noopener noreferrer" : undefined,
+    onClick: onClick
+      ? (e: React.MouseEvent<HTMLAnchorElement>) => {
+          e.preventDefault();
+          onClick();
+        }
+      : undefined,
+    className: `${shadowClass} ${gilroyMedium.className} relative inline-flex h-[48px] shrink-0 items-center justify-center px-[20px] ${className}`,
+    style,
+    "data-name": "Cta",
+  };
+
+  const inner = (
+    <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
@@ -63,8 +66,14 @@ export function CtaPrimary({
         className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
       />
       <GreenCtaCorners />
-    </Link>
+    </>
   );
+
+  if (isExternal) {
+    return <a {...sharedProps}>{inner}</a>;
+  }
+
+  return <Link {...sharedProps}>{inner}</Link>;
 }
 
 /**

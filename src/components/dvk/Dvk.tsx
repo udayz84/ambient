@@ -539,6 +539,8 @@ function DvkPhoneCardMobile({ data }: { data?: any }) {
           {/* Green primary CTA — label + 18px arrow, gap 11 */}
           <a
             href={card.primary_cta_href}
+            target={/^https?:\/\//i.test(card.primary_cta_href || "") ? "_blank" : undefined}
+            rel={/^https?:\/\//i.test(card.primary_cta_href || "") ? "noopener noreferrer" : undefined}
             className={`${PRIMARY_CTA_SHADOW} ${PRIMARY_CTA_INSET} ${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center gap-[11px]`}
             data-name="Cta"
           >
