@@ -29,3 +29,9 @@ export const CORNER_RIGHT = "/hero/corner-tag-2.svg";
 /** Figma 5428:8403 — left fade over the hero collage rows. */
 export const COLLAGE_LEFT_FADE =
   "linear-gradient(262.733deg, rgba(0, 0, 0, 0) 15.711%, rgb(0, 0, 0) 72.391%)";
+
+/** Live Google Play listing for the NuraSync (ApplicationForge) app — client
+ *  provided; every "Get NuraSync App" CTA and Google Play badge links here.
+ *  The App Store badge stays "Available soon" until the iOS build ships. */
+export const NURASYNC_PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.ambientscientific.applicationforge";

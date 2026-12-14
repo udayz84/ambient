@@ -23,7 +23,6 @@ const MODEL_ZOO_APP_FORGE_PROPS = {
   steps: MODEL_ZOO_APP_FORGE_STEPS,
   hideArticleCard: true,
   storeButtonsUnderSteps: true,
-  bothStoresComingSoon: true,
 };
 
 export function ModelZoo({ forms }: { forms?: any }) {

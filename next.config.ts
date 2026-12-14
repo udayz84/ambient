@@ -59,6 +59,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/evk",
+        destination: "/dvk",
+      },
+    ];
+  },
   // Strapi redirects are now handled dynamically by src/middleware.ts
   // so they take effect immediately without needing a rebuild/restart.
   images: {

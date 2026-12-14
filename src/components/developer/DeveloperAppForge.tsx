@@ -21,7 +21,6 @@ export const DEV_APP_FORGE_PROPS = {
   steps: DEV_STEPS,
   hideProcessChip: true,
   articleHeading: "Later, push your own builds over the air",
-  bothStoresComingSoon: true,
   hideArticleCard: true,
   storeButtonsUnderSteps: true,
   ctas: [
