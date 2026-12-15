@@ -67,3 +67,5 @@ files-table-backup*.json
 cms/.git/
 __pycache__/
 config.bat
+!.env.sample
+!.env.*.example
