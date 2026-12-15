@@ -276,14 +276,14 @@ function ProductsModelForgeDesktop({
         </Link>
 
         {/* Secondary CTA */}
-        <a
-          href={secondary.href}
-          onClick={(e) => { e.preventDefault(); onSecondaryClick(); }}
+        <button
+          type="button"
+          onClick={() => onSecondaryClick()}
           className={`${gilroyMedium.className} relative flex h-[48px] w-[174px] shrink-0 items-center justify-center overflow-hidden uppercase bg-[rgba(226,241,202,0.12)] border-0 cursor-pointer text-white text-[16px] leading-[28px] hover:bg-[rgba(226,241,202,0.2)] transition-colors z-50 pointer-events-auto`}
         >
           <span className="relative z-10">{secondary.label}</span>
           <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-        </a>
+        </button>
       </div>
     </div>
   );
@@ -486,17 +486,17 @@ function ProductsModelForgeMobile({
             <GreenCtaCorners />
           </Link>
           {/* Secondary */}
-          <a
-            href={secondary.href}
-            onClick={(e) => { e.preventDefault(); onSecondaryClick(); }}
-            className={`${gilroyMedium.className} relative flex h-[48px] flex-1 items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] pointer-events-auto z-50`}
+          <button
+            type="button"
+            onClick={() => onSecondaryClick()}
+            className={`${gilroyMedium.className} relative flex h-[48px] flex-1 items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] pointer-events-auto z-50 cursor-pointer`}
             style={{ backgroundColor: SECONDARY_CTA_BG }}
           >
             <span className="relative text-[9px] sm:text-[11px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
               {secondary.label}
             </span>
             <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-          </a>
+          </button>
         </div>
       </div>
     </section>

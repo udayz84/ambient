@@ -571,9 +571,10 @@ function JobRowMobile({
         </div>
       </div>
       
+      {applyUrl ? (
       <a
-        href={applyUrl || "#"}
-        className="relative flex h-[48px] w-[161px] shrink-0 items-center justify-center gap-[8px] overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[20px] py-[10px]"
+        href={applyUrl}
+        className="relative flex h-[48px] w-[161px] shrink-0 items-center justify-center gap-[8px] overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[20px] py-[10px] cursor-pointer"
       >
         <Corners leftSrc="/careers/corner-menu-tl.svg" rightSrc="/careers/corner-menu-tr.svg" />
         
@@ -603,6 +604,14 @@ function JobRowMobile({
           />
         </div>
       </a>
+      ) : (
+        <span className="relative flex h-[48px] w-[161px] shrink-0 items-center justify-center gap-[8px] overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[20px] py-[10px] opacity-60">
+          <Corners leftSrc="/careers/corner-menu-tl.svg" rightSrc="/careers/corner-menu-tr.svg" />
+          <span className="relative z-10 text-[12px] font-medium uppercase whitespace-nowrap text-[#a4a4a4]">
+            Coming soon
+          </span>
+        </span>
+      )}
     </article>
   );
 }

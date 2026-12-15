@@ -58,7 +58,7 @@ type WinCardProps = {
   visual: React.ReactNode;
   body: string;
   buttons?: { label: string; href: string }[];
-  onCaseStudyClick?: (href?: string) => void;
+  onCaseStudyClick?: (href?: string, preview?: string) => void;
 };
 
 function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseStudyClick }: WinCardProps & { muted?: boolean }) {
@@ -119,7 +119,7 @@ function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseS
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      onCaseStudyClick?.(btn.href);
+                      onCaseStudyClick?.(btn.href, body);
                     }}
                     className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)] cursor-pointer`}
                   >
@@ -127,11 +127,22 @@ function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseS
                   </button>
                 );
               }
+              if (soon) {
+                // "Coming soon" is a status, not a link — no dead anchor.
+                return (
+                  <span
+                    key={i}
+                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase text-[#a4a4a4] select-none`}
+                  >
+                    {btn.label}
+                  </span>
+                );
+              }
               return (
                 <a
                   key={i}
                   href={btn.href || "#"}
-                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors ${soon ? "text-[#a4a4a4]" : "text-white hover:bg-[rgba(226,241,202,0.2)]"}`}
+                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)]`}
                 >
                   {btn.label}
                 </a>
@@ -240,7 +251,7 @@ function WinCardMobile({
   body: string;
   buttons?: any[];
   muted?: boolean;
-  onCaseStudyClick?: (href?: string) => void;
+  onCaseStudyClick?: (href?: string, preview?: string) => void;
 }) {
   const { fadeRef, isVisible } = useFadeIn();
 
@@ -289,7 +300,7 @@ function WinCardMobile({
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      onCaseStudyClick?.(btn.href);
+                      onCaseStudyClick?.(btn.href, body);
                     }}
                     className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)] cursor-pointer`}
                   >
@@ -297,11 +308,22 @@ function WinCardMobile({
                   </button>
                 );
               }
+              if (soon) {
+                // "Coming soon" is a status, not a link — no dead anchor.
+                return (
+                  <span
+                    key={i}
+                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase opacity-50 text-[#a4a4a4] cursor-default select-none`}
+                  >
+                    {btn.label}
+                  </span>
+                );
+              }
               return (
                 <a
                   key={i}
                   href={btn.href || "#"}
-                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors ${soon ? "opacity-50 text-[#a4a4a4] cursor-default pointer-events-none" : "text-white hover:bg-[rgba(226,241,202,0.2)]"}`}
+                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)]`}
                 >
                   {btn.label}
                 </a>
@@ -416,12 +438,16 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
   const [caseStudyOpen, setCaseStudyOpen] = useState(false);
   const [pdfUrl, setPdfUrl] = useState("/case-studies/MAI-case-study.pdf");
   const [pdfName, setPdfName] = useState("MAI-case-study.pdf");
+  // Ungated excerpt shown above the gate (client conversion audit: preview
+  // before form). Empty string = no preview block rendered.
+  const [previewText, setPreviewText] = useState("");
 
-  const openCaseStudy = (href?: string) => {
+  const openCaseStudy = (href?: string, preview?: string) => {
     const url = href && href !== "#" ? href : "/case-studies/MAI-case-study.pdf";
     const name = url.split("/").pop() || "MAI-case-study.pdf";
     setPdfUrl(url);
     setPdfName(name);
+    setPreviewText(preview ?? "");
     setCaseStudyOpen(true);
   };
 
@@ -554,7 +580,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                 visual={card.visual}
                 body={card.body || body}
                 muted={(card.buttons ?? []).some((b: any) => (b.label ?? "").trim().toLowerCase() === "coming soon")}
-                onCaseStudyClick={(href) => openCaseStudy(href)}
+                onCaseStudyClick={(href, preview) => openCaseStudy(href, preview)}
               />
               {card.buttons && card.buttons.length > 0 && (
                 <div className="flex flex-col gap-[8px] items-center">
@@ -573,7 +599,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                             : isCaseStudy
                             ? (e) => {
                                 e.preventDefault();
-                                openCaseStudy(btn.href);
+                                openCaseStudy(btn.href, card.body || body);
                               }
                             : undefined
                         }
@@ -679,7 +705,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                 mobileImg={card.mobileImg}
                 body={card.body || body}
                 muted={(card.buttons ?? []).some((b: any) => (b.label ?? "").trim().toLowerCase() === "coming soon")}
-                onCaseStudyClick={(href) => openCaseStudy(href)}
+                onCaseStudyClick={(href, preview) => openCaseStudy(href, preview)}
               />
               {card.buttons && card.buttons.length > 0 && (
                 <div className="flex flex-col gap-[8px] items-center w-full px-[8px]">
@@ -698,7 +724,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
                             : isCaseStudy
                             ? (e) => {
                                 e.preventDefault();
-                                openCaseStudy(btn.href);
+                                openCaseStudy(btn.href, card.body || body);
                               }
                             : undefined
                         }
@@ -720,6 +746,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
         formContext="case-study"
         pdfUrl={pdfUrl}
         pdfName={pdfName}
+        preview={previewText}
         closeLabel="Back to Page"
       />
     </section>

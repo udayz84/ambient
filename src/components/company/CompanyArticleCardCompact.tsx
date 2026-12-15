@@ -22,10 +22,12 @@ export function CompanyArticleCardCompact({
   imageClassName = "absolute inset-0 size-full max-w-none object-cover",
   link,
 }: CompanyArticleCardCompactProps) {
+  // No article link in the CMS yet → render a non-link card, not a dead <a>.
+  const CardTag = (link ? Link : "div") as any;
   return (
-    <Link
-      href={link || "#"}
-      className="relative flex flex-1 flex-col w-[590px] shrink-0 border-[0.5px] border-solid border-[rgba(240,240,240,0.3)] bg-[rgba(0,0,0,0.5)] transition-transform hover:scale-[1.01] cursor-pointer p-[12px_10px_16px_10px]"
+    <CardTag
+      {...(link ? { href: link } : {})}
+      className={`relative flex flex-1 flex-col w-[590px] shrink-0 border-[0.5px] border-solid border-[rgba(240,240,240,0.3)] bg-[rgba(0,0,0,0.5)] transition-transform hover:scale-[1.01] ${link ? "cursor-pointer" : "cursor-default"} p-[12px_10px_16px_10px]`}
       style={{ minHeight: height }}
       data-node-id={nodeId}
       data-name="Article"
@@ -76,6 +78,6 @@ export function CompanyArticleCardCompact({
       </div>
 
       <CompanyArticleCorners />
-    </Link>
+    </CardTag>
   );
 }

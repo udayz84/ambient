@@ -63,7 +63,9 @@ export function ContactBookingPopup({
   meetingTitle,
   meetingDescription,
   recipientEmail,
-  calendlyUrl = "https://calendly.com/ambientscientific/schedule-meeting?month=2026-11",
+  // No `month=` param — Calendly defaults to the current month. (The old
+  // schedule-meeting?month=2026-11 override pinned the picker to a past month.)
+  calendlyUrl = "https://calendly.com/ambientscientific/schedule-meeting",
   onClose,
   onBooked,
   config,

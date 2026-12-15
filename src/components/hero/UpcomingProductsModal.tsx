@@ -50,6 +50,8 @@ export function UpcomingProductsModal({
   productVariant,
   hideVariantDropdown,
   tags,
+  preview,
+  downloadOptions,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -65,6 +67,12 @@ export function UpcomingProductsModal({
   productVariant?: string;
   hideVariantDropdown?: boolean;
   tags?: string[];
+  /** Optional ungated teaser text shown above the form (e.g. case-study excerpt). */
+  preview?: string;
+  /** Post-submit download choices (e.g. Datasheet / SDK). When present, the
+   *  confirmation step renders one button per option and skips the
+   *  auto-download so the visitor picks what they want. */
+  downloadOptions?: Array<{ label: string; url: string; name?: string }>;
 }) {
   const modalRef = useRef<HTMLDivElement>(null);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -99,8 +107,9 @@ export function UpcomingProductsModal({
       .catch(() => {});
   }, [isOpen, config, formContext]);
 
-  const effectiveDownloadUrl =
-    pdfUrl ?? (formContext === "sdk" ? MODEL_FORGE_ZIP_URL : formContext === "docs" ? "/Technical-Documents-Ambient-Scientific.zip" : undefined);
+  const effectiveDownloadUrl = downloadOptions?.length
+    ? undefined
+    : pdfUrl ?? (formContext === "sdk" ? MODEL_FORGE_ZIP_URL : formContext === "docs" ? "/Technical-Documents-Ambient-Scientific.zip" : undefined);
   const effectiveDownloadName =
     pdfName ?? (formContext === "sdk" ? MODEL_FORGE_ZIP_NAME : formContext === "docs" ? "Technical-Documents-Ambient-Scientific.zip" : undefined);
 
@@ -192,6 +201,7 @@ export function UpcomingProductsModal({
             productVariant={productVariant}
             hideVariantDropdown={hideVariantDropdown}
             tags={tags}
+            preview={preview}
           />
         )}
         {step === "confirmation" && (
@@ -204,6 +214,7 @@ export function UpcomingProductsModal({
             closeLabel={closeLabel}
             formContext={formContext}
             productVariant={submittedVariant ?? productVariant}
+            downloadOptions={downloadOptions}
           />
         )}
       </div>
@@ -223,6 +234,7 @@ function FormStep({
   productVariant,
   hideVariantDropdown,
   tags,
+  preview,
 }: {
   onClose: () => void;
   onSuccess: (variant?: string) => void;
@@ -234,6 +246,8 @@ function FormStep({
   productVariant?: string;
   hideVariantDropdown?: boolean;
   tags?: string[];
+  /** Ungated teaser text shown above the form (matches ProductBriefModal). */
+  preview?: string;
 }) {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -480,6 +494,16 @@ function FormStep({
         className={`${interRegular.className} absolute bottom-[40px] left-[20px] right-[20px] top-[100px] md:bottom-[40px] md:left-[40px] md:right-[40px] md:top-[138px] flex flex-col gap-[24px] overflow-y-auto pr-[8px] font-normal not-italic`}
       >
         <input type="text" name="website_hp" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        {preview ? (
+          <div className="flex flex-col gap-[8px]">
+            <p className="text-[11px] leading-[16px] font-medium uppercase tracking-[0.08em] text-[#6ced3f] not-italic">
+              Preview
+            </p>
+            <p className="text-[14px] leading-[21px] font-normal text-[#a4a4a4] not-italic [word-break:break-word]">
+              {preview}
+            </p>
+          </div>
+        ) : null}
         {resolvedVariant && (
           <div className="flex items-center gap-2">
             <span className="text-[12px] uppercase tracking-wider text-[#a8ed90]">
@@ -557,6 +581,44 @@ function FormStep({
   );
 }
 
+/** Shared download trigger — zips download via anchor, everything else opens
+ *  in a new tab (with an anchor fallback if the popup is blocked). */
+function triggerDownload(url: string, name?: string) {
+  if (typeof window === "undefined") return;
+  const isZip = url.endsWith(".zip");
+  if (isZip) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name ?? "";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return;
+  }
+  try {
+    const opened = window.open(url, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  } catch {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+}
+
 function ConfirmationStep({
   onClose,
   config,
@@ -566,6 +628,7 @@ function ConfirmationStep({
   closeLabel,
   formContext,
   productVariant,
+  downloadOptions,
 }: {
   onClose: () => void;
   config?: PopupConfig;
@@ -575,6 +638,7 @@ function ConfirmationStep({
   closeLabel?: string;
   formContext?: string;
   productVariant?: string;
+  downloadOptions?: Array<{ label: string; url: string; name?: string }>;
 }) {
   const resolvedVariant =
     productVariant ??
@@ -615,7 +679,9 @@ function ConfirmationStep({
         </h2>
 
         <p className={`${interRegular.className} w-full md:w-[540px] text-center text-[12px] leading-[18px] font-normal text-[#a4a4a4] not-italic`}>
-          {config?.success_text ?? (downloadStarted
+          {config?.success_text ?? (downloadOptions?.length
+            ? "Thanks! Choose what you’d like to download below."
+            : downloadStarted
             ? (formContext === "sdk"
                 ? "Your download has started. ModelForge SDK (1.55 GB) is downloading to your device."
                 : "Your case study PDF is opening in a new tab.")
@@ -627,8 +693,39 @@ function ConfirmationStep({
         </p>
 
         <p className={`${gilroyMedium.className} w-full md:w-[540px] text-center text-[22px] leading-[28px] font-medium text-white not-italic`}>
-          {downloadStarted ? (formContext === "sdk" ? "Happy building!" : "Enjoy the read!") : "Stay tuned!"}
+          {downloadOptions?.length ? "Happy building!" : downloadStarted ? (formContext === "sdk" ? "Happy building!" : "Enjoy the read!") : "Stay tuned!"}
         </p>
+
+        {downloadOptions?.length ? (
+          <div className="flex flex-col items-center gap-[12px]">
+            {downloadOptions.map((option) => (
+              <button
+                key={option.label}
+                type="button"
+                onClick={() => triggerDownload(option.url, option.name)}
+                className={`${gilroyMedium.className} relative flex h-[48px] w-[260px] shrink-0 cursor-pointer items-center justify-center gap-[10px] border border-white/20 bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px] transition-colors hover:bg-[rgba(226,241,202,0.2)]`}
+              >
+                <svg
+                  className="size-[16px] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span className="text-[14px] leading-[28px] font-medium uppercase whitespace-nowrap text-white">
+                  {option.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         {downloadStarted && downloadUrl && (
           <a

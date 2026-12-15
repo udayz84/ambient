@@ -176,6 +176,19 @@ export function ContactResources({
         isOpen={isSdkModalOpen}
         onClose={() => setIsSdkModalOpen(false)}
         formContext="sdk"
+        title="Download Datasheet and SDK"
+        downloadOptions={[
+          {
+            label: "Download Datasheet",
+            url: "/GPX10-Pro-Datasheet.pdf",
+            name: "GPX10-Pro-Datasheet.pdf",
+          },
+          {
+            label: "Download SDK",
+            url: MODEL_FORGE_ZIP_URL,
+            name: "Model_Forge_1.0.0.zip",
+          },
+        ]}
       />
     </>
   );

@@ -157,7 +157,9 @@ export function TechnologyPageGraph({
   const centerText = data?.center_text || FALLBACK_CENTER_TEXT;
   const centerLines = centerText.split("\n");
   const primaryLabel = data?.primary_button?.label || FALLBACK_PRIMARY_LABEL;
-  const primaryHref = data?.primary_button?.href || "#";
+  // "Read the Whitepaper" — never a dead "#"; default to the canonical
+  // whitepapers section (all site whitepaper CTAs point here).
+  const primaryHref = data?.primary_button?.href && data.primary_button.href !== "#" ? data.primary_button.href : "/resources#whitepapers";
 
   const strapiLabels = Array.isArray(data?.labels) ? data.labels : [];
   const labels: LabelConfig[] = LABEL_CONFIG.map((cfg, i) => {

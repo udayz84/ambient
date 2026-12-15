@@ -83,9 +83,11 @@ export function LatestNewsCard({
           className={`${interRegular.className} w-full shrink-0 text-[16px] leading-[24px] font-normal not-italic [word-break:break-word]`}
         >
           <span className="text-[rgba(240,240,240,0.8)]">{excerpt}</span>{" "}
-          <Link href={href} className="text-[#53d824] transition-colors hover:text-[#6ced3f]">
-            read more
-          </Link>
+          {href ? (
+            <Link href={href} className="text-[#53d824] transition-colors hover:text-[#6ced3f]">
+              read more
+            </Link>
+          ) : null}
         </p>
 
         <div className="flex h-[20.211px] w-full shrink-0 items-center gap-[8.084px]">

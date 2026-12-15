@@ -168,15 +168,27 @@ function ArticleCard({ article }: { article: Article }) {
         </p>
       </div>
 
-      {/* CTA - Secondary */}
-      <Link href={article.ctaLink || "#"} className="relative mt-auto flex shrink-0 cursor-pointer items-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[20px] py-[10px] transition-colors hover:bg-[rgba(240,240,240,0.1)]">
-        <p
-          className={`${gilroyMedium.className} max-w-full text-[16px] leading-[28px] uppercase whitespace-nowrap text-white overflow-hidden text-ellipsis`}
-        >
-          {article.ctaLabel}
-        </p>
-        <Corners />
-      </Link>
+      {/* CTA - Secondary — verticals without a page yet render a non-link
+          "coming soon"-style chip instead of a dead anchor. */}
+      {article.ctaLink ? (
+        <Link href={article.ctaLink} className="relative mt-auto flex shrink-0 cursor-pointer items-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[20px] py-[10px] transition-colors hover:bg-[rgba(240,240,240,0.1)]">
+          <p
+            className={`${gilroyMedium.className} max-w-full text-[16px] leading-[28px] uppercase whitespace-nowrap text-white overflow-hidden text-ellipsis`}
+          >
+            {article.ctaLabel}
+          </p>
+          <Corners />
+        </Link>
+      ) : (
+        <span className="relative mt-auto flex shrink-0 items-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[20px] py-[10px] opacity-60 select-none">
+          <p
+            className={`${gilroyMedium.className} max-w-full text-[16px] leading-[28px] uppercase whitespace-nowrap text-[#a4a4a4] overflow-hidden text-ellipsis`}
+          >
+            {article.ctaLabel}
+          </p>
+          <Corners />
+        </span>
+      )}
 
       {/* Card corners */}
       <Corners />

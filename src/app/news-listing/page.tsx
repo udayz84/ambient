@@ -63,13 +63,22 @@ export default async function NewsListingPage() {
     }
   }
 
-  try {
-    articles = await getCollection<any>(
-      "articles",
-      "populate=*&sort[0]=display_order:asc&sort[1]=date:desc&pagination[pageSize]=100"
-    );
-  } catch {
-    articles = [];
+  // Progressive fetch: the rich query (populate=*) 400s against the prod CMS,
+  // which silently degraded the news grid to the hardcoded 6-card fallback
+  // (all dead links) while 57 published articles existed. Each tier loosens
+  // the query; tier 3 matches the proven-working sitemap pattern.
+  const ARTICLES_QUERIES = [
+    "populate=*&sort[0]=display_order:asc&sort[1]=date:desc&pagination[pageSize]=100&status=published",
+    "populate[0]=featured_image&populate[1]=hero_image&populate[2]=slug_hero_image&populate[3]=seo&sort[0]=date:desc&pagination[pageSize]=100&status=published",
+    "fields[0]=title&fields[1]=slug&fields[2]=excerpt&fields[3]=external_url&fields[4]=date&fields[5]=category&fields[6]=display_order&pagination[pageSize]=100&status=published",
+  ];
+  for (const query of ARTICLES_QUERIES) {
+    try {
+      articles = await getCollection<any>("articles", query);
+    } catch {
+      articles = [];
+    }
+    if (articles.length > 0) break;
   }
 
   return (

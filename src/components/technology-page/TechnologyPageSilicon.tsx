@@ -188,7 +188,8 @@ export function TechnologyPageSilicon({ data }: { data?: any } = {}) {
   const bgSrc = mediaUrl(data?.background_image) || SILICON_BG;
   const chipBgSrc = mediaUrl(data?.chip_background);
   const ctaLabel = data?.cta?.label || FALLBACK_CTA_LABEL;
-  const ctaHref = data?.cta?.href || "#";
+  // "Explore GPX10" — never a dead "#"; default to the GPX10 Pro page.
+  const ctaHref = data?.cta?.href && data.cta.href !== "#" ? data.cta.href : "/products";
   const secondaryCtaLabel = data?.secondary_cta?.label;
   // CMS label "Explore customer success." — default its "#" href to the
   // products-page case-studies section (ApplicationsPageWins).

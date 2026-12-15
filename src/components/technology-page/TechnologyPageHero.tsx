@@ -143,21 +143,9 @@ function ReadWhitepaperCta({
   onClick?: () => void;
   id?: string;
 }) {
-  return (
-    <a
-      id={id}
-      data-analytics-id={id}
-      href={href}
-      onClick={(e) => {
-        if (onClick) {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      className={`${gilroyMedium.className} ${GREEN_CTA_SHADOW} relative block h-[48px] ${fullWidth ? "w-full" : "w-[223px]"} shrink-0`}
-      data-node-id="2931:1448"
-      data-name="Cta"
-    >
+  const sharedClassName = `${gilroyMedium.className} ${GREEN_CTA_SHADOW} relative block h-[48px] ${fullWidth ? "w-full" : "w-[223px]"} shrink-0`;
+  const inner = (
+    <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
@@ -170,6 +158,36 @@ function ReadWhitepaperCta({
         {label}
       </span>
       <GreenCtaCorners />
+    </>
+  );
+
+  // Modal trigger (e.g. whitepaper gate) → real button; real URL → link.
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        id={id}
+        data-analytics-id={id}
+        onClick={onClick}
+        className={`${sharedClassName} cursor-pointer`}
+        data-node-id="2931:1448"
+        data-name="Cta"
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      id={id}
+      data-analytics-id={id}
+      href={href}
+      className={sharedClassName}
+      data-node-id="2931:1448"
+      data-name="Cta"
+    >
+      {inner}
     </a>
   );
 }
@@ -185,23 +203,39 @@ function WatchExplainerCta({
   href?: string;
   onClick?: () => void;
 }) {
-  return (
-    <a
-      href={href}
-      onClick={(e) => {
-        if (onClick) {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      className={`${gilroyMedium.className} relative block h-[48px] ${fullWidth ? "w-full" : "w-[263px]"} shrink-0 cursor-pointer border border-white/20 bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px]`}
-      data-node-id="2931:1459"
-      data-name="CTA - Secondary"
-    >
+  const sharedClassName = `${gilroyMedium.className} relative block h-[48px] ${fullWidth ? "w-full" : "w-[263px]"} shrink-0 cursor-pointer border border-white/20 bg-[rgba(226,241,202,0.12)] px-[20px] py-[10px]`;
+  const inner = (
+    <>
       <span className="relative flex h-full max-w-full items-center justify-center overflow-hidden text-ellipsis text-center text-[12px] min-[310px]:text-[16px] leading-[28px] font-medium whitespace-nowrap text-white uppercase not-italic">
         {label}
       </span>
       <GreenCtaCorners />
+    </>
+  );
+
+  // Video/modal trigger → real button; real URL → link.
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={sharedClassName}
+        data-node-id="2931:1459"
+        data-name="CTA - Secondary"
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      className={sharedClassName}
+      data-node-id="2931:1459"
+      data-name="CTA - Secondary"
+    >
+      {inner}
     </a>
   );
 }

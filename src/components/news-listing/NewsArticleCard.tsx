@@ -14,10 +14,14 @@ export function NewsArticleCard({
   const { nodeId, category, title, titleFontSize = 22, excerpt, imageOverlaySrc, href } =
     article;
 
+  // No slug/external URL in the CMS yet → render a non-link card instead of
+  // a dead <a href="#"> (client audit: dead resource links suppress trust).
+  const CardTag = href ? "a" : "div";
+
   return (
-    <a
-      href={href || "#"}
-      className={`group relative block w-full min-[1024px]:w-[388px] shrink-0 overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[12px] pt-[9px] min-[1024px]:pt-[12px] pb-[24px] [--tag-w:129px] min-[1024px]:[--tag-w:180px] [--tag-rb:120.48px] min-[1024px]:[--tag-rb:170.48046875px] transition-colors duration-300 hover:border-[#a8ed90] hover:bg-[rgba(68,120,7,0.2)] cursor-pointer ${bgClass}`}
+    <CardTag
+      {...(href ? { href } : {})}
+      className={`group relative block w-full min-[1024px]:w-[388px] shrink-0 overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[12px] pt-[9px] min-[1024px]:pt-[12px] pb-[24px] [--tag-w:129px] min-[1024px]:[--tag-w:180px] [--tag-rb:120.48px] min-[1024px]:[--tag-rb:170.48046875px] transition-colors duration-300 hover:border-[#a8ed90] hover:bg-[rgba(68,120,7,0.2)] ${href ? "cursor-pointer" : "cursor-default"} ${bgClass}`}
       data-node-id={nodeId}
       data-name="Article"
     >
@@ -70,6 +74,6 @@ export function NewsArticleCard({
 
       <Corners />
       </div>
-    </a>
+    </CardTag>
   );
 }

@@ -399,6 +399,19 @@ function ContactHeroMobile({
         isOpen={isSdkModalOpen}
         onClose={() => setIsSdkModalOpen(false)}
         formContext="sdk"
+        title="Download Datasheet and SDK"
+        downloadOptions={[
+          {
+            label: "Download Datasheet",
+            url: "/GPX10-Pro-Datasheet.pdf",
+            name: "GPX10-Pro-Datasheet.pdf",
+          },
+          {
+            label: "Download SDK",
+            url: "https://ambientwebasset.blob.core.windows.net/website-assets/Model_Forge_1.0.0.zip",
+            name: "Model_Forge_1.0.0.zip",
+          },
+        ]}
       />
     </>
   );
@@ -863,8 +876,10 @@ function ContactFormMobile({ data }: { data?: any }) {
     (f: any) => f.field_type === "textarea",
   );
 
-  // Build input fields from Strapi data where available (with defaults)
-  const mergedFields = FORM_FIELDS.map((fallback, index) => {
+  // Build input fields from Strapi data where available (with defaults).
+  // Slice to the CMS field count (same as desktop) — the CMS controls the
+  // field count, so trimming fields in the CMS trims the visible form.
+  const mergedFields = FORM_FIELDS.slice(0, strapiInputFields.length).map((fallback, index) => {
     const remote = strapiInputFields[index];
     const defaultField = DEFAULT_CONTACT_MOBILE_FIELDS[index] || {
       label: `Field ${index + 1}`,

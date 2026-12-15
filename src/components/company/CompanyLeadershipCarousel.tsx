@@ -77,23 +77,25 @@ function LeadershipCardMobile({
             >
               {member.name}
             </p>
-            <a
-              href={member.linkedInHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative size-[24px] shrink-0"
-              aria-label={`${member.name} on LinkedIn`}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <Image
-                src="/company/linkedin-icon.svg"
-                alt=""
-                width={24}
-                height={24}
-                className="block size-full max-w-none"
-                aria-hidden
-              />
-            </a>
+            {member.linkedInHref && member.linkedInHref !== "#" ? (
+              <a
+                href={member.linkedInHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative size-[24px] shrink-0"
+                aria-label={`${member.name} on LinkedIn`}
+                onClick={(event) => event.stopPropagation()}
+              >
+                <Image
+                  src="/company/linkedin-icon.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="block size-full max-w-none"
+                  aria-hidden
+                />
+              </a>
+            ) : null}
           </div>
           {!isAdvisory && member.role ? (
             <p

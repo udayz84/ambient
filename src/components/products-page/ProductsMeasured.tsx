@@ -8,7 +8,6 @@ import { useFitText } from "../shared/FitText";
 import { AnimatedDotsBackground } from "../shared/AnimatedDotsBackground";
 import { Corners } from "../shared/Corners";
 import { TagBadge } from "../hero/TagBadge";
-import { ProductBriefModal } from "./ProductBriefModal";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 import { useState } from "react";
 import { dmMono, gilroyBold, gilroyMedium, interRegular } from "../hero/fonts";
@@ -677,7 +676,6 @@ function SecondaryCta({
 
 export function ProductsMeasured({
   data,
-  formConfig,
 }: {
   data?: any;
   formConfig?: any;
@@ -712,12 +710,6 @@ export function ProductsMeasured({
     Array.isArray(data?.cards) && data.cards.length > 0
       ? data.cards.map(strapiCardToView)
       : CARD_ORDER.map((v) => FALLBACK_CARDS[v]);
-
-  const [briefModalTitle, setBriefModalTitle] = useState("");
-  const handleCtaClick = (e: React.MouseEvent, label: string) => {
-    e.preventDefault();
-    setBriefModalTitle(label);
-  };
 
   return (
     <>
@@ -827,7 +819,6 @@ export function ProductsMeasured({
             <PrimaryCta
               label={primary.label}
               href={datasheetHref}
-              onClick={handleCtaClick}
             />
             <SecondaryCta
               label={secondary.label}
@@ -901,11 +892,12 @@ export function ProductsMeasured({
           {/* ── CTA column — 4087:9003 (240 wide, gap=14) ── */}
           <div className="mx-auto mt-[32px] flex w-[240px] flex-col gap-[14px] pb-[16px]">
             {/* Primary — 240×48 */}
-            <button
-              type="button"
+            <a
+              href={datasheetHref}
+              target="_blank"
+              rel="noopener noreferrer"
               id="product_page_specifications_cta_download_datasheet"
               data-analytics-id="product_page_specifications_cta_download_datasheet"
-              onClick={() => setBriefModalTitle(primary.label)}
               className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[240px] shrink-0 cursor-pointer items-center justify-center overflow-hidden`}
             >
               <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
@@ -918,7 +910,7 @@ export function ProductsMeasured({
               <CornerTick src={CTA_CORNER_R} placement="tr" />
               <CornerTick src={CTA_CORNER_R} placement="br" />
               <CornerTick src={CTA_CORNER_L} placement="bl" />
-            </button>
+            </a>
             {/* Secondary — 240×48 */}
             <a
               id="product_page_specifications_cta_read_architecture_whitepaper"
@@ -937,16 +929,6 @@ export function ProductsMeasured({
           </div>
         </div>
       </section>
-
-      <ProductBriefModal
-        isOpen={!!briefModalTitle}
-        title={briefModalTitle}
-        onClose={() => setBriefModalTitle("")}
-        config={formConfig || data?.whitepaper_form}
-        pdfUrl={datasheetHref}
-        pdfName={datasheetHref.split("/").pop() || "GPX10-Pro-Datasheet.pdf"}
-        formKey="product-brief"
-      />
     </>
   );
 }

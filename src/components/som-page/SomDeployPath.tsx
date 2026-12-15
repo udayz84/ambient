@@ -56,9 +56,10 @@ export function SomDeployPath({ data }: { data?: any }) {
   ];
 
   const primaryLabel = data?.primary_button?.label || "Explore Evaluation Kits ->";
-  const primaryHref = data?.primary_button?.href || "#";
+  // Real destination for the eval-kit CTA (never a dead "#"; Azure 301s
+  // /dvk -> /evk, so /evk is the enforced canonical URL).
+  const primaryHref = data?.primary_button?.href && data.primary_button.href !== "#" ? data.primary_button.href : "/evk";
   const secondaryLabel = data?.secondary_button_label || "Register SOM Interest";
-  const secondaryHref = data?.secondary_button_link || "#";
 
   return (
     <section id="deploy-path" className="relative flex w-full justify-center overflow-hidden bg-black pb-[80px] pt-[40px] scroll-mt-[90px]">
@@ -119,19 +120,16 @@ export function SomDeployPath({ data }: { data?: any }) {
             {/* CTA Row */}
             <div className="flex w-full flex-row items-center justify-center gap-[20px] mt-[20px]">
               <GreenCtaButton width="280px" href={primaryHref}>{primaryLabel}</GreenCtaButton>
-              <a
-                href={secondaryHref}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setIsModalOpen(true);
-                }}
-                className="relative flex h-[48px] w-[280px] shrink-0 items-center justify-center border border-white/20 bg-black/50 hover:bg-white/5 transition-colors"
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="relative flex h-[48px] w-[280px] shrink-0 items-center justify-center border border-white/20 bg-black/50 hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <span className={`${gilroyMedium.className} text-[14px] font-medium uppercase whitespace-nowrap text-white`}>
                   {secondaryLabel}
                 </span>
                 <Corners />
-              </a>
+              </button>
             </div>
           </div>
         </TabletScaleCanvas>
@@ -189,19 +187,16 @@ export function SomDeployPath({ data }: { data?: any }) {
         {/* CTA Row */}
         <div className="flex w-full flex-col sm:flex-row items-center justify-center gap-[16px] mt-[20px]">
           <GreenCtaButton width="280px" href={primaryHref}>{primaryLabel}</GreenCtaButton>
-          <a
-            href={secondaryHref}
-            onClick={(e) => {
-              e.preventDefault();
-              setIsModalOpen(true);
-            }}
-            className="relative flex h-[48px] w-[280px] shrink-0 items-center justify-center border border-white/20 bg-black/50 hover:bg-white/5 transition-colors"
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="relative flex h-[48px] w-[280px] shrink-0 items-center justify-center border border-white/20 bg-black/50 hover:bg-white/5 transition-colors cursor-pointer"
           >
             <span className={`${gilroyMedium.className} text-[14px] font-medium uppercase whitespace-nowrap text-white`}>
               {secondaryLabel}
             </span>
             <Corners />
-          </a>
+          </button>
         </div>
       </div>
 
