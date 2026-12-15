@@ -63,3 +63,6 @@ files-table-backup*.json
 # Figma QA reference screenshots (local scratch)
 .figma-ref/
 config.bat
+!.env.example
+!.env.sample
+!.env.*.example
