@@ -32,21 +32,11 @@ const MOBILE_TITLE_STYLE = {
 const GREEN_CTA_SHADOW =
   "shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)]";
 
-/** Green CTA — Figma 2438:5362 (262×48). */
+/** Green CTA — Figma 2438:5362 (262×48). Modal trigger → real button. */
 function RequestCta({ label, href, onClick }: { label: string; href?: string; onClick?: () => void }) {
-  return (
-    <a
-      href={href || "#"}
-      onClick={(e) => {
-        if (onClick) {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      className={`relative flex h-[48px] w-[262px] shrink-0 items-center justify-center ${GREEN_CTA_SHADOW}`}
-      data-node-id="2438:5362"
-      data-name="Cta"
-    >
+  const className = `relative flex h-[48px] w-[262px] shrink-0 items-center justify-center ${GREEN_CTA_SHADOW}`;
+  const inner = (
+    <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]"
@@ -61,21 +51,46 @@ function RequestCta({ label, href, onClick }: { label: string; href?: string; on
         className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
       />
       <GreenCtaCorners />
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={`${className} cursor-pointer`} data-node-id="2438:5362" data-name="Cta">
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href || "#"} className={className} data-node-id="2438:5362" data-name="Cta">
+      {inner}
     </a>
   );
 }
 
 function SecondaryCta({ label, href, className }: { label: string; href?: string; className?: string }) {
-  return (
-    <a
-      href={href || "#"}
-      className={`relative flex h-[48px] shrink-0 items-center justify-center border border-[#99a1af] bg-transparent hover:bg-white/10 transition-colors ${className || "w-[262px]"}`}
+  const className2 = `relative flex h-[48px] shrink-0 items-center justify-center border border-[#99a1af] bg-transparent hover:bg-white/10 transition-colors ${className || "w-[262px]"}`;
+  const inner = (
+    <span
+      className={`relative ${gilroyMedium.className} text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic`}
     >
-      <span
-        className={`relative ${gilroyMedium.className} text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic`}
-      >
-        {label}
-      </span>
+      {label}
+    </span>
+  );
+
+  // No real destination → non-link button, never a dead anchor.
+  if (!href || href === "#") {
+    return (
+      <button type="button" className={`${className2} cursor-default`}>
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className2}>
+      {inner}
     </a>
   );
 }
@@ -297,13 +312,10 @@ export function SomReadyToDeploy({ data }: { data?: any }) {
 
             {/* CTA — 4059:9373 (231×48) */}
             <div className="flex flex-col gap-[12px] items-center">
-              <a
-                href={ctaHref || "#"}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setIsModalOpen(true);
-                }}
-                className={`relative flex h-[48px] w-[231px] shrink-0 items-center justify-center ${GREEN_CTA_SHADOW}`}
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className={`relative flex h-[48px] w-[231px] shrink-0 cursor-pointer items-center justify-center ${GREEN_CTA_SHADOW}`}
                 data-name="Cta"
               >
                 <span
@@ -320,7 +332,7 @@ export function SomReadyToDeploy({ data }: { data?: any }) {
                   className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]"
                 />
                 <GreenCtaCorners />
-              </a>
+              </button>
               {secondaryCtaLabel && (
                 <SecondaryCta 
                   label={secondaryCtaLabel} 

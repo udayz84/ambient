@@ -571,7 +571,7 @@ function JobRowMobile({
         </div>
       </div>
       
-      {applyUrl ? (
+      {applyUrl && applyUrl !== "#" ? (
       <a
         href={applyUrl}
         className="relative flex h-[48px] w-[161px] shrink-0 items-center justify-center gap-[8px] overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] px-[20px] py-[10px] cursor-pointer"

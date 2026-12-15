@@ -99,7 +99,11 @@ export function ProductsUseCases({
   const subtitle = data?.subtitle || FALLBACK_SUBTITLE;
   const primary = {
     label: (data?.primary_button?.label ?? FALLBACK_PRIMARY.label).trim(),
-    href: (data?.primary_button?.href ?? FALLBACK_PRIMARY.href).trim(),
+    // "Explore Applications" — never a dead "#".
+    href:
+      data?.primary_button?.href && data.primary_button.href !== "#"
+        ? data.primary_button.href.trim()
+        : "/applications",
   };
   const secondary = {
     label: (data?.secondary_button?.label ?? FALLBACK_SECONDARY.label).trim(),
@@ -685,6 +689,25 @@ function SecondaryCta({
   href: string;
   onClick?: (e: React.MouseEvent) => void;
 }) {
+  // Opens the use-case modal → real button; real URL → link.
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={`${gilroyMedium.className} relative flex h-[48px] shrink-0 cursor-pointer items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.25)] min-w-[227px] w-max px-[32px]`}
+        style={{ backgroundColor: SECONDARY_CTA_BG }}
+        data-node-id="2901:2155"
+        data-name="CTA - Secondary"
+      >
+        <span className="relative max-w-full overflow-hidden text-ellipsis text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic">
+          {children}
+        </span>
+        <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
+      </button>
+    );
+  }
+
   return (
     <a
       href={href}
@@ -1122,17 +1145,17 @@ function ProductsUseCasesMobile({
                 />
                 <GreenCtaCorners />
               </Link>
-              <a
-                href={secondary.href}
-                onClick={(e) => { e.preventDefault(); onSecondaryCtaClick(); }}
-                className={`${gilroyMedium.className} relative flex h-[48px] flex-1 items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.25)]`}
+              <button
+                type="button"
+                onClick={() => onSecondaryCtaClick()}
+                className={`${gilroyMedium.className} relative flex h-[48px] flex-1 cursor-pointer items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.25)]`}
                 style={{ backgroundColor: SECONDARY_CTA_BG }}
               >
                 <span className="relative max-w-full overflow-hidden text-ellipsis px-[4px] sm:px-[12px] py-[10px] text-[10px] sm:text-[11px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic text-center">
                   {secondary.label}
                 </span>
                 <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-              </a>
+              </button>
             </div>
           )}
         </>
