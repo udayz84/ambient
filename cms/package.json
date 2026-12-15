@@ -4,9 +4,9 @@
   "private": true,
   "description": "Strapi CMS for Ambient Scientific website",
   "scripts": {
-    "build": "node init && strapi build && node scripts/copy-schemas.js",
+    "build": "strapi build && node scripts/copy-schemas.js",
     "develop": "node scripts/develop.js",
-    "start": "node init && strapi start",
+    "start": "strapi start",
     "strapi": "strapi"
   },
   "dependencies": {

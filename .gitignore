@@ -66,3 +66,7 @@ files-table-backup*.json
 .figma-ref/
 cms/.git/
 config.bat
+.env
+.env.*
+!.env.sample
+!.env.*.example
