@@ -65,8 +65,10 @@ export default async function NewsListingPage() {
 
   // Progressive fetch: the rich query (populate=*) 400s against the prod CMS,
   // which silently degraded the news grid to the hardcoded 6-card fallback
-  // (all dead links) while 57 published articles existed. Each tier loosens
-  // the query; tier 3 matches the proven-working sitemap pattern.
+  // (all dead links) while 57 published articles exist. Each tier loosens the
+  // query; the last two tiers replicate the sitemap's proven-working pattern
+  // (plain fetch, no data-cache tags) and log failures so the Azure log
+  // stream pinpoints the cause if everything still fails.
   const ARTICLES_QUERIES = [
     "populate=*&sort[0]=display_order:asc&sort[1]=date:desc&pagination[pageSize]=100&status=published",
     "populate[0]=featured_image&populate[1]=hero_image&populate[2]=slug_hero_image&populate[3]=seo&sort[0]=date:desc&pagination[pageSize]=100&status=published",
@@ -75,10 +77,67 @@ export default async function NewsListingPage() {
   for (const query of ARTICLES_QUERIES) {
     try {
       articles = await getCollection<any>("articles", query);
-    } catch {
+    } catch (err) {
+      console.error(`[news-listing] articles tier failed:`, err);
       articles = [];
     }
     if (articles.length > 0) break;
+  }
+
+  // Tier 4: plain fetch, exactly the sitemap's transport (no fetchStrapi
+  // data-cache layer) with the full card fields.
+  if (articles.length === 0) {
+    try {
+      const base = (process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1338").replace(/\/$/, "");
+      const res = await fetch(
+        `${base}/api/articles?fields[0]=title&fields[1]=slug&fields[2]=excerpt&fields[3]=external_url&fields[4]=date&fields[5]=category&fields[6]=display_order&pagination[pageSize]=100&status=published`,
+        { next: { revalidate: 3600 } }
+      );
+      if (!res.ok) {
+        console.error(`[news-listing] tier 4 HTTP ${res.status}`);
+      } else {
+        const json = (await res.json()) as { data?: any[] };
+        articles = json.data ?? [];
+      }
+    } catch (err) {
+      console.error(`[news-listing] articles tier 4 failed:`, err);
+      articles = [];
+    }
+  }
+
+  // Tier 5: byte-for-byte the sitemap's working query (slug + updatedAt only).
+  // Cards render with humanized slug titles — links first, pretty later.
+  if (articles.length === 0) {
+    try {
+      const base = (process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1338").replace(/\/$/, "");
+      const res = await fetch(
+        `${base}/api/articles?fields[0]=slug&fields[1]=updatedAt&pagination[pageSize]=1000&status=published`,
+        { next: { revalidate: 3600 } }
+      );
+      if (!res.ok) {
+        console.error(`[news-listing] tier 5 HTTP ${res.status}`);
+      } else {
+        const json = (await res.json()) as {
+          data?: Array<{ slug?: string; updatedAt?: string }> | null;
+        };
+        articles = (json.data ?? [])
+          .filter((a): a is { slug: string; updatedAt?: string } => !!a?.slug)
+          .map((a) => ({
+            title: a.slug
+              .split("-")
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+              .join(" "),
+            slug: a.slug,
+            excerpt: "",
+            external_url: "",
+            date: a.updatedAt ?? "",
+            category: "News",
+          }));
+      }
+    } catch (err) {
+      console.error(`[news-listing] articles tier 5 failed:`, err);
+      articles = [];
+    }
   }
 
   return (
