@@ -160,8 +160,11 @@ export function ContactForm({ data }: { data?: any }) {
     const isEmailField = remote ? mapInputType(remote.field_type) === "email" : defaultField.inputType === "email";
     const label = isEmailField ? "Business Email" : (remote?.label || defaultField.label);
     const placeholder = isEmailField ? "Business Email" : (remote?.placeholder || defaultField.placeholder);
+    const isOddLastField =
+      strapiInputFields.length % 2 === 1 && index === strapiInputFields.length - 1;
     return {
       ...fallback,
+      width: isOddLastField ? 560 : 273,
       label,
       placeholder,
       inputType: remote ? mapInputType(remote.field_type) : defaultField.inputType,
@@ -325,9 +328,9 @@ export function ContactForm({ data }: { data?: any }) {
           label={textareaLabel}
           placeholder={textareaPlaceholder}
           left={16}
-          top={360}
+          top={mergedFields.length <= 4 ? 284 : 360}
           width={560}
-          height={122}
+          height={mergedFields.length <= 4 ? 198 : 122}
           multiline
           nodeId="2379:8561"
           analyticsId="contact_page_message_form_field_message"
