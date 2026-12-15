@@ -130,6 +130,15 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Redirect /ces and any non-canonical casing of /ces-2027 to /CES-2027
+  const lowerPath = pathname.replace(/\/+$/, '').toLowerCase();
+  if (
+    pathname !== '/CES-2027' &&
+    (lowerPath === '/ces' || lowerPath === '/ces-2027')
+  ) {
+    return NextResponse.redirect(new URL('/CES-2027', request.url), 308);
+  }
+
   // Serve /public assets from Azure Blob Storage when configured.
   // Redirects preserve the exact path (e.g. /footer/dot-separator.svg →
   // https://<account>.blob.core.windows.net/assets/footer/dot-separator.svg).
