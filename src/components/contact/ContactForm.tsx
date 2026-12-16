@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useState } from "react";
 import {
@@ -14,9 +15,35 @@ import {
 } from "./contact-shared";
 import { ContactSuccessPopup } from "./ContactSuccessPopup";
 import { Corners } from "../shared/Corners";
-import { CloudflareTurnstile } from "../shared/CloudflareTurnstile";
+import { validateBusinessEmail, WORK_EMAIL_HELP_TEXT } from "@/lib/business-email";
 
 type TrackId = "sales" | "developer" | "media";
+
+const TRACK_ANALYTICS_IDS: Record<TrackId, string> = {
+  sales: "contact_page_message_track_card_sales_enterprise",
+  developer: "contact_page_message_track_card_developer_support",
+  media: "contact_page_message_track_card_media_press",
+};
+
+const CONTACT_INPUT_IDS = [
+  "contact_page_message_form_field_first_name",
+  "contact_page_message_form_field_last_name",
+  "contact_page_message_form_field_company_name",
+  "contact_page_message_form_field_job_title",
+  "contact_page_message_form_field_corporate_email",
+  "contact_page_message_form_field_phone_number",
+];
+
+function getContactFieldId(label: string, index: number): string {
+  const l = (label || "").toLowerCase();
+  if (l.includes("first")) return "contact_page_message_form_field_first_name";
+  if (l.includes("last")) return "contact_page_message_form_field_last_name";
+  if (l.includes("company")) return "contact_page_message_form_field_company_name";
+  if (l.includes("title") || l.includes("job")) return "contact_page_message_form_field_job_title";
+  if (l.includes("email") || l.includes("corporate")) return "contact_page_message_form_field_corporate_email";
+  if (l.includes("phone")) return "contact_page_message_form_field_phone_number";
+  return CONTACT_INPUT_IDS[index] || `contact_page_message_form_field_${index}`;
+}
 
 const tracks = [
   {
@@ -50,24 +77,22 @@ const formFields = [
   { left: 301, top: 83, nodeId: "2379:8556" },
   { left: 16, top: 172, nodeId: "2379:8557" },
   { left: 301, top: 172, nodeId: "2379:8558" },
-  { left: 16, top: 261, nodeId: "2379:8559" },
-  { left: 301, top: 261, nodeId: "2379:8560" },
+  { left: 16, top: 274, nodeId: "2379:8559" },
+  { left: 301, top: 274, nodeId: "2379:8560" },
 ] as const;
 
-function mapInputType(fieldType: string | undefined | null): string {
-  switch (fieldType) {
-    case "email":
-      return "email";
-    case "phone":
-      return "tel";
-    default:
-      return "text";
-  }
-}
+const DEFAULT_CONTACT_FIELDS = [
+  { label: "First Name", placeholder: "Enter Your First Name", inputType: "text" },
+  { label: "Last Name", placeholder: "Enter Your Last Name", inputType: "text" },
+  { label: "Company Name", placeholder: "Enter Your Company Name", inputType: "text" },
+  { label: "Company Email address", placeholder: "Enter Your Company Email address", inputType: "email" },
+  { label: "Job Title", placeholder: "Enter Your Job Title", inputType: "text" },
+  { label: "Phone number", placeholder: "Enter Your Phone number", inputType: "tel" },
+];
 
 export function ContactForm({ data }: { data?: any }) {
   const [activeTrackId, setActiveTrackId] = useState<TrackId>("sales");
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribed, setSubscribed] = useState(true);
   const [values, setValues] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -75,7 +100,6 @@ export function ContactForm({ data }: { data?: any }) {
   const [submitted, setSubmitted] = useState(false);
   const [successDate, setSuccessDate] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
 
   const heading = data?.heading || "";
   const subtitle = data?.subtitle || "";
@@ -112,22 +136,24 @@ export function ContactForm({ data }: { data?: any }) {
     (f: any) => f.field_type === "textarea",
   );
 
-  // Build 6 grid-position fields from Strapi data where available
   const mergedFields = formFields.map((fallback, index) => {
-    const remote = strapiInputFields[index];
-    if (!remote) return { ...fallback, label: "", placeholder: "", inputType: "text" };
+    const defaultField = DEFAULT_CONTACT_FIELDS[index];
     return {
       ...fallback,
-      label: remote.label || "",
-      placeholder: remote.placeholder || "",
-      inputType: mapInputType(remote.field_type),
+      width: 273,
+      label: defaultField.label,
+      placeholder: defaultField.placeholder,
+      inputType: defaultField.inputType,
       nodeId: `${fallback.nodeId}-${index}`,
+      analyticsId: getContactFieldId(defaultField.label, index),
     };
   });
 
-  // Bottom textarea from Strapi data
-  const textareaLabel = strapiTextareaField?.label || "";
-  const textareaPlaceholder = strapiTextareaField?.placeholder || "";
+  // Bottom textarea
+  const textareaLabel = "How can we help you?";
+  const textareaPlaceholder =
+    strapiTextareaField?.placeholder ||
+    "Describe your use case, technical requirements, or business needs...";
 
   const activeConnectorTop =
     mergedTracks.find((track) => track.id === activeTrackId)?.connectorTop ??
@@ -140,19 +166,19 @@ export function ContactForm({ data }: { data?: any }) {
     const emailLabel = strapiInputFields.find(
       (f: any) => f.field_type === "email",
     )?.label;
-    if (emailLabel) return (values[emailLabel] || "").trim();
+    if (emailLabel && values[emailLabel]) return values[emailLabel].trim();
     const key = Object.keys(values).find((k) => /e-?mail/i.test(k));
-    return key ? values[key].trim() : "";
+    if (key && values[key]) return values[key].trim();
+    const emailField = mergedFields.find((f) => f.inputType === "email");
+    if (emailField && values[emailField.label]) return values[emailField.label].trim();
+    return "";
   };
 
   const onSubmit = async () => {
     const email = emailFieldValue();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    if (!turnstileToken) {
-      setError("Please complete the Cloudflare security verification.");
+    const emailValidation = validateBusinessEmail(email);
+    if (!emailValidation.valid) {
+      setError(emailValidation.error!);
       return;
     }
     setError("");
@@ -168,7 +194,6 @@ export function ContactForm({ data }: { data?: any }) {
           message: message.trim(),
           subscribed,
           popupId: activeMergedTrack?.trackForm?.documentId,
-          turnstileToken,
         }),
       });
       const json = await res.json().catch(() => null);
@@ -281,39 +306,32 @@ export function ContactForm({ data }: { data?: any }) {
           label={textareaLabel}
           placeholder={textareaPlaceholder}
           left={16}
-          top={336}
+          top={mergedFields.length <= 4 ? 284 : 360}
           width={560}
-          height={76}
+          height={mergedFields.length <= 4 ? 198 : 122}
           multiline
           nodeId="2379:8561"
+          analyticsId="contact_page_message_form_field_message"
           value={message}
           onChange={setMessage}
         />
 
-        <div className="absolute top-[424px] left-[16px] w-[340px]">
-          <CloudflareTurnstile
-            action="contact"
-            onVerify={setTurnstileToken}
-            onExpire={() => setTurnstileToken("")}
-            onError={() => setTurnstileToken("")}
-          />
-        </div>
-
         <label
-          className="absolute top-[522px] left-[16px] flex w-[558px] cursor-pointer items-center gap-[12px]"
+          className="absolute top-[506px] left-[16px] flex w-[558px] cursor-pointer items-center gap-[12px]"
           data-node-id="2379:8562"
           data-name="Check Box"
         >
           <input
+            id="contact_page_message_form_checkbox_newsletter_signup"
+            data-analytics-id="contact_page_message_form_checkbox_newsletter_signup"
             type="checkbox"
             checked={subscribed}
             onChange={(event) => setSubscribed(event.target.checked)}
             className="sr-only"
           />
           <span
-            className={`relative size-[20px] shrink-0 border border-solid ${
-              subscribed ? "border-[#53d824] bg-[#53d824]" : "border-[rgba(240,240,240,0.3)]"
-            }`}
+            className={`relative size-[20px] shrink-0 border border-solid ${subscribed ? "border-[#53d824] bg-[#53d824]" : "border-[rgba(240,240,240,0.3)]"
+              }`}
             data-node-id="2379:8563"
           >
             {subscribed ? (
@@ -342,7 +360,8 @@ export function ContactForm({ data }: { data?: any }) {
         </label>
 
         <GreenCtaButton
-          className="absolute top-[560px] left-[16px]"
+          id="contact_page_message_form_button_send_message"
+          className="absolute top-[551px] left-[16px]"
           width="558px"
           href={submitHref}
           onClick={submitted ? undefined : onSubmit}
@@ -354,7 +373,7 @@ export function ContactForm({ data }: { data?: any }) {
 
         {error ? (
           <p
-            className={`${interRegular.className} absolute top-[612px] left-[16px] w-[558px] text-[11px] leading-[15px] font-normal text-[#ff6b6b] not-italic`}
+            className={`${interRegular.className} absolute top-[606px] left-[16px] w-[558px] text-[11px] leading-[15px] font-normal text-[#ff6b6b] not-italic`}
             role="alert"
           >
             {error}
@@ -372,6 +391,7 @@ export function ContactForm({ data }: { data?: any }) {
 }
 
 function TrackCard({
+  id,
   title,
   description,
   remoteIcon,
@@ -389,16 +409,18 @@ function TrackCard({
   onSelect: () => void;
 }) {
   const iconSrc = remoteIcon;
+  const analyticsId = TRACK_ANALYTICS_IDS[id];
   return (
     <button
+      id={analyticsId}
+      data-analytics-id={analyticsId}
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`absolute left-0 flex w-[550px] cursor-pointer items-center gap-[36px] py-[24px] pr-[48px] pl-[36px] text-left transition-[border-color,background-color] duration-200 ${
-        selected
-          ? "border-[1.5px] border-solid border-[rgba(83,216,36,0.2)] bg-[rgba(46,119,20,0.2)]"
-          : "border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(0,0,0,0.2)]"
-      }`}
+      className={`absolute left-0 flex w-[550px] cursor-pointer items-center gap-[36px] py-[24px] pr-[48px] pl-[36px] text-left transition-[border-color,background-color] duration-200 ${selected
+        ? "border-[1.5px] border-solid border-[rgba(83,216,36,0.2)] bg-[rgba(46,119,20,0.2)]"
+        : "border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(0,0,0,0.2)]"
+        }`}
       style={{ top, height }}
       data-node-id={nodeId}
     >
@@ -409,9 +431,8 @@ function TrackCard({
           // eslint-disable-next-line @next/next/no-img-element
           <img loading="lazy" decoding="async"
             alt=""
-            className={`absolute inset-0 block size-full max-w-none transition-[filter,opacity] duration-200 ${
-              selected ? "opacity-100" : "opacity-70 brightness-0 invert"
-            }`}
+            className={`absolute inset-0 block size-full max-w-none transition-[filter,opacity] duration-200 ${selected ? "opacity-100" : "opacity-70 brightness-0 invert"
+              }`}
             src={iconSrc}
             aria-hidden
           />
@@ -493,6 +514,7 @@ function FormField({
   nodeId,
   value = "",
   onChange,
+  analyticsId,
 }: {
   label: string;
   placeholder: string;
@@ -505,13 +527,19 @@ function FormField({
   nodeId: string;
   value?: string;
   onChange?: (value: string) => void;
+  analyticsId?: string;
 }) {
-  const fieldId = `field-${nodeId.replace(/:/g, "-")}`;
+  const fieldId = analyticsId || `field-${nodeId.replace(/:/g, "-")}`;
   const inputClassName = `${interRegular.className} w-full border-0 bg-transparent p-0 text-[16px] leading-[24px] font-normal text-white not-italic placeholder:text-[#4a4a4a] outline-none`;
   return (
     <div
       className="absolute flex flex-col gap-[5px]"
-      style={{ left, top, width, height }}
+      style={{
+        left,
+        top,
+        width,
+        height: multiline ? height : inputType === "email" ? 94 : 65,
+      }}
       data-node-id={nodeId}
       data-name="Input Field"
     >
@@ -521,19 +549,23 @@ function FormField({
       >
         {label}
       </label>
-      <div className="flex min-h-0 flex-1 items-start border-[0.5px] border-solid border-[#4a4a4a] p-[12px]">
-        {multiline ? (
+      {multiline ? (
+        <div className="flex min-h-0 flex-1 items-start border-[0.5px] border-solid border-[#4a4a4a] p-[12px]">
           <textarea
             id={fieldId}
+            data-analytics-id={analyticsId}
             name={fieldId}
             placeholder={placeholder}
             value={value}
             onChange={(event) => onChange?.(event.target.value)}
             className={`${inputClassName} h-full resize-none`}
           />
-        ) : (
+        </div>
+      ) : (
+        <div className="flex h-[45px] shrink-0 items-center border-[0.5px] border-solid border-[#4a4a4a] px-[12px]">
           <input
             id={fieldId}
+            data-analytics-id={analyticsId}
             name={fieldId}
             type={inputType}
             placeholder={placeholder}
@@ -541,8 +573,13 @@ function FormField({
             onChange={(event) => onChange?.(event.target.value)}
             className={inputClassName}
           />
-        )}
-      </div>
+        </div>
+      )}
+      {inputType === "email" && (
+        <p className={`${interLight.className} text-[9.5px] leading-[12px] text-[#a4a4a4] not-italic`}>
+          {WORK_EMAIL_HELP_TEXT}
+        </p>
+      )}
     </div>
   );
 }

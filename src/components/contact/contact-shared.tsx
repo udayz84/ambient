@@ -55,6 +55,7 @@ function CtaSpinner() {
 }
 
 export function GreenCtaButton({
+  id,
   children,
   className = "",
   width,
@@ -65,6 +66,7 @@ export function GreenCtaButton({
   download = false,
   textClassName = "text-[14px] leading-[normal]",
 }: {
+  id?: string;
   children: React.ReactNode;
   className?: string;
   width?: string;
@@ -99,6 +101,8 @@ export function GreenCtaButton({
   if (onClick) {
     return (
       <button
+        id={id}
+        data-analytics-id={id}
         type="button"
         onClick={onClick}
         disabled={disabled || loading}
@@ -112,7 +116,7 @@ export function GreenCtaButton({
   }
 
   return (
-    <a href={href} className={sharedClassName} style={sharedStyle} download={download}>
+    <a id={id} data-analytics-id={id} href={href} className={sharedClassName} style={sharedStyle} download={download}>
       {content}
     </a>
   );

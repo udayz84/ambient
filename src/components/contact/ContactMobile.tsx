@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import Image from "next/image";
 import { useState } from "react";
@@ -7,9 +8,8 @@ import { dmMono, gilroyMedium, gilroySemiBold, interLight, interRegular, interSe
 import { Corners } from "../shared/Corners";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { useFitText } from "../shared/FitText";
-import { ContactBookingPopup } from "./ContactBookingPopup";
-import { ContactSuccessPopup } from "./ContactSuccessPopup";
-import { CloudflareTurnstile } from "../shared/CloudflareTurnstile";
+import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
+import { validateBusinessEmail, WORK_EMAIL_HELP_TEXT } from "@/lib/business-email";
 
 const GREEN_CTA_SHADOW =
   "shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)]";
@@ -45,12 +45,20 @@ function GreenCta({
   onClick,
   disabled = false,
   loading = false,
+  id,
+  download,
+  target,
+  rel,
 }: {
   children: React.ReactNode;
   href?: string;
   onClick?: () => void;
   disabled?: boolean;
   loading?: boolean;
+  id?: string;
+  download?: boolean | string;
+  target?: string;
+  rel?: string;
 }) {
   const className = `${interSemiBold.className} relative flex h-[48px] w-full items-center justify-center gap-[10px] overflow-hidden ${GREEN_CTA_SHADOW} disabled:cursor-not-allowed disabled:opacity-70`;
   const content = (
@@ -72,14 +80,30 @@ function GreenCta({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} disabled={disabled || loading} aria-busy={loading} className={className}>
+      <button
+        id={id}
+        data-analytics-id={id}
+        type="button"
+        onClick={onClick}
+        disabled={disabled || loading}
+        aria-busy={loading}
+        className={className}
+      >
         {content}
       </button>
     );
   }
 
   return (
-    <a href={href} className={className}>
+    <a
+      id={id}
+      data-analytics-id={id}
+      href={href}
+      className={className}
+      target={target}
+      rel={rel}
+      download={download}
+    >
       {content}
     </a>
   );
@@ -88,15 +112,23 @@ function GreenCta({
 function WhiteCta({
   children,
   href = "#",
+  id,
+  target,
+  rel,
+  download,
+  onClick,
 }: {
   children: React.ReactNode;
   href?: string;
+  id?: string;
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
+  onClick?: () => void;
 }) {
-  return (
-    <a
-      href={href}
-      className={`${interSemiBold.className} relative flex h-[48px] w-full items-center justify-center overflow-hidden shadow-[0px_24.721px_16.129px_rgba(255,255,255,0.15)]`}
-    >
+  const className = `${interSemiBold.className} relative flex h-[48px] w-full items-center justify-center overflow-hidden shadow-[0px_24.721px_16.129px_rgba(255,255,255,0.15)]`;
+  const content = (
+    <>
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-white" />
       <span
         aria-hidden
@@ -107,6 +139,34 @@ function WhiteCta({
         {children}
       </span>
       <GreenCtaCorners />
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button
+        id={id}
+        data-analytics-id={id}
+        type="button"
+        onClick={onClick}
+        className={className}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      id={id}
+      data-analytics-id={id}
+      href={href}
+      target={target}
+      rel={rel}
+      download={download}
+      className={className}
+    >
+      {content}
     </a>
   );
 }
@@ -129,9 +189,66 @@ function SectionWrap({
   );
 }
 
+const RESOURCE_CTA_IDS = [
+  "contact_page_immediate_resources_cta_download_datasheets_sdk",
+  "contact_page_immediate_resources_cta_download_press_kit",
+  "contact_page_immediate_resources_cta_case_studies_whitepapers",
+];
+
+function getResourceCtaId(cta: { label?: string }, index: number): string | undefined {
+  const label = (cta.label || "").toLowerCase();
+  if (label.includes("datasheet") || label.includes("sdk")) {
+    return "contact_page_immediate_resources_cta_download_datasheets_sdk";
+  }
+  if (label.includes("press")) {
+    return "contact_page_immediate_resources_cta_download_press_kit";
+  }
+  if (label.includes("case") || label.includes("whitepaper")) {
+    return "contact_page_immediate_resources_cta_case_studies_whitepapers";
+  }
+  return RESOURCE_CTA_IDS[index];
+}
+
+const MODEL_FORGE_ZIP_URL =
+  "https://ambientwebasset.blob.core.windows.net/website-assets/Model_Forge_1.0.0.zip";
+const PRESS_KIT_ZIP_FALLBACK = "/Ambient-Press-Kit.zip";
+
+function resolveResourceHref(
+  href: string | undefined,
+  label: string | undefined,
+  pressKitHref?: string | null
+): string {
+  const cleanHref = (href || "").trim();
+  const l = (label || "").toLowerCase();
+  const isPress = l.includes("press");
+  const isSdkOrDatasheet = l.includes("datasheet") || l.includes("sdk");
+
+  if (isPress) {
+    if (cleanHref && cleanHref !== "#" && !cleanHref.startsWith("/news-listing")) return cleanHref;
+    if (pressKitHref) return pressKitHref;
+    return PRESS_KIT_ZIP_FALLBACK;
+  }
+
+  if (isSdkOrDatasheet) {
+    if (cleanHref && cleanHref !== "#") return cleanHref;
+    return MODEL_FORGE_ZIP_URL;
+  }
+
+  if (cleanHref && cleanHref !== "#") return cleanHref;
+  if (l.includes("whitepaper") || l.includes("case")) return "/resources#whitepapers";
+  return cleanHref || "#";
+}
+
 /* ---------------------------------- HERO ---------------------------------- */
-function ContactHeroMobile({ data }: { data?: any }) {
+function ContactHeroMobile({
+  data,
+  pressKitHref,
+}: {
+  data?: any;
+  pressKitHref?: string | null;
+}) {
   const fitRef = useFitText<HTMLHeadingElement>({});
+  const [isSdkModalOpen, setIsSdkModalOpen] = useState(false);
 
   const heroData = data?.hero;
   const resourcesData = data?.resources;
@@ -143,89 +260,150 @@ function ContactHeroMobile({ data }: { data?: any }) {
     Array.isArray(resourcesData?.ctas) ? resourcesData.ctas : [];
 
   return (
-    <section
-      className="relative w-full overflow-hidden bg-black pt-[100px]"
-      aria-label="Contact hero"
-      data-node-id="3229:7781"
-      data-name="Banner"
-    >
-      <div className="relative mx-auto w-full" style={{ height: 761 }}>
-        {/* hand image background — full width, height 518, top 60 */}
-        <div
-          className="pointer-events-none absolute left-0 right-0 overflow-hidden"
-          style={{ top: 60, height: 518 }}
-          aria-hidden
-        >
-          {bg ? (
-            <Image
-              src={bg}
-              alt={heroData?.mobile_background_image_alt || heroData?.background_image_alt || ""}
-              fill
-              className="object-cover"
-              sizes="100vw"
-              priority
+    <>
+      <section
+        className="relative w-full overflow-hidden bg-black pt-[100px]"
+        aria-label="Contact hero"
+        data-node-id="3229:7781"
+        data-name="Banner"
+      >
+        <div className="relative mx-auto w-full" style={{ height: 761 }}>
+          {/* hand image background — full width, height 518, top 60 */}
+          <div
+            className="pointer-events-none absolute left-0 right-0 overflow-hidden"
+            style={{ top: 60, height: 518 }}
+            aria-hidden
+          >
+            {bg ? (
+              <Image
+                src={bg}
+                alt={heroData?.mobile_background_image_alt || heroData?.background_image_alt || ""}
+                fill
+                className="object-cover"
+                sizes="100vw"
+                priority
+              />
+            ) : null}
+            <div
+              className="absolute inset-0"
+              style={{ backgroundImage: "linear-gradient(177.572deg, rgba(0, 0, 0, 0) 74.733%, rgb(0, 0, 0) 100.97%)" }}
             />
-          ) : null}
-          <div
-            className="absolute inset-0"
-            style={{ backgroundImage: "linear-gradient(177.572deg, rgba(0, 0, 0, 0) 74.733%, rgb(0, 0, 0) 100.97%)" }}
-          />
-        </div>
+          </div>
 
-        {/* section title — top 0, left/right 20, title + subtitle */}
-        <div
-          className="absolute left-[20px] right-[20px] top-0 flex flex-col items-center justify-center gap-[15px]"
-          data-node-id="3229:7785"
-        >
+          {/* section title — top 0, left/right 20, title + subtitle */}
           <div
-            className="relative flex w-full items-center justify-center py-[7px]"
-            data-node-id="3229:8704"
+            className="absolute left-[20px] right-[20px] top-0 flex flex-col items-center justify-center gap-[15px]"
+            data-node-id="3229:7785"
+          >
+            <div
+              className="relative flex w-full items-center justify-center py-[7px]"
+              data-node-id="3229:8704"
+            >
+              <Corners />
+              <h1
+                ref={fitRef}
+                className={`${gilroyMedium.className} w-[241.258px] bg-clip-text text-center text-[36px] leading-[36px] font-medium text-transparent [word-break:break-word] not-italic`}
+                style={{ backgroundImage: "linear-gradient(102.228deg, rgb(255, 255, 255) 1.3527%, rgb(212, 233, 188) 55.161%, rgb(255, 255, 255) 111.67%)" }}
+                data-node-id="3229:8705"
+              >
+                {titleLines[0] && <span className="block leading-[36px]">{titleLines[0]}</span>}
+                {titleLines[1] && <span className="block leading-[36px]">{titleLines[1]}</span>}
+              </h1>
+            </div>
+            <p
+              className={`${interRegular.className} w-[308px] text-center text-[14px] leading-[21px] font-normal text-[#f0f0f0] opacity-80 not-italic [word-break:break-word]`}
+              data-node-id="3229:7787"
+            >
+              {subtitle}
+            </p>
+          </div>
+
+          {/* resources article — top 449, overlaps lower part of hand image */}
+          <div
+            className="absolute left-[20px] right-[20px] flex flex-col gap-[20px] overflow-clip border-[0.5px] border-solid border-white/20 bg-transparent p-[24px]"
+            style={{ top: 449 }}
+            data-node-id="3229:8713"
+            data-name="Article"
           >
             <Corners />
-            <h1
-              ref={fitRef}
-              className={`${gilroyMedium.className} w-[241.258px] bg-clip-text text-center text-[36px] leading-[36px] font-medium text-transparent [word-break:break-word] not-italic`}
-              style={{ backgroundImage: "linear-gradient(102.228deg, rgb(255, 255, 255) 1.3527%, rgb(212, 233, 188) 55.161%, rgb(255, 255, 255) 111.67%)" }}
-              data-node-id="3229:8705"
+            <p
+              className={`${gilroyMedium.className} w-full text-center text-[22px] leading-[28px] font-medium text-white not-italic [word-break:break-word]`}
+              data-node-id="3229:8716"
             >
-              {titleLines[0] && <span className="block leading-[36px]">{titleLines[0]}</span>}
-              {titleLines[1] && <span className="block leading-[36px]">{titleLines[1]}</span>}
-            </h1>
-          </div>
-          <p
-            className={`${interRegular.className} w-[308px] text-center text-[14px] leading-[21px] font-normal text-[#f0f0f0] opacity-80 not-italic [word-break:break-word]`}
-            data-node-id="3229:7787"
-          >
-            {subtitle}
-          </p>
-        </div>
+              {heading}
+            </p>
+            <div className="flex w-full flex-col gap-[20px]">
+              {ctas.map((cta, index) => {
+                const ctaId = getResourceCtaId(cta, index);
+                const labelLower = (cta.label || "").toLowerCase();
+                const isSdk = labelLower.includes("datasheet") || labelLower.includes("sdk") || index === 0;
 
-        {/* resources article — top 449, overlaps lower part of hand image */}
-        <div
-          className="absolute left-[20px] right-[20px] flex flex-col gap-[20px] overflow-clip border-[0.5px] border-solid border-white/20 bg-transparent p-[24px]"
-          style={{ top: 449 }}
-          data-node-id="3229:8713"
-          data-name="Article"
-        >
-          <Corners />
-          <p
-            className={`${gilroyMedium.className} w-full text-center text-[22px] leading-[28px] font-medium text-white not-italic [word-break:break-word]`}
-            data-node-id="3229:8716"
-          >
-            {heading}
-          </p>
-          <div className="flex w-full flex-col gap-[20px]">
-            {ctas.map((cta, index) =>
-              cta.variant === "primary" || cta.variant === "green" ? (
-                <GreenCta key={index} href={cta.href || "#"}>{cta.label}</GreenCta>
-              ) : (
-                <WhiteCta key={index} href={cta.href || "#"}>{cta.label}</WhiteCta>
-              )
-            )}
+                if (isSdk) {
+                  return cta.variant === "primary" || cta.variant === "green" ? (
+                    <GreenCta
+                      key={index}
+                      id={ctaId}
+                      onClick={() => setIsSdkModalOpen(true)}
+                    >
+                      {cta.label}
+                    </GreenCta>
+                  ) : (
+                    <WhiteCta
+                      key={index}
+                      id={ctaId}
+                      onClick={() => setIsSdkModalOpen(true)}
+                    >
+                      {cta.label}
+                    </WhiteCta>
+                  );
+                }
+
+                const href = resolveResourceHref(cta.href, cta.label, pressKitHref);
+                const isDownload =
+                  href.endsWith(".pdf") ||
+                  href.endsWith(".zip") ||
+                  href.includes(".zip") ||
+                  href.includes("Model_Forge") ||
+                  href.includes("Press-Kit");
+
+                return cta.variant === "primary" || cta.variant === "green" ? (
+                  <GreenCta
+                    key={index}
+                    id={ctaId}
+                    href={href}
+                    target={isDownload ? "_blank" : undefined}
+                    rel={isDownload ? "noopener noreferrer" : undefined}
+                    download={isDownload ? true : undefined}
+                  >
+                    {cta.label}
+                  </GreenCta>
+                ) : (
+                  <WhiteCta
+                    key={index}
+                    id={ctaId}
+                    href={href}
+                    target={isDownload ? "_blank" : undefined}
+                    rel={isDownload ? "noopener noreferrer" : undefined}
+                    download={isDownload ? true : undefined}
+                  >
+                    {cta.label}
+                  </WhiteCta>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <UpcomingProductsModal
+        isOpen={isSdkModalOpen}
+        onClose={() => setIsSdkModalOpen(false)}
+        formContext="sdk"
+        title="Download Datasheet and SDK"
+        pdfUrl="/GPX10-Pro-Datasheet.pdf"
+        pdfName="GPX10-Pro-Datasheet.pdf"
+      />
+    </>
   );
 }
 
@@ -446,11 +624,21 @@ const SCHEDULE_CARDS = [
   },
 ];
 
-function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?: any }) {
+// Fallback only for a card with no Calendly URL in the CMS. No `month=`
+// param — Calendly defaults to the current month. (The old hardcoded
+// schedule-meeting?month=2026-11 override pinned the picker to a past month.)
+const DEFAULT_CALENDLY_URL = "https://calendly.com/ambientscientific/schedule-meeting";
+
+function resolveCalendlyHref(rawHref?: string | null): string {
+  // Use the card's own Calendly event from the CMS (FAE card -> FAE event,
+  // Commercial card -> Commercial event); the old forced override to a single
+  // static URL is removed per client decision — Calendly is the booking flow.
+  return rawHref || DEFAULT_CALENDLY_URL;
+}
+
+function ContactScheduleMobile({ data }: { data?: any; bookingForm?: any }) {
   const fitRef = useFitText<HTMLHeadingElement>({ maxLines: 2 });
 
-  const [bookingCard, setBookingCard] = useState<number | null>(null);
-  const [bookedLabel, setBookedLabel] = useState("");
   const heading = data?.heading || "";
   const subtitle = data?.subtitle || "";
   const strapiCards: ReadonlyArray<any> = Array.isArray(data?.cards)
@@ -466,7 +654,7 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
       title: remote.title || "",
       description: remote.description || "",
       ctaLabel: remote.cta_label || "",
-      ctaHref: remote.cta_href || "",
+      ctaHref: resolveCalendlyHref(remote.cta_href),
       remoteImage: mediaUrl(remote.image),
     };
   });
@@ -531,7 +719,7 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
                   <div className="absolute left-[6.48px] top-1/2 h-[12px] w-px -translate-y-1/2 bg-white opacity-30" />
                   <div className="absolute left-[170.48px] top-1/2 h-[12px] w-px -translate-y-1/2 bg-white opacity-30" />
                 </div>
-                
+
                 <div className="flex flex-col items-start gap-[10px] w-full pointer-events-auto">
                   <h3 className={`${gilroyMedium.className} text-[16px] leading-[18px] font-medium text-white not-italic [word-break:break-word]`}>
                     {card.title}
@@ -542,9 +730,10 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setBookingCard(index)}
+              <a
+                href={card.ctaHref || DEFAULT_CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative mt-[24px] flex h-[48px] w-fit cursor-pointer items-center justify-center gap-[8px] px-[20px] py-[14px] drop-shadow-[0px_24.721px_16.129px_rgba(255,255,255,0.15),0px_10.268px_6.699px_rgba(255,255,255,0.15),0px_3.714px_2.423px_rgba(255,255,255,0.1)] z-10"
               >
                 <span aria-hidden className="pointer-events-none absolute inset-0 bg-white" />
@@ -561,42 +750,11 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
                 <span className={`${gilroySemiBold.className} relative z-10 text-[12px] leading-[normal] font-semibold uppercase whitespace-nowrap text-[#151515] not-italic`}>
                   {card.ctaLabel}
                 </span>
-              </button>
+              </a>
             </article>
           );
         })}
       </div>
-
-      <ContactBookingPopup
-        key={bookingCard === null ? "closed" : `booking-${bookingCard}`}
-        open={bookingCard !== null}
-        config={bookingForm}
-        meetingTitle={bookingCard !== null ? mergedCards[bookingCard]?.title || "Product Demo" : "Product Demo"}
-        meetingDescription={
-          bookingCard !== null
-            ? mergedCards[bookingCard]?.description ||
-              "This is an example of a meeting you would have with a potential customer to demonstrate your product."
-            : ""
-        }
-        recipientEmail={
-          bookingCard === null
-            ? undefined
-            : bookingCard % 2 === 1
-              ? "chandra@ambientscientific.ai"
-              : "saharsh@ambientscientific.ai"
-        }
-        onClose={() => setBookingCard(null)}
-        onBooked={(label) => {
-          setBookedLabel(label);
-          setBookingCard(null);
-        }}
-      />
-
-      <ContactSuccessPopup
-        open={Boolean(bookedLabel)}
-        dateLabel={bookedLabel}
-        onClose={() => setBookedLabel("")}
-      />
     </SectionWrap>
   );
 }
@@ -604,41 +762,55 @@ function ContactScheduleMobile({ data, bookingForm }: { data?: any; bookingForm?
 /* ---------------------------------- FORM ---------------------------------- */
 type TrackId = "sales" | "developer" | "media";
 
+const TRACK_ANALYTICS_IDS: Record<TrackId, string> = {
+  sales: "contact_page_message_track_card_sales_enterprise",
+  developer: "contact_page_message_track_card_developer_support",
+  media: "contact_page_message_track_card_media_press",
+};
+
 const TRACKS: { id: TrackId }[] = [
   { id: "sales" },
   { id: "developer" },
   { id: "media" },
 ];
 
-const FORM_FIELDS = [
-  { type: "text" },
-  { type: "text" },
-  { type: "text" },
-  { type: "text" },
-  { type: "email" },
-  { type: "tel" },
+const CONTACT_INPUT_IDS = [
+  "contact_page_message_form_field_first_name",
+  "contact_page_message_form_field_last_name",
+  "contact_page_message_form_field_company_name",
+  "contact_page_message_form_field_job_title",
+  "contact_page_message_form_field_corporate_email",
+  "contact_page_message_form_field_phone_number",
 ];
 
-function mapInputTypeMobile(fieldType: string | undefined | null): string {
-  switch (fieldType) {
-    case "email":
-      return "email";
-    case "phone":
-      return "tel";
-    default:
-      return "text";
-  }
+function getContactFieldId(label: string, index: number): string {
+  const l = (label || "").toLowerCase();
+  if (l.includes("first")) return "contact_page_message_form_field_first_name";
+  if (l.includes("last")) return "contact_page_message_form_field_last_name";
+  if (l.includes("company")) return "contact_page_message_form_field_company_name";
+  if (l.includes("title") || l.includes("job")) return "contact_page_message_form_field_job_title";
+  if (l.includes("email") || l.includes("corporate")) return "contact_page_message_form_field_corporate_email";
+  if (l.includes("phone")) return "contact_page_message_form_field_phone_number";
+  return CONTACT_INPUT_IDS[index] || `contact_page_message_form_field_${index}`;
 }
+
+const DEFAULT_CONTACT_MOBILE_FIELDS = [
+  { label: "First Name", placeholder: "Enter Your First Name", type: "text" },
+  { label: "Last Name", placeholder: "Enter Your Last Name", type: "text" },
+  { label: "Company Name", placeholder: "Enter Your Company Name", type: "text" },
+  { label: "Company Email address", placeholder: "Enter Your Company Email address", type: "email" },
+  { label: "Job Title", placeholder: "Enter Your Job Title", type: "text" },
+  { label: "Phone number", placeholder: "Enter Your Phone number", type: "tel" },
+];
 
 function ContactFormMobile({ data }: { data?: any }) {
   const [activeTrackId, setActiveTrackId] = useState<TrackId>("sales");
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribed, setSubscribed] = useState(true);
   const [values, setValues] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
 
   const heading = data?.heading || "";
   const subtitle = data?.subtitle || "";
@@ -674,20 +846,18 @@ function ContactFormMobile({ data }: { data?: any }) {
     (f: any) => f.field_type === "textarea",
   );
 
-  // Build input fields from Strapi data where available
-  const mergedFields = FORM_FIELDS.map((fallback, index) => {
-    const remote = strapiInputFields[index];
-    if (!remote) return { ...fallback, label: "", placeholder: "" };
-    return {
-      label: remote.label || "",
-      placeholder: remote.placeholder || "",
-      type: mapInputTypeMobile(remote.field_type),
-    };
-  });
+  const mergedFields = DEFAULT_CONTACT_MOBILE_FIELDS.map((defaultField, index) => ({
+    label: defaultField.label,
+    placeholder: defaultField.placeholder,
+    type: defaultField.type,
+    analyticsId: getContactFieldId(defaultField.label, index),
+  }));
 
-  // Bottom textarea from Strapi data
-  const textareaLabel = strapiTextareaField?.label || "";
-  const textareaPlaceholder = strapiTextareaField?.placeholder || "";
+  // Bottom textarea
+  const textareaLabel = "How can we help you?";
+  const textareaPlaceholder =
+    strapiTextareaField?.placeholder ||
+    "Describe your use case, technical requirements, or business needs...";
 
   const setFieldValue = (label: string, value: string) =>
     setValues((prev) => ({ ...prev, [label]: value }));
@@ -696,19 +866,19 @@ function ContactFormMobile({ data }: { data?: any }) {
     const emailLabel = strapiInputFields.find(
       (f: any) => f.field_type === "email",
     )?.label;
-    if (emailLabel) return (values[emailLabel] || "").trim();
+    if (emailLabel && values[emailLabel]) return values[emailLabel].trim();
     const key = Object.keys(values).find((k) => /e-?mail/i.test(k));
-    return key ? values[key].trim() : "";
+    if (key && values[key]) return values[key].trim();
+    const emailField = mergedFields.find((f) => f.type === "email");
+    if (emailField && values[emailField.label]) return values[emailField.label].trim();
+    return "";
   };
 
   const onSubmit = async () => {
     const email = emailFieldValue();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    if (!turnstileToken) {
-      setError("Please complete the Cloudflare security verification.");
+    const emailValidation = validateBusinessEmail(email);
+    if (!emailValidation.valid) {
+      setError(emailValidation.error!);
       return;
     }
     setError("");
@@ -723,7 +893,6 @@ function ContactFormMobile({ data }: { data?: any }) {
           fields: values,
           message: message.trim(),
           subscribed,
-          turnstileToken,
         }),
       });
       const json = await res.json().catch(() => null);
@@ -759,14 +928,15 @@ function ContactFormMobile({ data }: { data?: any }) {
           return (
             <button
               key={track.id}
+              id={TRACK_ANALYTICS_IDS[track.id]}
+              data-analytics-id={TRACK_ANALYTICS_IDS[track.id]}
               type="button"
               onClick={() => setActiveTrackId(track.id)}
               aria-pressed={selected}
-              className={`relative flex items-start gap-[14px] p-[16px] text-left transition-colors ${
-                selected
-                  ? "border-[1.5px] border-solid border-[rgba(83,216,36,0.4)] bg-transparent"
-                  : "border-[0.5px] border-solid border-white/15 bg-transparent"
-              }`}
+              className={`relative flex items-start gap-[14px] p-[16px] text-left transition-colors ${selected
+                ? "border-[1.5px] border-solid border-[rgba(83,216,36,0.4)] bg-transparent"
+                : "border-[0.5px] border-solid border-white/15 bg-transparent"
+                }`}
             >
               <Corners />
               <div className="relative size-[28px] shrink-0">
@@ -789,9 +959,8 @@ function ContactFormMobile({ data }: { data?: any }) {
                 </p>
               </div>
               <span
-                className={`relative mt-[2px] size-[18px] shrink-0 overflow-clip rounded-full ${
-                  selected ? "bg-[#53d824]" : "bg-[#e2f9da] opacity-50"
-                }`}
+                className={`relative mt-[2px] size-[18px] shrink-0 overflow-clip rounded-full ${selected ? "bg-[#53d824]" : "bg-[#e2f9da] opacity-50"
+                  }`}
                 aria-hidden
               >
                 <span className="absolute top-1/2 left-1/2 size-[8px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#091804]" />
@@ -815,12 +984,19 @@ function ContactFormMobile({ data }: { data?: any }) {
                 {field.label}
               </label>
               <input
+                id={field.analyticsId}
+                data-analytics-id={field.analyticsId}
                 type={field.type}
                 placeholder={field.placeholder}
                 value={values[field.label] ?? ""}
                 onChange={(event) => setFieldValue(field.label, event.target.value)}
                 className={`${interRegular.className} h-[44px] w-full border-[0.5px] border-solid border-[#4a4a4a] bg-transparent px-[12px] text-[14px] font-normal text-white outline-none placeholder:text-[#4a4a4a] not-italic`}
               />
+              {field.type === "email" && (
+                <p className={`${interRegular.className} text-[11px] leading-[15px] text-[#a4a4a4] not-italic`}>
+                  {WORK_EMAIL_HELP_TEXT}
+                </p>
+              )}
             </div>
           ))}
 
@@ -829,6 +1005,8 @@ function ContactFormMobile({ data }: { data?: any }) {
               {textareaLabel}
             </label>
             <textarea
+              id="contact_page_message_form_field_message"
+              data-analytics-id="contact_page_message_form_field_message"
               placeholder={textareaPlaceholder}
               value={message}
               onChange={(event) => setMessage(event.target.value)}
@@ -836,26 +1014,18 @@ function ContactFormMobile({ data }: { data?: any }) {
             />
           </div>
 
-          <div className="w-full flex justify-center py-[6px]">
-            <CloudflareTurnstile
-              action="contact"
-              onVerify={setTurnstileToken}
-              onExpire={() => setTurnstileToken("")}
-              onError={() => setTurnstileToken("")}
-            />
-          </div>
-
           <label className="flex cursor-pointer items-center gap-[12px] py-[4px]">
             <input
+              id="contact_page_message_form_checkbox_newsletter_signup"
+              data-analytics-id="contact_page_message_form_checkbox_newsletter_signup"
               type="checkbox"
               checked={subscribed}
               onChange={(event) => setSubscribed(event.target.checked)}
               className="sr-only"
             />
             <span
-              className={`relative size-[20px] shrink-0 border-[0.5px] border-solid ${
-                subscribed ? "border-[#53d824] bg-[#53d824]" : "border-[#4a4a4a]"
-              }`}
+              className={`relative size-[20px] shrink-0 border-[0.5px] border-solid ${subscribed ? "border-[#53d824] bg-[#53d824]" : "border-[#4a4a4a]"
+                }`}
             >
               {subscribed ? (
                 <svg className="absolute inset-0 size-full p-[2px] text-[#091804]" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -869,6 +1039,7 @@ function ContactFormMobile({ data }: { data?: any }) {
           </label>
 
           <GreenCta
+            id="contact_page_message_form_button_send_message"
             href={submitHref}
             onClick={submitted ? undefined : onSubmit}
             disabled={submitted}
@@ -892,10 +1063,18 @@ function ContactFormMobile({ data }: { data?: any }) {
 }
 
 /* --------------------------------- PAGE ----------------------------------- */
-export function ContactMobile({ data, bookingForm }: { data?: any; bookingForm?: any }) {
+export function ContactMobile({
+  data,
+  bookingForm,
+  pressKitHref,
+}: {
+  data?: any;
+  bookingForm?: any;
+  pressKitHref?: string | null;
+}) {
   return (
     <div className="flex w-full flex-col">
-      <ContactHeroMobile data={data} />
+      <ContactHeroMobile data={data} pressKitHref={pressKitHref} />
       <ContactScheduleMobile data={data?.schedule} bookingForm={bookingForm} />
       <ContactMapMobile data={data?.map} />
       <ContactFormMobile data={data?.form} />
