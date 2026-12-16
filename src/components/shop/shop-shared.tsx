@@ -17,11 +17,13 @@ export function scrollToSection(id: string) {
 export function ShopGreenCta({
   children,
   href,
+  onClick,
   className = "",
   external = false,
 }: {
   children: React.ReactNode;
-  href: string;
+  href?: string;
+  onClick?: () => void;
   className?: string;
   external?: boolean;
 }) {
@@ -45,7 +47,15 @@ export function ShopGreenCta({
     </>
   );
 
-  if (external || href.startsWith("http")) {
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={cls}>
+        {inner}
+      </button>
+    );
+  }
+
+  if (external || href?.startsWith("http")) {
     return (
       <a
         href={href}
@@ -58,7 +68,7 @@ export function ShopGreenCta({
     );
   }
 
-  if (href.startsWith("#")) {
+  if (href?.startsWith("#")) {
     return (
       <a
         href={href}
@@ -74,7 +84,7 @@ export function ShopGreenCta({
   }
 
   return (
-    <Link href={href} className={cls}>
+    <Link href={href || "#"} className={cls}>
       {inner}
     </Link>
   );
