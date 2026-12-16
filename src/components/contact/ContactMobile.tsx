@@ -784,15 +784,6 @@ const TRACKS: { id: TrackId }[] = [
   { id: "media" },
 ];
 
-const FORM_FIELDS = [
-  { type: "text" },
-  { type: "text" },
-  { type: "text" },
-  { type: "text" },
-  { type: "email" },
-  { type: "tel" },
-];
-
 const CONTACT_INPUT_IDS = [
   "contact_page_message_form_field_first_name",
   "contact_page_message_form_field_last_name",
@@ -813,29 +804,18 @@ function getContactFieldId(label: string, index: number): string {
   return CONTACT_INPUT_IDS[index] || `contact_page_message_form_field_${index}`;
 }
 
-function mapInputTypeMobile(fieldType: string | undefined | null): string {
-  switch (fieldType) {
-    case "email":
-      return "email";
-    case "phone":
-      return "tel";
-    default:
-      return "text";
-  }
-}
-
 const DEFAULT_CONTACT_MOBILE_FIELDS = [
-  { label: "First name", placeholder: "First name", type: "text" },
-  { label: "Last name", placeholder: "Last name", type: "text" },
-  { label: "Company name", placeholder: "Company name", type: "text" },
-  { label: "Job title", placeholder: "Job title", type: "text" },
-  { label: "Business Email", placeholder: "Business Email", type: "email" },
-  { label: "Phone number", placeholder: "Phone number", type: "tel" },
+  { label: "First Name", placeholder: "Enter Your First Name", type: "text" },
+  { label: "Last Name", placeholder: "Enter Your Last Name", type: "text" },
+  { label: "Company Name", placeholder: "Enter Your Company Name", type: "text" },
+  { label: "Company Email address", placeholder: "Enter Your Company Email address", type: "email" },
+  { label: "Job Title", placeholder: "Enter Your Job Title", type: "text" },
+  { label: "Phone number", placeholder: "Enter Your Phone number", type: "tel" },
 ];
 
 function ContactFormMobile({ data }: { data?: any }) {
   const [activeTrackId, setActiveTrackId] = useState<TrackId>("sales");
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribed, setSubscribed] = useState(true);
   const [values, setValues] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -876,30 +856,18 @@ function ContactFormMobile({ data }: { data?: any }) {
     (f: any) => f.field_type === "textarea",
   );
 
-  // Build input fields from Strapi data where available (with defaults).
-  // Slice to the CMS field count (same as desktop) — the CMS controls the
-  // field count, so trimming fields in the CMS trims the visible form.
-  const mergedFields = FORM_FIELDS.slice(0, strapiInputFields.length).map((fallback, index) => {
-    const remote = strapiInputFields[index];
-    const defaultField = DEFAULT_CONTACT_MOBILE_FIELDS[index] || {
-      label: `Field ${index + 1}`,
-      placeholder: "",
-      type: "text",
-    };
-    const isEmailField = remote ? mapInputTypeMobile(remote.field_type) === "email" : defaultField.type === "email";
-    const label = isEmailField ? "Business Email" : (remote?.label || defaultField.label);
-    const placeholder = isEmailField ? "Business Email" : (remote?.placeholder || defaultField.placeholder);
-    return {
-      label,
-      placeholder,
-      type: remote ? mapInputTypeMobile(remote.field_type) : defaultField.type,
-      analyticsId: getContactFieldId(label, index),
-    };
-  });
+  const mergedFields = DEFAULT_CONTACT_MOBILE_FIELDS.map((defaultField, index) => ({
+    label: defaultField.label,
+    placeholder: defaultField.placeholder,
+    type: defaultField.type,
+    analyticsId: getContactFieldId(defaultField.label, index),
+  }));
 
-  // Bottom textarea from Strapi data
-  const textareaLabel = strapiTextareaField?.label || "Message";
-  const textareaPlaceholder = strapiTextareaField?.placeholder || "Tell us about your project...";
+  // Bottom textarea
+  const textareaLabel = "How can we help you?";
+  const textareaPlaceholder =
+    strapiTextareaField?.placeholder ||
+    "Describe your use case, technical requirements, or business needs...";
 
   const setFieldValue = (label: string, value: string) =>
     setValues((prev) => ({ ...prev, [label]: value }));

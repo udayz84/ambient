@@ -77,33 +77,22 @@ const formFields = [
   { left: 301, top: 83, nodeId: "2379:8556" },
   { left: 16, top: 172, nodeId: "2379:8557" },
   { left: 301, top: 172, nodeId: "2379:8558" },
-  { left: 16, top: 261, nodeId: "2379:8559" },
-  { left: 301, top: 261, nodeId: "2379:8560" },
+  { left: 16, top: 274, nodeId: "2379:8559" },
+  { left: 301, top: 274, nodeId: "2379:8560" },
 ] as const;
 
-function mapInputType(fieldType: string | undefined | null): string {
-  switch (fieldType) {
-    case "email":
-      return "email";
-    case "phone":
-      return "tel";
-    default:
-      return "text";
-  }
-}
-
 const DEFAULT_CONTACT_FIELDS = [
-  { label: "First name", placeholder: "First name", inputType: "text" },
-  { label: "Last name", placeholder: "Last name", inputType: "text" },
-  { label: "Company name", placeholder: "Company name", inputType: "text" },
-  { label: "Job title", placeholder: "Job title", inputType: "text" },
-  { label: "Business Email", placeholder: "Business Email", inputType: "email" },
-  { label: "Phone number", placeholder: "Phone number", inputType: "tel" },
+  { label: "First Name", placeholder: "Enter Your First Name", inputType: "text" },
+  { label: "Last Name", placeholder: "Enter Your Last Name", inputType: "text" },
+  { label: "Company Name", placeholder: "Enter Your Company Name", inputType: "text" },
+  { label: "Company Email address", placeholder: "Enter Your Company Email address", inputType: "email" },
+  { label: "Job Title", placeholder: "Enter Your Job Title", inputType: "text" },
+  { label: "Phone number", placeholder: "Enter Your Phone number", inputType: "tel" },
 ];
 
 export function ContactForm({ data }: { data?: any }) {
   const [activeTrackId, setActiveTrackId] = useState<TrackId>("sales");
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribed, setSubscribed] = useState(true);
   const [values, setValues] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -147,35 +136,24 @@ export function ContactForm({ data }: { data?: any }) {
     (f: any) => f.field_type === "textarea",
   );
 
-  // Build grid-position fields from Strapi data where available (with defaults).
-  // The CMS controls the field count — only render slots that actually have a
-  // Strapi field, so trimming fields in the CMS trims the visible form.
-  const mergedFields = formFields.slice(0, strapiInputFields.length).map((fallback, index) => {
-    const remote = strapiInputFields[index];
-    const defaultField = DEFAULT_CONTACT_FIELDS[index] || {
-      label: `Field ${index + 1}`,
-      placeholder: "",
-      inputType: "text",
-    };
-    const isEmailField = remote ? mapInputType(remote.field_type) === "email" : defaultField.inputType === "email";
-    const label = isEmailField ? "Business Email" : (remote?.label || defaultField.label);
-    const placeholder = isEmailField ? "Business Email" : (remote?.placeholder || defaultField.placeholder);
-    const isOddLastField =
-      strapiInputFields.length % 2 === 1 && index === strapiInputFields.length - 1;
+  const mergedFields = formFields.map((fallback, index) => {
+    const defaultField = DEFAULT_CONTACT_FIELDS[index];
     return {
       ...fallback,
-      width: isOddLastField ? 560 : 273,
-      label,
-      placeholder,
-      inputType: remote ? mapInputType(remote.field_type) : defaultField.inputType,
+      width: 273,
+      label: defaultField.label,
+      placeholder: defaultField.placeholder,
+      inputType: defaultField.inputType,
       nodeId: `${fallback.nodeId}-${index}`,
-      analyticsId: getContactFieldId(label, index),
+      analyticsId: getContactFieldId(defaultField.label, index),
     };
   });
 
-  // Bottom textarea from Strapi data
-  const textareaLabel = strapiTextareaField?.label || "Message";
-  const textareaPlaceholder = strapiTextareaField?.placeholder || "Tell us about your project...";
+  // Bottom textarea
+  const textareaLabel = "How can we help you?";
+  const textareaPlaceholder =
+    strapiTextareaField?.placeholder ||
+    "Describe your use case, technical requirements, or business needs...";
 
   const activeConnectorTop =
     mergedTracks.find((track) => track.id === activeTrackId)?.connectorTop ??
