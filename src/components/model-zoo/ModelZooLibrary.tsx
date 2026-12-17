@@ -28,6 +28,7 @@ type Model = {
   modality: string; // tag 1
   type: string; // tag 2
   img: string;
+  video?: string; // lightweight WebM loop (GIF-sourced)
   desc: string;
   videoId?: string; // YouTube id for the demo popup
   comingSoon?: boolean;
@@ -40,15 +41,17 @@ const MODELS: Model[] = [
     modality: "motion",
     type: "in-house",
     img: "/model-zoo/fall-detection.webp",
+    video: "/electronica/models/fall-detection.webm",
     videoId: "9HM7szuyXOs",
     desc: "Detect falls and sudden posture changes from motion data for always-on safety monitoring and rapid incident detection.",
   },
   {
-    title: "Gesture Glider",
+    title: "Air Gesture Recognition",
     modality: "motion",
     type: "in-house",
     img: "/model-zoo/gesture-glider.webp",
-    videoId: "6Pn0PM5een4",
+    video: "/electronica/models/gesture-glider.webm",
+    videoId: "6XgEqk_KTTk",
     desc: "Control gameplay through natural wrist gestures, demonstrating responsive, real-time motion inference running entirely on-device.",
   },
   {
@@ -56,7 +59,8 @@ const MODELS: Model[] = [
     modality: "audio",
     type: "in-house",
     img: "/model-zoo/voice-activity-detection.webp",
-    videoId: "N7GbCh7WCMM",
+    video: "/electronica/models/voice-activity.webm",
+    videoId: "oR9EQIYdbtU",
     desc: "Detect when speech begins and transcribe spoken audio in real time for efficient, responsive voice applications.",
   },
   {
@@ -64,6 +68,7 @@ const MODELS: Model[] = [
     modality: "audio",
     type: "in-house",
     img: "/model-zoo/glass-break-detection.webp",
+    video: "/electronica/models/glass-break.webm",
     videoId: "HV1rKxovOug",
     desc: "Detect the distinctive acoustic signature of breaking glass for continuous, low-power home and security monitoring.",
   },
@@ -72,16 +77,18 @@ const MODELS: Model[] = [
     modality: "motion",
     type: "in-house",
     img: "/model-zoo/daily-activity-recognition.webp",
+    video: "/electronica/models/daily-activity.webm",
+    videoId: "oMxmnAl-saI",
     desc: "Classify everyday activities such as walking, sitting, standing, and movement patterns from continuous motion data.",
-    comingSoon: true,
   },
   {
-    title: "Wake Word Detection",
+    title: "Speech Intent Detection",
     modality: "audio",
     type: "in-house",
     img: "/model-zoo/wake-word-detection.webp",
-    desc: "Detect a predefined wake phrase continuously at ultra-low power to activate downstream voice experiences only when needed.",
-    comingSoon: true,
+    video: "/electronica/models/speech-intent.webm",
+    videoId: "FkZbtHqJyYo",
+    desc: "Understand user intent from natural speech in real time, entirely on-device.",
   },
 ];
 
@@ -112,6 +119,61 @@ function Tag({ label, width }: { label: string; width: number }) {
   );
 }
 
+/** Viewport-lazy model card video: defers downloading .webm until scrolled near
+ *  the viewport so initial page load doesn't pull 6+ MB upfront. */
+function LazyModelVideo({
+  src,
+  poster,
+  label,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { rootMargin: "300px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      className="pointer-events-none size-full object-cover"
+      src={shouldLoad ? src : undefined}
+      poster={poster}
+      autoPlay={shouldLoad}
+      muted
+      loop
+      playsInline
+      preload={shouldLoad ? "metadata" : "none"}
+      aria-label={label}
+    />
+  );
+}
+
 /** Figma 5131:9722 — model card. */
 function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
   const { fadeRef, isVisible } = useFadeIn<HTMLElement>();
@@ -122,13 +184,21 @@ function ModelCard({ model, onWatch }: { model: Model; onWatch: () => void }) {
       data-name="Article"
     >
       <div className="relative h-[259.161px] w-full shrink-0 overflow-clip">
-        <img
-          alt={model.title}
-          src={model.img}
-          className="pointer-events-none size-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
+        {model.video ? (
+          <LazyModelVideo
+            src={model.video}
+            poster={model.img}
+            label={`${model.title} demo animation`}
+          />
+        ) : (
+          <img
+            alt={model.title}
+            src={model.img}
+            className="pointer-events-none size-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </div>
 
       <div className="flex w-full flex-col items-start gap-[12px]">
