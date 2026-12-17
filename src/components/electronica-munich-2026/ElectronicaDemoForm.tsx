@@ -155,6 +155,10 @@ export function ElectronicaDemoForm({
       return;
     }
     setIsSubmitting(false);
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "ces_demo_request_success",
+    });
     setIsSubmitted(true);
   };
 
