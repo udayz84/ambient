@@ -70,6 +70,7 @@ export function ElectronicaDemoForm({
   const [email, setEmail] = useState("");
   const [visitDate, setVisitDate] = useState("");
   const [timeSlot, setTimeSlot] = useState("");
+  const [subscribed, setSubscribed] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -137,6 +138,7 @@ export function ElectronicaDemoForm({
           formSource: submitId || undefined,
           sourcePage: "/CES-2027",
           details: details || undefined,
+          consent: subscribed,
           tags: isVirtual
             ? ["ces-2027", "electronica-evalkit", "virtual-demo"]
             : ["ces-2027", "electronica-evalkit"],
@@ -341,6 +343,30 @@ export function ElectronicaDemoForm({
                   : "Select a date or request a virtual demo. CES preferences are not confirmed bookings."}
               </p>
             </div>
+
+            {/* Newsletter opt-in */}
+            <label className="mt-[16px] flex cursor-pointer items-center gap-[10px]">
+              <span
+                className={`relative flex size-[18px] shrink-0 items-center justify-center rounded-[4px] border ${
+                  subscribed ? "border-[#53d824] bg-[#53d824]" : "border-white/20 bg-transparent"
+                }`}
+              >
+                {subscribed && (
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a0d0a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                )}
+                <input
+                  type="checkbox"
+                  className="absolute inset-0 cursor-pointer opacity-0"
+                  checked={subscribed}
+                  onChange={(e) => setSubscribed(e.target.checked)}
+                />
+              </span>
+              <span className="text-[12px] font-normal leading-[17px] text-[#e5f0e0] not-italic">
+                Sign up for news &amp; updates
+              </span>
+            </label>
 
             {/* Error */}
             {error ? (

@@ -307,6 +307,7 @@ function FormStep({
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [coverLetter, setCoverLetter] = useState("");
   const [consent, setConsent] = useState(false);
+  const [subscribed, setSubscribed] = useState(true);
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -326,6 +327,7 @@ function FormStep({
     formData.append("otherRole", otherRole);
     formData.append("coverLetter", coverLetter);
     formData.append("consent", String(consent));
+    formData.append("subscribed", String(subscribed));
     if (resumeFile) formData.append("resume", resumeFile);
     if (config?.documentId) formData.append("popupId", String(config.documentId));
 
@@ -488,6 +490,30 @@ function FormStep({
             onChange={(e) => setCoverLetter(e.target.value)}
           />
         </Field>
+
+        {/* Newsletter opt-in */}
+        <label className="flex cursor-pointer items-center gap-[12px]">
+          <span
+            className={`relative flex size-[20px] shrink-0 items-center justify-center border-[0.5px] border-solid ${
+              subscribed ? "border-[#6ced3f] bg-[#6ced3f]" : "border-[#4a4a4a] bg-transparent"
+            }`}
+          >
+            {subscribed && (
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            )}
+            <input
+              type="checkbox"
+              className="absolute inset-0 cursor-pointer opacity-0"
+              checked={subscribed}
+              onChange={(e) => setSubscribed(e.target.checked)}
+            />
+          </span>
+          <span className="text-[12px] leading-[18px] text-white">
+            Sign up for news &amp; updates
+          </span>
+        </label>
 
         {/* Consent + Submit */}
         <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-[18px] md:gap-[18px]">

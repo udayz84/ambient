@@ -68,6 +68,7 @@ export function PartnersBecome({
 
   const [form, setForm] = useState<ApplyState>(INITIAL_APPLY);
   const [selectedCapabilities, setSelectedCapabilities] = useState<string[]>([]);
+  const [subscribed, setSubscribed] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -101,6 +102,7 @@ export function PartnersBecome({
           region: form.region,
           capabilities: selectedCapabilities,
           experience: form.experience.trim(),
+          subscribed,
           popupId: config?.documentId,
         }),
       });
@@ -134,6 +136,7 @@ export function PartnersBecome({
               setSubmitted(false);
               setForm(INITIAL_APPLY);
               setSelectedCapabilities([]);
+              setSubscribed(true);
             }}
             className={`${interRegular.className} cursor-pointer border-b border-[rgba(169,226,140,0.5)] text-[14px] leading-[21px] font-normal text-[#a9e28c] transition-colors duration-200 hover:text-[#53d824]`}
           >
@@ -259,6 +262,29 @@ export function PartnersBecome({
             />
           </div>
         </div>
+
+        <label className="flex cursor-pointer items-center gap-[12px]">
+          <span
+            className={`relative size-[20px] shrink-0 border border-solid ${
+              subscribed ? "border-[#53d824] bg-[#53d824]" : "border-[rgba(240,240,240,0.3)] bg-transparent"
+            }`}
+          >
+            {subscribed && (
+              <svg className="absolute inset-0 size-full p-[2px] text-[#091804]" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+            <input
+              type="checkbox"
+              className="sr-only"
+              checked={subscribed}
+              onChange={(e) => setSubscribed(e.target.checked)}
+            />
+          </span>
+          <span className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-white not-italic`}>
+            Sign up for news &amp; updates
+          </span>
+        </label>
 
         {error ? (
           <p className="text-[13px] leading-[19.5px] font-normal text-[#ff9d9d]" role="alert">

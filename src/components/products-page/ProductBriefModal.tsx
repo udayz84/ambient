@@ -189,6 +189,7 @@ function FormStep({
 }) {
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [subscribed, setSubscribed] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const determinedFormKey = formKey || (pdfName?.toLowerCase().includes("whitepaper") ? "whitepaper" : "product-brief");
 
@@ -238,6 +239,7 @@ function FormStep({
         documentName: pdfName || (pdfUrl ? pdfUrl.split("/").pop() : undefined),
         formTitle: config?.title || title || undefined,
         sourcePage: typeof window !== "undefined" ? window.location.pathname : undefined,
+        consent: subscribed,
       }),
     })
       .then(async (res) => {
@@ -309,6 +311,29 @@ function FormStep({
             </p>
           )}
         </div>
+
+        <label className="flex cursor-pointer items-center gap-[12px]">
+          <span
+            className={`relative flex size-[20px] shrink-0 items-center justify-center border-[0.5px] border-solid ${
+              subscribed ? "border-[#6ced3f] bg-[#6ced3f]" : "border-[#4a4a4a] bg-transparent"
+            }`}
+          >
+            {subscribed && (
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            )}
+            <input
+              type="checkbox"
+              className="absolute inset-0 cursor-pointer opacity-0"
+              checked={subscribed}
+              onChange={(e) => setSubscribed(e.target.checked)}
+            />
+          </span>
+          <span className="text-[12px] leading-[18px] text-white">
+            Sign up for news &amp; updates
+          </span>
+        </label>
 
         <div className="pt-[16px] pb-[8px] flex justify-center">
           <button

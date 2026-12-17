@@ -46,6 +46,8 @@ export async function POST(req: Request): Promise<Response> {
     ? body.helpAreas.map((a) => String(a).trim()).filter(Boolean).slice(0, 10)
     : [];
   const message = String(body.message ?? "").trim();
+  // Newsletter opt-in — Mailchimp marketing consent only (not stored in Strapi).
+  const subscribed = body.subscribed === true;
 
   if (!firstName || !lastName || !company) {
     return bad("First name, last name and company are required.");
@@ -98,12 +100,12 @@ export async function POST(req: Request): Promise<Response> {
 
     await sendSubmissionMail(mailPayload());
 
-    // Sync to Mailchimp (transactional — no marketing consent)
+    // Sync to Mailchimp — marketing consent follows the newsletter opt-in checkbox
     after(() => {
       addContactAndTag(
         { email, firstName, lastName, company },
         "partner-inquiry",
-        false,
+        subscribed,
       ).catch(() => { /* logged inside addContactAndTag */ });
     });
 
@@ -112,12 +114,12 @@ export async function POST(req: Request): Promise<Response> {
     console.log("[partner-inquiry] Strapi unreachable — logged submission:", JSON.stringify(data));
     await sendSubmissionMail(mailPayload());
 
-    // Sync to Mailchimp (transactional — no marketing consent)
+    // Sync to Mailchimp — marketing consent follows the newsletter opt-in checkbox
     after(() => {
       addContactAndTag(
         { email, firstName, lastName, company },
         "partner-inquiry",
-        false,
+        subscribed,
       ).catch(() => { /* logged inside addContactAndTag */ });
     });
 

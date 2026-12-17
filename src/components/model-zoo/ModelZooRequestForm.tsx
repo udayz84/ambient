@@ -54,6 +54,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
     email: "",
   });
   const [consent, setConsent] = useState(false);
+  const [subscribed, setSubscribed] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -90,7 +91,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
           popupId: config?.documentId,
           email: values.email.trim(),
           message: "",
-          subscribed: consent,
+          subscribed,
           fields: {
             "Full name": fullName,
             "First name": values.firstName.trim(),
@@ -220,6 +221,30 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
                 </p>
               )}
             </Field>
+
+            {/* Newsletter opt-in */}
+            <label className="flex w-full cursor-pointer items-center gap-[12px]">
+              <span
+                className={`relative size-[20px] shrink-0 border-[0.5px] border-solid ${
+                  subscribed ? "border-[#53d824] bg-[#53d824]" : "border-[#4a4a4a] bg-[#212121]"
+                }`}
+              >
+                {subscribed && (
+                  <svg className="absolute inset-0 size-full p-[2px] text-[#091804]" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+                <input
+                  type="checkbox"
+                  className="sr-only"
+                  checked={subscribed}
+                  onChange={(e) => setSubscribed(e.target.checked)}
+                />
+              </span>
+              <span className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-white not-italic`}>
+                Sign up for news &amp; updates
+              </span>
+            </label>
 
             {/* Consent + Submit — 5428:8638 */}
             <div className="flex w-full flex-col gap-[16px] min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between" data-node-id="5428:8638">

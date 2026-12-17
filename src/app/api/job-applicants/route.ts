@@ -45,6 +45,8 @@ export async function POST(req: Request): Promise<Response> {
   const coverLetter = String(incoming.get("coverLetter") ?? "").trim();
   const consentRaw = incoming.get("consent");
   const consent = consentRaw === "true" || consentRaw === "1";
+  const subscribedRaw = incoming.get("subscribed");
+  const subscribed = subscribedRaw === "true" || subscribedRaw === "1";
   const resume = incoming.get("resume");
 
   if (!fullName || !email || !phone) {
@@ -134,12 +136,13 @@ export async function POST(req: Request): Promise<Response> {
 
   await sendSubmissionMail(await mailPayload());
 
-  // Sync to Mailchimp (transactional — consent is for data processing, not marketing)
+  // Sync to Mailchimp — `consent` covers data processing; the separate
+  // newsletter opt-in (`subscribed`) controls marketing consent.
   after(() => {
     addContactAndTag(
       { email, firstName: fullName, phone },
       "job-application",
-      false,
+      subscribed,
     ).catch(() => { /* logged inside addContactAndTag */ });
   });
 
