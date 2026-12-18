@@ -20,7 +20,6 @@ import { MobileMenu } from "./MobileMenu";
 import { NavbarCta } from "./NavbarCta";
 import { ShopNavButton } from "./ShopNavButton";
 import { DropdownCta } from "./DropdownCta";
-import { DIGIKEY_PART_URL } from "./nav-items";
 import { Ces2027TimerNavbar } from "./Ces2027TimerNavbar";
 
 function ProductsMegaMenu({
@@ -358,12 +357,11 @@ export function Navbar({
     applicationPages
   );
   // Shop is rendered as a button in the top-right CTA cluster (next to
-  // "Get in touch"), not inside the centered nav. The header Shop CTA points
-  // at the specific orderable part on DigiKey, not the internal /shop page.
+  // "Get in touch"), not inside the centered nav.
   const shopItem = {
     ...(navItems.find((item) => item.label?.toLowerCase() === "shop") ??
       DEFAULT_SHOP_ITEM),
-    href: DIGIKEY_PART_URL,
+    href: "/shop",
   };
   const navLinks = navItems.filter(
     (item) => item.label?.toLowerCase() !== "shop"
