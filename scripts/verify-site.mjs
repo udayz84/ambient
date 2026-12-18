@@ -444,6 +444,86 @@ const SECTION_AUDIT_PAGES = [
     ],
   },
   {
+    path: "/CES-2027",
+    name: "CES 2027 Page",
+    sections: [
+      { name: "CES Hero & Demo Form", match: (h) => h.includes("ces2027_hero_cta_submit") || h.includes("CES 2027") },
+      { name: "Model Library", match: (h) => h.includes("Fall Detection") || h.includes("Air Gesture") },
+    ],
+  },
+  {
+    path: "/SOM",
+    name: "SOM Page",
+    sections: [
+      { name: "SOM Hero & Family", match: (h) => h.includes("SOM") || h.includes("GPX10") },
+    ],
+  },
+  {
+    path: "/developer",
+    name: "Developer Page",
+    sections: [
+      { name: "Developer Hero & Pipeline", match: (h) => h.includes("Developer") || h.includes("Nebula") || h.includes("SDK") },
+    ],
+  },
+  {
+    path: "/dvk",
+    name: "DVK Page",
+    sections: [
+      { name: "DVK Hero & Integrated Modules", match: (h) => h.includes("NuraSense") || h.includes("Cranium") || h.includes("DVK") },
+    ],
+  },
+  {
+    path: "/model-zoo",
+    name: "Model Zoo Page",
+    sections: [
+      { name: "Model Zoo Hero & Library", match: (h) => h.includes("Model Zoo") || h.includes("Fall Detection") },
+    ],
+  },
+  {
+    path: "/news-listing",
+    name: "News Listing Page",
+    sections: [
+      { name: "News Listing & Press Kit", match: (h) => h.includes("News") || h.includes("news") || h.includes("Press") },
+    ],
+  },
+  {
+    path: "/partners",
+    name: "Partners Page",
+    sections: [
+      { name: "Partners & Forms", match: (h) => h.includes("Partner") || h.includes("Ecosystem") },
+    ],
+  },
+  {
+    path: "/resources",
+    name: "Resources Page",
+    sections: [
+      { name: "Resources & Downloads", match: (h) => h.includes("Resources") || h.includes("Whitepaper") || h.includes("Datasheet") },
+    ],
+  },
+  {
+    path: "/shop",
+    name: "Shop Page",
+    sections: [
+      { name: "Shop Hero", match: (h) => h.includes("Get Ambient") || h.includes("Where to Buy") },
+      { name: "Order Online Cards", match: (h) => h.includes("Order online, straight from the source.") || h.includes("NuraSense EVK") },
+      { name: "Distributors", match: (h) => h.includes("distributors") || h.includes("Distributor") },
+    ],
+  },
+  {
+    path: "/privacy-policy",
+    name: "Privacy Policy Page",
+    sections: [
+      { name: "Privacy Policy Content", match: (h) => h.includes("Privacy") },
+    ],
+  },
+  {
+    path: "/terms-conditions",
+    name: "Terms & Conditions Page",
+    sections: [
+      { name: "Terms & Conditions Content", match: (h) => h.includes("Terms") },
+    ],
+  },
+  {
     path: "/sitemap.xml",
     name: "Sitemap XML",
     sections: [
@@ -459,6 +539,43 @@ const SECTION_AUDIT_PAGES = [
     ],
   },
 ];
+
+// Verify route completeness: every static src/app/**/page.tsx is audited and no expected page is missing.
+const ROUTE_APP_DIR = path.join(ROOT_DIR, "src", "app");
+const SPECIAL_ENDPOINTS = new Set(["/sitemap.xml", "/robots.txt"]);
+const discoveredStaticRoutes = new Set();
+
+function scanAppRoutes(dir, rel = "") {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (entry.name === "api" || entry.name.startsWith("_")) continue;
+      if (entry.name.startsWith("[") && entry.name.endsWith("]")) continue;
+      scanAppRoutes(path.join(dir, entry.name), `${rel}/${entry.name}`);
+    } else if (entry.name === "page.tsx") {
+      discoveredStaticRoutes.add(rel || "/");
+    }
+  }
+}
+
+if (fs.existsSync(ROUTE_APP_DIR)) {
+  scanAppRoutes(ROUTE_APP_DIR);
+  const auditedPaths = new Set(SECTION_AUDIT_PAGES.map((p) => p.path));
+  for (const route of discoveredStaticRoutes) {
+    if (!auditedPaths.has(route)) {
+      console.error(`❌ [ROUTE UNCOVERED] Static route "${route}" exists in src/app but is missing from SECTION_AUDIT_PAGES in scripts/verify-site.mjs!`);
+      errorCount++;
+    }
+  }
+  for (const page of SECTION_AUDIT_PAGES) {
+    if (!SPECIAL_ENDPOINTS.has(page.path) && !discoveredStaticRoutes.has(page.path)) {
+      console.error(`❌ [PAGE DELETED/MISSING] Audited route "${page.path}" has no page.tsx in src/app!`);
+      errorCount++;
+    }
+  }
+  if (discoveredStaticRoutes.size > 0) {
+    console.log(`✓ Route inventory check: ${discoveredStaticRoutes.size} static page routes in src/app/ accounted for.`);
+  }
+}
 
 let targetServer = await findActiveServer();
 let spawnedServer = null;
@@ -501,6 +618,12 @@ if (targetServer) {
 
     if (!res || res.status !== 200) {
       console.error(`❌ [PAGE FAILED] ${page.path}: Returned HTTP ${res ? res.status : "NO RESPONSE"}`);
+      errorCount++;
+      continue;
+    }
+
+    if (!SPECIAL_ENDPOINTS.has(page.path) && (res.body.includes("NEXT_NOT_FOUND") || res.body.includes("Application error: a client-side exception"))) {
+      console.error(`❌ [PAGE ERROR] ${page.path}: Rendered Next.js error / not-found boundary!`);
       errorCount++;
       continue;
     }
