@@ -548,7 +548,23 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
             buttons,
           };
         })
-      : CARDS;
+      : scopeCards(
+          CARDS.map((c, i) => ({
+            ...c,
+            // Render the fallback cards in the same photo-frame style as the
+            // CMS-driven cards (Pointer 23 — consistent images everywhere).
+            visual:
+              i === 0 ? (
+                <VisualWearable img={c.mobileImg} key={`fw-${i}`} />
+              ) : i === 1 ? (
+                <VisualMedical img={c.mobileImg} key={`fw-${i}`} />
+              ) : i === 2 ? (
+                <VisualAr img={c.mobileImg} key={`fw-${i}`} />
+              ) : (
+                <VisualWearable img={c.mobileImg} key={`fw-${i}`} />
+              ),
+          }))
+        );
   const scopedCards = scopeCards(cards);
 
   return (

@@ -46,6 +46,8 @@ export function ProductBriefModal({
   preview?: string;
   /** Render First Name* + Last Name* inputs above the email field. */
   showNameFields?: boolean;
+  /** Hide the newsletter opt-in checkbox (single-email-field variant). */
+  showNewsletterCheckbox?: boolean;
   /** Per-instance confirmation copy override (falls back to config, then defaults). */
   successCopy?: { title: string; body: string; footer?: string };
   emailInputId?: string;
@@ -180,6 +182,7 @@ function FormStep({
   ctaLabel,
   preview,
   showNameFields,
+  showNewsletterCheckbox = true,
   emailInputId,
   submitButtonId,
 }: {
@@ -193,6 +196,7 @@ function FormStep({
   ctaLabel?: string;
   preview?: string;
   showNameFields?: boolean;
+  showNewsletterCheckbox?: boolean;
   emailInputId?: string;
   submitButtonId?: string;
 }) {
@@ -353,6 +357,7 @@ function FormStep({
           )}
         </div>
 
+        {showNewsletterCheckbox ? (
         <label className="flex cursor-pointer items-center gap-[12px]">
           <span
             className={`relative flex size-[20px] shrink-0 items-center justify-center border-[0.5px] border-solid ${
@@ -375,6 +380,7 @@ function FormStep({
             Sign Up for Newsletter and latest updates
           </span>
         </label>
+        ) : null}
 
         <div className="pt-[16px] pb-[8px] flex justify-center">
           <button

@@ -778,4 +778,201 @@ list to fix precisely):**
 match the client's request: label **"Upload CV*"**, placeholder
 "Upload CV here" (the stored Strapi field is still `resume` — no backend
 change).
+---
+
+## Pointer 18 — Product page: gate the datasheet download (email before PDF)
+
+**Date:** 22 Dec 2026
+**Status:** ✅ Fixed — code done, awaiting manual verification
+
+**Issue (as reported):**
+- "Download Product Datasheet" on the product page downloads the PDF directly
+  with no lead capture. This needs to be gated (email first, like the other
+  download forms).
+
+**Fix — what was used and how:**
+1. `src/components/products-page/ProductsHero.tsx`
+   - The hero's secondary CTA ("Download Product Brief" / "Download Product
+     Datasheet" — desktop and mobile variants) no longer links straight to the
+     PDF. Clicking it opens the **ProductBriefModal** email gate (same gated
+     flow as Resources/Model Zoo: Business Email* → submit → PDF opens +
+     confirmation).
+   - Click routing happens in the parent (`onCtaClick` routes by button label:
+     primary → eval-kit drawer, secondary → datasheet gate).
+   - Also removed the CMS `evalkit_form` override on the hero's eval-kit
+     drawer so the spec copy renders (the CMS seo/drawer entries had been
+     overriding client-specified copy).
+   - Old "UNGATED" policy comment replaced with the new policy.
+2. `src/components/products-page/ProductsMeasured.tsx`
+   - "Download the Full Datasheet" CTA (`datasheet-cta`) is now gated the same
+     way: click opens the email gate; the PDF (`/GPX10-Pro-Datasheet.pdf`)
+     opens after submit. Title mirrors the CTA label.
+
+**Notes for manual verification:**
+- /products → hero secondary button → email gate appears → submit → PDF opens
+  in a new tab + confirmation. Same flow on "Download the Full Datasheet"
+  (specifications section).
+- Eval-kit drawer on the hero still opens as before (primary CTA).
+
+**Amendment (same day):** the mobile layout's datasheet CTA (a separate
+render tree in the same file) was also wired to the gate — both breakpoints
+now open the email gate instead of downloading the PDF directly.
+
+**Amendment 2 (same day, after tester feedback):** the **Architecture
+section's** "Download GPX10 Pro Datasheet" button (desktop + mobile — this is
+the button in the screenshot: the pipeline diagram with "Two power domains" /
+"Integrated sensing" cards) lives in a THIRD component
+(`ProductsArchitecture.tsx`) and was still a direct download. Both its CTAs
+are now wired to the same email gate (modal rendered once, handler passed to
+the mobile child component).
+
+**Amendment 3 (same day, tester feedback: "only asks for one field"):** the
+gate was opening the email-only modal. All three datasheet gates now pass
+`showNameFields` — the gate renders the **full form**: First Name* · Last
+Name* · Business Email* + the "Sign Up for Newsletter and latest updates"
+checkbox (pre-checked), matching the other download forms. Lead payload now
+includes first/last name + marketing consent.
+
+**Amendment 4 (tester: "make it the right-side drawer with full fields"):**
+briefly swapped the gates to the right-side slide-in drawer — **reverted the
+same day (tester: "keep a single email field like the first time")**. Final
+state: all three datasheet gates use the centered **single-email-field**
+modal (`ProductBriefModal`, no newsletter checkbox — the lead is still
+tagged `product-datasheet` via the form key), PDF opens on submit.
+
+**Files changed:**
+- `src/components/products-page/ProductsHero.tsx`
+- `src/components/products-page/ProductsMeasured.tsx`
+- `src/components/products-page/ProductsArchitecture.tsx` (amendment 2)
+
+---
+
+## Pointer 19 — /products "Request the SDK": wrong success message
+
+**Date:** 22 Dec 2026
+**Status:** ✅ Fixed — code done, awaiting manual verification
+
+**Issue (as reported):**
+- "Request the SDK" (ModelForge section): the success message is wrong (the
+  drawer was pulling its copy from the CMS `sdk_form` entry, which doesn't
+  match the approved SDK messaging).
+
+**Fix — what was used and how:**
+- `src/components/products-page/ProductsModelForge.tsx`
+  - Removed the CMS `sdk_form` config override from the SDK drawer — it now
+    uses the SDK defaults (matching /developer exactly):
+    auto-download of `Model_Forge_1.0.0.zip` (1.55 GB) on submit +
+    "Your download is ready!" / "Your download has started. ModelForge SDK
+    (1.55 GB) is downloading to your device." / file meta line /
+    "Happy building!"
+- Same-class cleanup: `ProductsUseCases.tsx` no longer passes the CMS
+  `usecase_form` override for its drawer either — the "Discuss Your Use Case"
+  drawer now uses the approved code copy (tailored confirmation + textarea),
+  matching what the client approved in the spec.
+
+**Notes for manual verification:**
+- /products → ModelForge → "Request the SDK" → submit → download starts +
+  SDK confirmation (message now matches /developer).
+- "Discuss Your Use Case" drawer → textarea present → submit → tailored
+  confirmation.
+
+**Files changed:**
+- `src/components/products-page/ProductsModelForge.tsx`
+- `src/components/products-page/ProductsUseCases.tsx`
+---
+
+## Pointer 20 — SOM drawers: confirmation CTA should read "Back to SOM page" (not "Back to Homepage")
+
+**Date:** 22 Dec 2026
+**Status:** ✅ Fixed — code done, awaiting manual verification
+
+**Issue (as reported):**
+- On the SOM drawers the confirmation's last CTA reads "Back to Homepage"
+  even though the visitor is on the /SOM page.
+- Applies to: "Notify Me When Available" (SOM BLE/LTE family cards),
+  "Register SOM Interest" (Ready to Deploy / Deploy Path) and
+  "Request Sparsh Module".
+
+**Fix — what was used and how:**
+- `src/components/hero/UpcomingProductsModal.tsx`
+  - The confirmation close button label now resolves per context: for all four
+    SOM contexts (`som`, `som-ble`, `som-lte`, `som-waitlist`) it reads
+    **"Back to SOM page"**; every other drawer keeps "Back to Homepage".
+  - Behavior is unchanged and already correct: closing the drawer returns the
+    visitor to the /SOM page they were on (the drawer overlays it) — the label
+    simply matches the destination now.
+  - Per-context `closeLabel` overrides (e.g. Products hero "Back to Products",
+    Wins "Back to Page") still take precedence where pages pass them.
+
+**Notes for manual verification:**
+- /SOM → any of the three SOM drawers → submit → confirmation button reads
+  "Back to SOM page" → click → drawer closes, back on /SOM.
+
+**Files changed:**
+- `src/components/hero/UpcomingProductsModal.tsx`
+---
+
+## Pointer 21 — EVK drawers: confirmation CTA should read "Back to EVK page" (not "Back to Homepage")
+
+**Date:** 22 Dec 2026
+**Status:** ✅ Fixed — code done, awaiting manual verification
+
+**Issue (as reported):**
+- On the EVK page, the eval-kit drawers ("Request Evaluation Kit" hero CTA and
+  "Request an Eval Kit") end with "Back to Homepage" even though the visitor
+  is on the EVK page.
+- (Success message itself is correct — label-only change.)
+
+**Fix — what was used and how:**
+- `src/components/dvk/DvkHero.tsx` + `src/components/dvk/Dvk.tsx`
+  - Both eval-kit drawer instances on the EVK/DVK page now pass
+    **`closeLabel="Back to EVK page"`** — the drawer's existing per-page
+    close-label override (the same mechanism Products uses for
+    "Back to Products" and Wins uses for "Back to Page").
+  - Scoped to the EVK page only — eval-kit drawers on /products, /developer,
+    /model-zoo keep their existing labels.
+  - Behavior unchanged: the button closes the drawer, returning the visitor to
+    the EVK page underneath.
+
+**Notes for manual verification:**
+- /evk (or /dvk) → "Request Evaluation Kit" → submit → confirmation button
+  reads "Back to EVK page" → click → drawer closes, back on the EVK page.
+- Desktop + mobile hero instances both covered.
+
+**Files changed:**
+- `src/components/dvk/DvkHero.tsx`
+- `src/components/dvk/Dvk.tsx`
+---
+
+## Pointer 22 — Model Zoo drawers: confirmation CTA should read "Back to Model Zoo page" (not "Back to Homepage")
+
+**Date:** 22 Dec 2026
+**Status:** ✅ Fixed — code done, awaiting manual verification
+
+**Issue (as reported):**
+- On the Model Zoo page, the eval-kit and SDK drawers end with
+  "Back to Homepage" even though the visitor is on the Model Zoo page.
+- (Success messages are correct — label-only change.)
+
+**Fix — what was used and how:**
+- `src/components/model-zoo/ModelZooAppForge.tsx` ("Request an Eval Kit" /
+  App Forge) and `src/components/model-zoo/ModelZooSteps.tsx`
+  ("Request the SDK" / steps section)
+  - Both drawer instances on the Model Zoo page now pass
+    **`closeLabel="Back to Model Zoo page"`** — the drawer's existing
+    per-page close-label override (same mechanism as "Back to EVK page",
+    "Back to Products", "Back to Page").
+  - Scoped to the Model Zoo page only — identical drawers on other pages keep
+    their labels.
+  - Behavior unchanged: the button closes the drawer, returning the visitor to
+    the Model Zoo page underneath.
+
+**Notes for manual verification:**
+- /AI-Model-zoo → "Request an Eval Kit" (Application Forge) and
+  "Request the SDK" (steps section) → submit → confirmation button reads
+  "Back to Model Zoo page" → click → drawer closes, back on the page.
+
+**Files changed:**
+- `src/components/model-zoo/ModelZooAppForge.tsx`
+- `src/components/model-zoo/ModelZooSteps.tsx`
 

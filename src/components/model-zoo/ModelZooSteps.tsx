@@ -295,6 +295,7 @@ export function ModelZooSteps({ formConfig }: { formConfig?: PopupConfig }) {
         onClose={() => setIsModalOpen(false)}
         formContext="sdk"
         config={formConfig}
+        closeLabel="Back to Model Zoo page"
       />
     </section>
   );

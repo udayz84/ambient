@@ -25,6 +25,7 @@ type Step = "form" | "confirmation";
 // CHIP_OPTIONS removed as per request for free text input
 
 export type UpcomingModalFormContext =
+  | "datasheet"
   | "upcoming"
   | "usecase"
   | "evalkit"
@@ -367,6 +368,7 @@ function FormStep({
     try {
       // Map formContext to Mailchimp form key
       const formKeyMap: Record<string, string> = {
+        datasheet: "product-datasheet",
         upcoming: "upcoming-products",
         usecase: "upcoming-usecase",
         evalkit: "upcoming-evalkit",
@@ -799,6 +801,8 @@ function ConfirmationStep({
                 ? "Your download has started. ModelForge SDK (1.55 GB) is downloading to your device."
                 : formContext === "docs"
                 ? "Your developer documentation (ZIP) is downloading to your device."
+                : formContext === "datasheet"
+                ? "Your datasheet is opening in a new tab."
                 : "Your case study PDF is opening in a new tab.")
             : resolvedVariant
             ? `We’ve received your interest in ${resolvedVariant}. Our team will keep you updated on availability and news.`
@@ -881,7 +885,7 @@ function ConfirmationStep({
         >
           <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
           <span aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]" />
-          <span className="relative z-10">{closeLabel ?? "Back to Homepage"}</span>
+          <span className="relative z-10">{closeLabel ?? (formContext === "som" || formContext === "som-ble" || formContext === "som-lte" || formContext === "som-waitlist" ? "Back to SOM page" : "Back to Homepage")}</span>
           <Corners leftSrc="/hero/corner-tag-1.svg" rightSrc="/hero/corner-tag-2.svg" className="z-20" />
         </button>
       </div>

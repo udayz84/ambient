@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useState } from "react";
+import { ProductBriefModal } from "./ProductBriefModal";
 import { mediaUrl } from "@/lib/strapi";
 import { useFitText } from "../shared/FitText";
 import { dmMono, gilroyMedium, interRegular } from "../hero/fonts";
@@ -53,8 +54,9 @@ function splitLines(value: string): string[] {
  */
 export function ProductsArchitecture({ data }: { data?: any }) {
   const [hoveredIndex, setHoveredIndex] = useState(-1);
-  // Download policy (client requirement): the datasheet is an UNGATED direct
-  // PDF link — no lead-capture gate.
+  const [datasheetGateOpen, setDatasheetGateOpen] = useState(false);
+  // Download policy (updated 22 Dec 2026): the datasheet download is GATED
+  // behind the email form per client request.
   const label = data?.label || FALLBACK_LABEL;
   const heading = data?.heading || FALLBACK_HEADING;
   const headingLines = splitLines(heading);
@@ -89,6 +91,7 @@ export function ProductsArchitecture({ data }: { data?: any }) {
             stats={stats}
             hoveredIndex={hoveredIndex}
             onHover={setHoveredIndex}
+            onDatasheetClick={() => setDatasheetGateOpen(true)}
           />
         </TabletScaleCanvas>
       </section>
@@ -101,6 +104,16 @@ export function ProductsArchitecture({ data }: { data?: any }) {
         image={image}
         caption={caption}
         stats={stats}
+        onDatasheetClick={() => setDatasheetGateOpen(true)}
+      />
+
+      <ProductBriefModal
+        isOpen={datasheetGateOpen}
+        onClose={() => setDatasheetGateOpen(false)}
+        title="Download GPX10 Pro Datasheet"
+        showNewsletterCheckbox={false}
+        pdfUrl="/GPX10-Pro-Datasheet.pdf"
+        pdfName="GPX10-Pro-Datasheet.pdf"
       />
     </>
   );
@@ -300,6 +313,7 @@ function ProductsArchitectureDesktop({
   stats,
   hoveredIndex,
   onHover,
+  onDatasheetClick,
 }: {
   label: string;
   headingLines: string[];
@@ -309,6 +323,7 @@ function ProductsArchitectureDesktop({
   stats: any[];
   hoveredIndex: number;
   onHover: (i: number) => void;
+  onDatasheetClick: () => void;
 }) {
   const fitRef = useFitText<HTMLHeadingElement>({});
   return (
@@ -400,6 +415,10 @@ function ProductsArchitectureDesktop({
       <div className="mt-[32px] flex justify-center w-full">
         <a
           href="/GPX10-Pro-Datasheet.pdf"
+          onClick={(e) => {
+            e.preventDefault();
+            onDatasheetClick();
+          }}
           target="_blank"
           rel="noopener noreferrer"
           id="product_page_architecture_cta_download_datasheet"
@@ -506,6 +525,7 @@ function ProductsArchitectureMobile({
   subtitle,
   image,
   stats,
+  onDatasheetClick,
 }: {
   label: string;
   headingLines: string[];
@@ -513,6 +533,7 @@ function ProductsArchitectureMobile({
   image: string | null;
   caption: string;
   stats: any[];
+  onDatasheetClick: () => void;
 }) {
   const fitRef = useFitText<HTMLHeadingElement>({});
   return (
@@ -623,6 +644,10 @@ function ProductsArchitectureMobile({
           <div className="mt-[20px] flex justify-center w-full">
             <a
               href="/GPX10-Pro-Datasheet.pdf"
+              onClick={(e) => {
+                e.preventDefault();
+                onDatasheetClick();
+              }}
               target="_blank"
               rel="noopener noreferrer"
               id="product_page_architecture_cta_download_datasheet_mobile"

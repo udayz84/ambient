@@ -298,6 +298,7 @@ function DvkHeroMobile({ data, formConfig }: { data?: any; formConfig?: any }) {
         onClose={() => setIsModalOpen(false)}
         formContext="evalkit"
         config={formConfig}
+        closeLabel="Back to EVK page"
       />
     </section>
   );

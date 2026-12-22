@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { mediaUrl } from "@/lib/strapi";
+import { ProductBriefModal } from "./ProductBriefModal";
 import { useFadeIn, getFadeInClass } from "../shared/useFadeIn";
 import { useFitText } from "../shared/FitText";
 import { AnimatedDotsBackground } from "../shared/AnimatedDotsBackground";
@@ -695,6 +696,7 @@ export function ProductsMeasured({
     !primary.href.includes("Product-Brief")
       ? primary.href
       : "/GPX10-Pro-Datasheet.pdf";
+  const [datasheetGateOpen, setDatasheetGateOpen] = useState(false);
   const secondary = {
     label: data?.secondary_button?.label ?? FALLBACK_SECONDARY.label,
     href: data?.secondary_button?.href ?? FALLBACK_SECONDARY.href,
@@ -819,6 +821,10 @@ export function ProductsMeasured({
             <PrimaryCta
               label={primary.label}
               href={datasheetHref}
+              onClick={(e) => {
+                e.preventDefault();
+                setDatasheetGateOpen(true);
+              }}
             />
             <SecondaryCta
               label={secondary.label}
@@ -894,6 +900,10 @@ export function ProductsMeasured({
             {/* Primary — 240×48 */}
             <a
               href={datasheetHref}
+              onClick={(e) => {
+                e.preventDefault();
+                setDatasheetGateOpen(true);
+              }}
               target="_blank"
               rel="noopener noreferrer"
               id="product_page_specifications_cta_download_datasheet"
@@ -928,6 +938,15 @@ export function ProductsMeasured({
             </a>
           </div>
         </div>
+
+      <ProductBriefModal
+        isOpen={datasheetGateOpen}
+        onClose={() => setDatasheetGateOpen(false)}
+        title={primary.label || "Download the Full Datasheet"}
+        showNewsletterCheckbox={false}
+        pdfUrl={datasheetHref}
+        pdfName={datasheetHref.split("/").pop()}
+      />
       </section>
     </>
   );

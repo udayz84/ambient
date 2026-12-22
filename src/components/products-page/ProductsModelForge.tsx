@@ -163,7 +163,6 @@ export function ProductsModelForge({ data, formConfig }: { data?: any; formConfi
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         formContext="sdk"
-        config={formConfig}
       />
     </>
   );

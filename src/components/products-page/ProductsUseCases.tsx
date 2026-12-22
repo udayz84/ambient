@@ -247,7 +247,6 @@ export function ProductsUseCases({
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         formContext="usecase"
-        config={formConfig}
       />
     </>
   );

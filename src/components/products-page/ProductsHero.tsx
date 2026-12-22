@@ -11,6 +11,7 @@ import { AnimatedDotsBackground } from "../shared/AnimatedDotsBackground";
 import { TagBadge } from "../hero/TagBadge";
 import { ProductsScrollIndicator } from "./ProductsScrollIndicator";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
+import { ProductBriefModal } from "./ProductBriefModal";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 import { useState } from "react";
 import {
@@ -51,8 +52,9 @@ export function ProductsHero({ data, evalkitForm }: { data?: any; evalkitForm?: 
   const chipsetImageMobile = mediaUrl(data?.chipset_image_mobile) || chipsetImage;
   const strapiTags = Array.isArray(data?.tags) ? data.tags : [];
   const [isModalOpen, setIsModalOpen] = useState(false);
-  // Download policy (client requirement): product brief / datasheet /
-  // whitepaper are UNGATED direct PDF links — no lead-capture gate.
+  const [datasheetGateOpen, setDatasheetGateOpen] = useState(false);
+  // Download policy (updated 22 Dec 2026): the product datasheet/brief is
+  // GATED behind the email form per client request; whitepaper stays a link.
 
   return (
     <>
@@ -81,9 +83,13 @@ export function ProductsHero({ data, evalkitForm }: { data?: any; evalkitForm?: 
               primary={primary}
               secondary={secondary}
               strapiTags={strapiTags}
-              onCtaClick={(e) => {
+              onCtaClick={(e, label) => {
                 e.preventDefault();
-                setIsModalOpen(true);
+                if (label === (secondary.label || "Download Product Brief")) {
+                  setDatasheetGateOpen(true);
+                } else {
+                  setIsModalOpen(true);
+                }
               }}
             />
           </div>
@@ -108,10 +114,23 @@ export function ProductsHero({ data, evalkitForm }: { data?: any; evalkitForm?: 
         secondary={secondary}
         chipsetImage={chipsetImageMobile}
         strapiTags={strapiTags}
-        onCtaClick={(e) => {
+        onCtaClick={(e, label) => {
           e.preventDefault();
-          setIsModalOpen(true);
+          if (label === (secondary.label || "Download Product Brief")) {
+            setDatasheetGateOpen(true);
+          } else {
+            setIsModalOpen(true);
+          }
         }}
+      />
+
+      <ProductBriefModal
+        isOpen={datasheetGateOpen}
+        onClose={() => setDatasheetGateOpen(false)}
+        title={secondary.label || "Download Product Datasheet"}
+        pdfUrl={secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf"}
+        pdfName={(secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf").split("/").pop()}
+        showNewsletterCheckbox={false}
       />
 
       <UpcomingProductsModal
@@ -277,8 +296,7 @@ function ProductsHeroDesktop({
         <PrimaryCta href={primary.href} label={primary.label} onClick={onCtaClick}>{primary.label}</PrimaryCta>
         <SecondaryCta
           href={secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf"}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={(e, label) => onCtaClick(e, label)}
           label={secondary.label}
         >
           {secondary.label}
@@ -524,8 +542,10 @@ function ProductsHeroMobile({
             </a>
             <a
               href={secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf"}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                onCtaClick(e, secondary.label);
+              }}
               id="product_page_hero_cta_download_product_brief"
               data-analytics-id="product_page_hero_cta_download_product_brief"
               className={`${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 cursor-pointer items-center justify-center overflow-clip border-[0.5px] border-solid border-[rgba(240,240,240,0.25)]`}

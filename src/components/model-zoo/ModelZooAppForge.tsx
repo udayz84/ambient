@@ -582,6 +582,7 @@ export function ModelZooAppForge({
         onClose={() => setModalContext(null)}
         formContext={modalContext ?? "evalkit"}
         config={formConfig}
+        closeLabel="Back to Model Zoo page"
       />
     </section>
   );
