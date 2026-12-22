@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useFadeIn, getFadeInClass } from "../shared/useFadeIn";
+import { normalizeContactAnchor } from "@/lib/links";
 import { useFitText, splitTitleIntoTwoLines } from "../shared/FitText";
 import { mediaUrl } from "@/lib/strapi";
 import { gilroyMedium, interRegular, gilroyExtraBold } from "../hero/fonts";
@@ -73,9 +74,11 @@ export function WearablesHero({
   const bg1 = mediaUrl(data?.background_image_1) || "";
   const bg2 = mediaUrl(data?.background_image_2) || "";
   const primaryLabel = data?.primary_button?.label || "";
-  const primaryHref = data?.primary_button?.href || "#";
+  // CMS hrefs pass through the anchor normalizer (fixes "/contact#calender"
+  // typos stored in Strapi — Pointer 14).
+  const primaryHref = normalizeContactAnchor(data?.primary_button?.href) || "#";
   const secondaryLabel = data?.secondary_button?.label || "";
-  const secondaryHref = data?.secondary_button?.href || "#";
+  const secondaryHref = normalizeContactAnchor(data?.secondary_button?.href) || "#";
   
   const { fadeRef: desktopRef, isVisible: desktopVisible } = useFadeIn();
   useFadeIn();

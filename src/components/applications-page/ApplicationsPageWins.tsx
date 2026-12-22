@@ -486,6 +486,17 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
 
   const rawCards = Array.isArray(data?.cards) ? data.cards : [];
   const verticalLabels = slug ? VERTICAL_CARD_LABELS[slug] : undefined;
+  // Per-vertical scoping applies to BOTH the CMS cards and the hardcoded
+  // fallback: a vertical page only shows the case studies mapped to it. If a
+  // filter would remove every card (labels don't match), keep the original
+  // set rather than rendering an empty section.
+  const scopeCards = (list: typeof CARDS | any[]) => {
+    if (!verticalLabels || verticalLabels.length === 0) return list;
+    const filtered = (list as any[]).filter((c) =>
+      verticalLabels.includes(c.label)
+    );
+    return filtered.length > 0 ? filtered : list;
+  };
   const cards =
     rawCards.length > 0
       ? rawCards.map((c: any, i: number) => {
@@ -537,9 +548,8 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
             buttons,
           };
         })
-      : verticalLabels
-        ? CARDS.filter((c) => verticalLabels.includes(c.label))
-        : CARDS;
+      : CARDS;
+  const scopedCards = scopeCards(cards);
 
   return (
     <section
@@ -600,7 +610,7 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
         </div>
 
         <div className="flex gap-[14px] mt-[80px] justify-center">
-          {cards.map((card: any) => (
+          {scopedCards.map((card: any) => (
             <div key={card.label} className="flex flex-col items-center gap-[24px]">
               <WinCard
                 label={card.label}
@@ -725,7 +735,7 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
         <div
           className="relative z-10 mt-[35px] md:mt-[48px] flex w-[calc(100%+38px)] md:w-full -mx-[19px] md:mx-0 snap-x snap-mandatory gap-[16px] md:gap-[24px] overflow-x-auto px-[19px] md:px-[24px] pb-[8px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {cards.map((card: any) => (
+          {scopedCards.map((card: any) => (
             <div key={card.label} className="flex w-[355px] md:w-[380px] max-w-[85vw] shrink-0 snap-center flex-col items-center gap-[20px]">
               <WinCardMobile
                 label={card.label}
