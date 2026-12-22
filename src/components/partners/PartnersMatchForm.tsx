@@ -246,7 +246,7 @@ export function PartnersMatchForm({
             />
           </span>
           <span className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-white not-italic`}>
-            Sign up for news &amp; updates
+            Sign Up for Newsletter and latest updates
           </span>
         </label>
 

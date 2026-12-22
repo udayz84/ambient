@@ -8,9 +8,11 @@ import { PRIMARY_CTA_INSET, PRIMARY_CTA_SHADOW } from "./model-zoo-data";
 import { popupField, type PopupConfig } from "@/lib/popup";
 import { validateBusinessEmail, WORK_EMAIL_HELP_TEXT } from "@/lib/business-email";
 
-const MODEL_FORGE_ZIP_URL =
+// Confirmed correct by the client (22 Dec 2026): the "Download Models Zoo"
+// panel delivers the Model Forge archive (1.55 GB) from blob storage.
+const MODEL_ZOO_ZIP_URL =
   "https://ambientwebasset.blob.core.windows.net/website-assets/Model_Forge_1.0.0.zip";
-const MODEL_FORGE_ZIP_NAME = "Model_Forge_1.0.0.zip";
+const MODEL_ZOO_ZIP_NAME = "Model_Forge_1.0.0.zip";
 
 /**
  * Figma 5428:8536 — "Model zoo form" (700×800 panel), opened by the
@@ -55,6 +57,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
   });
   const [consent, setConsent] = useState(false);
   const [subscribed, setSubscribed] = useState(true);
+  const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -106,17 +109,18 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
         throw new Error(body?.error || "Submission failed. Please try again.");
       }
 
-      // Trigger the 1.55 GB file download from blob storage upon submission
+      // Trigger the file download from blob storage upon submission, then show
+      // the confirmation screen (the panel no longer closes itself).
       const a = document.createElement("a");
-      a.href = MODEL_FORGE_ZIP_URL;
-      a.download = MODEL_FORGE_ZIP_NAME;
+      a.href = MODEL_ZOO_ZIP_URL;
+      a.download = MODEL_ZOO_ZIP_NAME;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       document.body.appendChild(a);
       a.click();
       a.remove();
 
-      onClose();
+      setSubmitted(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Submission failed. Please try again.");
     } finally {
@@ -166,6 +170,37 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
 
         {/* Form content — natural top alignment directly beneath divider */}
         <div className="relative z-10 flex flex-1 flex-col px-[20px] pt-[28px] pb-[36px] min-[560px]:px-[40px] min-[560px]:pt-[32px] min-[560px]:pb-[48px]">
+          {submitted ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-[24px] py-[56px] text-center">
+              <div className="flex size-[52px] items-center justify-center rounded-full border border-[#53d824] bg-[#53d824]/10 text-[#53d824]">
+                <svg className="size-[28px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h2 className={`${gilroyMedium.className} text-[30px] leading-[38px] font-medium text-white not-italic min-[560px]:text-[38px] min-[560px]:leading-[47px]`}>
+                Thank you!
+              </h2>
+              <p className={`${interRegular.className} max-w-[540px] text-[14px] leading-[21px] font-normal text-[#a4a4a4] not-italic`}>
+                Your Model Zoo download has started.
+              </p>
+              <p className={`${gilroySemiBold.className} text-[22px] leading-[28px] font-semibold text-white not-italic`}>
+                Happy building!
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close"
+                className={`relative mt-[8px] block h-[48px] w-[140px] shrink-0 cursor-pointer disabled:opacity-60 ${PRIMARY_CTA_SHADOW} ${gilroySemiBold.className}`}
+              >
+                <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
+                <span className="absolute inset-0 flex items-center justify-center text-[14px] leading-[normal] font-semibold text-white uppercase not-italic whitespace-nowrap">
+                  Close
+                </span>
+                <span aria-hidden className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`} />
+                <GreenCtaCorners disableDots />
+              </button>
+            </div>
+          ) : (
           <form
             onSubmit={handleSubmit}
             className="flex w-full max-w-[620px] flex-col gap-[20px] min-[560px]:gap-[24px]"
@@ -242,7 +277,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
                 />
               </span>
               <span className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-white not-italic`}>
-                Sign up for news &amp; updates
+                Sign Up for Newsletter and latest updates
               </span>
             </label>
 
@@ -297,6 +332,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
               </p>
             ) : null}
           </form>
+          )}
         </div>
       </div>
     </div>

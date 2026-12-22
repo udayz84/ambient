@@ -113,6 +113,7 @@ export function ResourcesFeaturedCard({
           title={title}
           preview={description}
           config={downloadForm}
+          showNameFields
         />
       )}
     </>

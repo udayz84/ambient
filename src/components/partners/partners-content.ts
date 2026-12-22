@@ -321,12 +321,17 @@ export function mapPartnersPage(raw: any | null): PartnersContent {
         },
         form: {
           title: or(becomeRaw.form_title, PARTNERS_BECOME.form.title),
-          name: or(becomeRaw.form_name_label, PARTNERS_BECOME.form.name),
-          company: or(becomeRaw.form_company_label, PARTNERS_BECOME.form.company),
-          website: or(becomeRaw.form_website_label, PARTNERS_BECOME.form.website),
-          email: "Business Email",
-          region: or(becomeRaw.form_region_label, PARTNERS_BECOME.form.region),
-          capabilities: or(becomeRaw.form_capabilities_label, PARTNERS_BECOME.form.capabilities),
+          // Field labels are the client-specified spec strings (with required
+          // asterisks) and intentionally ignore the legacy CMS label
+          // attributes (form_name_label still holds "Your name" etc.). CMS
+          // keeps control of title, experience, submit and confirmation copy.
+          firstName: PARTNERS_BECOME.form.firstName,
+          lastName: PARTNERS_BECOME.form.lastName,
+          company: PARTNERS_BECOME.form.company,
+          website: PARTNERS_BECOME.form.website,
+          email: PARTNERS_BECOME.form.email,
+          region: PARTNERS_BECOME.form.region,
+          capabilities: PARTNERS_BECOME.form.capabilities,
           experience: or(becomeRaw.form_experience_label, PARTNERS_BECOME.form.experience),
           submit: or(becomeRaw.form_submit_label, PARTNERS_BECOME.form.submit),
           confirmation: or(becomeRaw.form_confirmation, PARTNERS_BECOME.form.confirmation),

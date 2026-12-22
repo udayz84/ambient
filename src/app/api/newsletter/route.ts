@@ -1,7 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { addContactAndTag } from "@/lib/mailchimp";
 import { sendSubmissionMail, type MailField } from "@/lib/notify-mail";
-import { validateBusinessEmail } from "@/lib/business-email";
+import { validateBusinessEmail, isValidEmailFormat } from "@/lib/business-email";
 
 /**
  * src/app/api/newsletter/route.ts
@@ -131,7 +131,14 @@ export async function POST(req: Request): Promise<Response> {
         .map((t) => t.trim().toLowerCase())
     : undefined;
 
-  const emailValidation = validateBusinessEmail(email);
+  // CES 2027 demo bookings accept consumer email domains (client decision) —
+  // format-only validation for that key; every other key keeps the block.
+  const CONSUMER_EMAIL_FORM_KEYS = new Set(["electronica-evalkit"]);
+  const emailValidation = CONSUMER_EMAIL_FORM_KEYS.has(formKey)
+    ? isValidEmailFormat(email)
+      ? { valid: true, normalized: email }
+      : { valid: false, error: "Please enter a valid email address." }
+    : validateBusinessEmail(email);
   if (!emailValidation.valid) {
     return bad(emailValidation.error!);
   }

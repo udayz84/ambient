@@ -302,6 +302,7 @@ function ResourcesFeaturedMobile({ data, downloadForm }: { data?: any; downloadF
           title={activeModalCard.title}
           preview={activeModalCard.description}
           config={downloadForm}
+          showNameFields
         />
       )}
     </section>

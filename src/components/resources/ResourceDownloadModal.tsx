@@ -11,6 +11,7 @@ export function ResourceDownloadModal({
   title,
   ctaLabel,
   preview,
+  showNameFields,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -21,6 +22,8 @@ export function ResourceDownloadModal({
   ctaLabel?: string;
   /** Optional ungated teaser text shown above the form (e.g. case-study excerpt). */
   preview?: string;
+  /** Render First Name* + Last Name* inputs above the email field. */
+  showNameFields?: boolean;
 }) {
   return (
     <ProductBriefModal
@@ -33,6 +36,7 @@ export function ResourceDownloadModal({
       formKey="resource-download"
       ctaLabel={ctaLabel}
       preview={preview}
+      showNameFields={showNameFields}
     />
   );
 }

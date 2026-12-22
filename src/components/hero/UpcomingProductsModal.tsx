@@ -252,6 +252,7 @@ function FormStep({
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [useCaseDetails, setUseCaseDetails] = useState("");
   const [emailError, setEmailError] = useState("");
   const [subscribed, setSubscribed] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -336,7 +337,10 @@ function FormStep({
     productVariant?.includes("LTE") || formContext === "som-lte" ? "LTE" : "BLE";
   const [somVariant, setSomVariant] = useState<"BLE" | "LTE">(initialSomVariant);
 
-  const resolvedVariant = isSom
+  // Only the BLE/LTE family-card drawers carry a module variant; the plain
+  // "som" and "som-waitlist" drawers are generic (no chip, no variant payload).
+  const isSomVariant = isSomBle || isSomLte;
+  const resolvedVariant = isSomVariant
     ? (somVariant === "LTE" ? "SOM (LTE)" : "SOM (BLE)")
     : productVariant;
 
@@ -370,12 +374,8 @@ function FormStep({
         "hardware-design": "upcoming-hardware-design",
       };
       let formKey = formKeyMap[formContext] || "upcoming-products";
-      if (isSom) {
-        if (formContext === "som-waitlist") {
-          formKey = somVariant === "LTE" ? "upcoming-som-waitlist-lte" : "upcoming-som-waitlist-ble";
-        } else {
-          formKey = somVariant === "LTE" ? "upcoming-som-lte" : "upcoming-som-ble";
-        }
+      if (isSomVariant) {
+        formKey = somVariant === "LTE" ? "upcoming-som-lte" : "upcoming-som-ble";
       }
 
       const res = await fetch("/api/newsletter", {
@@ -388,12 +388,13 @@ function FormStep({
           firstName: firstName || undefined,
           lastName: lastName || undefined,
           product: resolvedVariant,
-          variant: isSom ? somVariant : undefined,
+          variant: isSomVariant ? somVariant : undefined,
           documentName: pdfName || undefined,
           formTitle: config?.title || title || undefined,
           sourcePage: pathname || undefined,
           popupId: config?.documentId,
           consent: subscribed,
+          details: useCaseDetails.trim() || undefined,
           tags: tags?.length ? tags : undefined,
         }),
       });
@@ -564,6 +565,17 @@ function FormStep({
           )}
         </Field>
 
+        {formContext === "usecase" ? (
+          <Field label="Tell us about your use case" className="w-full">
+            <textarea
+              className="h-[90px] w-full resize-none border-[0.5px] border-solid border-[#4a4a4a] bg-transparent px-[12px] py-[12px] text-[14px] leading-[21px] text-white outline-none placeholder:text-[#4a4a4a] focus:border-[rgba(255,255,255,0.5)]"
+              placeholder="Describe your use case"
+              value={useCaseDetails}
+              onChange={(e) => setUseCaseDetails(e.target.value)}
+            />
+          </Field>
+        ) : null}
+
         <label className="flex cursor-pointer items-center gap-[12px]">
           <span
             className={`relative flex size-[20px] shrink-0 items-center justify-center border-[0.5px] border-solid ${
@@ -583,7 +595,7 @@ function FormStep({
             />
           </span>
           <span className="text-[12px] leading-[18px] text-white">
-            Sign up for news &amp; updates
+            Sign Up for Newsletter and latest updates
           </span>
         </label>
 
@@ -697,8 +709,14 @@ function ConfirmationStep({
           {config?.success_title ?? (
             formContext === "sdk"
               ? "Your download is ready!"
+              : formContext === "docs"
+              ? "Thank you!"
+              : formContext === "case-study"
+              ? "Thank you!"
               : formContext === "evalkit" || formContext === "usecase" || formContext === "hardware-design"
-              ? "Thank You for Showing your interest!"
+              ? "Thank you for your interest!"
+              : formContext === "som-waitlist"
+              ? "Thank you for joining the waitlist!"
               : "Thank you for signing up!"
           )}
         </h2>
@@ -709,16 +727,24 @@ function ConfirmationStep({
             : downloadStarted
             ? (formContext === "sdk"
                 ? "Your download has started. ModelForge SDK (1.55 GB) is downloading to your device."
+                : formContext === "docs"
+                ? "Your developer documentation (ZIP) is downloading to your device."
                 : "Your case study PDF is opening in a new tab.")
             : resolvedVariant
             ? `We’ve received your interest in ${resolvedVariant}. Our team will keep you updated on availability and news.`
-            : formContext === "evalkit" || formContext === "usecase"
-            ? "Someone from our team will connect with you shortly and help you with your Use case."
+            : formContext === "usecase"
+            ? "Someone from our team will connect with you shortly to discuss your use case."
+            : formContext === "evalkit" || formContext === "hardware-design"
+            ? "Someone from our team will connect with you shortly to help with your evaluation kit and use case."
+            : formContext === "som"
+            ? "We’ve received your interest in our System on Module (SOM). Our team will keep you updated on availability and news."
+            : formContext === "som-waitlist"
+            ? "You’re on the SOM waitlist. Our team will keep you updated on availability and news."
             : "We’ve received your interest. Our team will keep you updated on the latest news and availability for our upcoming products.")}
         </p>
 
         <p className={`${gilroyMedium.className} w-full md:w-[540px] text-center text-[22px] leading-[28px] font-medium text-white not-italic`}>
-          {downloadOptions?.length ? "Happy building!" : downloadStarted ? (formContext === "sdk" ? "Happy building!" : "Enjoy the read!") : "Stay tuned!"}
+          {downloadOptions?.length ? "Happy building!" : downloadStarted ? ((formContext === "sdk" || formContext === "docs") ? "Happy building!" : "Enjoy the read!") : "Stay tuned!"}
         </p>
 
         {downloadOptions?.length ? (

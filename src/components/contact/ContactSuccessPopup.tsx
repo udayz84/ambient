@@ -60,11 +60,15 @@ export function ContactSuccessPopup({
   open,
   dateLabel,
   calendlyUrl,
+  variant = "booking",
   onClose,
 }: {
   open: boolean;
-  dateLabel: string;
+  /** Only used by the "booking" variant (meeting date label). */
+  dateLabel?: string;
   calendlyUrl?: string;
+  /** "booking" = meeting-date copy; "message" = contact-form received copy. */
+  variant?: "booking" | "message";
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -146,7 +150,9 @@ export function ContactSuccessPopup({
             className={`${interRegular.className} relative h-[36px] w-[540px] shrink-0 text-center text-[16px] leading-[24px] font-normal text-[#a4a4a4] not-italic [word-break:break-word] max-[767px]:h-auto max-[767px]:w-full max-[767px]:text-[15px] max-[767px]:leading-[22px]`}
             data-node-id="4751:4387"
           >
-            {`We’re looking forward to connecting with you on ${dateLabel}`}
+            {variant === "message"
+              ? "We've received your message. Someone from our team will get back to you shortly."
+              : `We’re looking forward to connecting with you on ${dateLabel}`}
           </p>
           {calendlyUrl ? (
             <a

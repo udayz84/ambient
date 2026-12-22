@@ -9,7 +9,33 @@ import { Corners } from "../shared/Corners";
 
 const PANEL_BG = "/form.png";
 const SUCCESS_IMG = "/careers/apply-success.webp";
-const INDIA_FLAG = "/careers/india-flag.png";
+
+/** Country calling codes for the phone field (India default). */
+const CALLING_CODES = [
+  { value: "+91", label: "+91 India" },
+  { value: "+1", label: "+1 USA / Canada" },
+  { value: "+44", label: "+44 United Kingdom" },
+  { value: "+61", label: "+61 Australia" },
+  { value: "+49", label: "+49 Germany" },
+  { value: "+33", label: "+33 France" },
+  { value: "+31", label: "+31 Netherlands" },
+  { value: "+971", label: "+971 UAE" },
+  { value: "+966", label: "+966 Saudi Arabia" },
+  { value: "+65", label: "+65 Singapore" },
+  { value: "+60", label: "+60 Malaysia" },
+  { value: "+62", label: "+62 Indonesia" },
+  { value: "+63", label: "+63 Philippines" },
+  { value: "+81", label: "+81 Japan" },
+  { value: "+86", label: "+86 China" },
+  { value: "+852", label: "+852 Hong Kong" },
+  { value: "+82", label: "+82 South Korea" },
+  { value: "+27", label: "+27 South Africa" },
+  { value: "+20", label: "+20 Egypt" },
+  { value: "+52", label: "+52 Mexico" },
+  { value: "+55", label: "+55 Brazil" },
+  { value: "+39", label: "+39 Italy" },
+  { value: "+34", label: "+34 Spain" },
+];
 
 const GREEN_CTA_SHADOW =
   "shadow-[0px_42px_107px_0px_rgba(69,196,24,0.2),0px_24.721px_32.257px_0px_rgba(83,216,36,0.15),0px_10.268px_13.398px_0px_rgba(83,216,36,0.15),0px_3.714px_4.846px_0px_rgba(83,216,36,0.1)]";
@@ -301,6 +327,7 @@ function FormStep({
 }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [callingCode, setCallingCode] = useState("+91");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState(jobTitle || "Senior Product Manager");
   const [otherRole, setOtherRole] = useState("");
@@ -322,7 +349,7 @@ function FormStep({
     const formData = new FormData();
     formData.append("fullName", fullName);
     formData.append("email", email);
-    formData.append("phone", phone);
+    formData.append("phone", `${callingCode}${phone}`);
     formData.append("role", role);
     formData.append("otherRole", otherRole);
     formData.append("coverLetter", coverLetter);
@@ -370,11 +397,11 @@ function FormStep({
 
         {/* Email + Phone */}
         <div className="flex flex-col md:flex-row gap-[18px]">
-          <Field label="Business Email*" className="min-w-0 flex-1">
+          <Field label="Email*" className="min-w-0 flex-1">
             <input
               type="email"
               className={FIELD_BOX}
-              placeholder="Enter Your Business Email"
+              placeholder="Enter Your Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -382,7 +409,7 @@ function FormStep({
           </Field>
           <Field label="Phone Number*" className="min-w-0 flex-1">
             <div className="flex h-[42px] w-full items-center gap-[6px] border-[0.5px] border-solid border-[#4a4a4a] bg-transparent px-[12px] focus-within:border-[rgba(255,255,255,0.5)]">
-              <div className="flex shrink-0 items-center gap-[2px]">
+              <div className="relative flex shrink-0 items-center gap-[2px]">
                 <img loading="lazy" decoding="async"
                   src="/careers/chevron-down.svg"
                   alt=""
@@ -391,15 +418,19 @@ function FormStep({
                   className="size-[24px] shrink-0"
                   aria-hidden
                 />
-                <img loading="lazy" decoding="async"
-                  src={INDIA_FLAG}
-                  alt=""
-                  width={23}
-                  height={16}
-                  className="h-[16px] w-[23px] shrink-0 object-cover"
-                  aria-hidden
-                />
-                <span className="text-[14px] leading-[21px] text-white">+91</span>
+                <select
+                  aria-label="Country calling code"
+                  className="absolute inset-0 cursor-pointer appearance-none bg-transparent opacity-0"
+                  value={callingCode}
+                  onChange={(e) => setCallingCode(e.target.value)}
+                >
+                  {CALLING_CODES.map((code) => (
+                    <option key={code.value} value={code.value} className="bg-[#121212] text-white">
+                      {code.label}
+                    </option>
+                  ))}
+                </select>
+                <span className="text-[14px] leading-[21px] text-white">{callingCode}</span>
               </div>
               <span className="h-[18px] w-px shrink-0 bg-[#4a4a4a]" aria-hidden />
               <input
@@ -511,7 +542,7 @@ function FormStep({
             />
           </span>
           <span className="text-[12px] leading-[18px] text-white">
-            Sign up for news &amp; updates
+            Sign Up for Newsletter and latest updates
           </span>
         </label>
 

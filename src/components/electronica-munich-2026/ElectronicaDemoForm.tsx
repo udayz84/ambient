@@ -364,7 +364,7 @@ export function ElectronicaDemoForm({
                 />
               </span>
               <span className="text-[12px] font-normal leading-[17px] text-[#e5f0e0] not-italic">
-                Sign up for news &amp; updates
+                Sign Up for Newsletter and latest updates
               </span>
             </label>
 

@@ -38,9 +38,11 @@ function getContactFieldId(label: string, index: number): string {
   const l = (label || "").toLowerCase();
   if (l.includes("first")) return "contact_page_message_form_field_first_name";
   if (l.includes("last")) return "contact_page_message_form_field_last_name";
+  // Email must be checked before "company" — "Company Email address" contains
+  // both words and must NOT inherit the Company Name field's id.
+  if (l.includes("email") || l.includes("corporate")) return "contact_page_message_form_field_corporate_email";
   if (l.includes("company")) return "contact_page_message_form_field_company_name";
   if (l.includes("title") || l.includes("job")) return "contact_page_message_form_field_job_title";
-  if (l.includes("email") || l.includes("corporate")) return "contact_page_message_form_field_corporate_email";
   if (l.includes("phone")) return "contact_page_message_form_field_phone_number";
   return CONTACT_INPUT_IDS[index] || `contact_page_message_form_field_${index}`;
 }
@@ -79,15 +81,17 @@ const formFields = [
   { left: 301, top: 172, nodeId: "2379:8558" },
   { left: 16, top: 274, nodeId: "2379:8559" },
   { left: 301, top: 274, nodeId: "2379:8560" },
+  { left: 16, top: 365, nodeId: "2379:8560-country" },
 ] as const;
 
 const DEFAULT_CONTACT_FIELDS = [
-  { label: "First Name", placeholder: "Enter Your First Name", inputType: "text" },
-  { label: "Last Name", placeholder: "Enter Your Last Name", inputType: "text" },
-  { label: "Company Name", placeholder: "Enter Your Company Name", inputType: "text" },
-  { label: "Company Email address", placeholder: "Enter Your Company Email address", inputType: "email" },
+  { label: "First Name", placeholder: "Enter Your First Name", inputType: "text", required: true },
+  { label: "Last Name", placeholder: "Enter Your Last Name", inputType: "text", required: true },
+  { label: "Company Name", placeholder: "Enter Your Company Name", inputType: "text", required: true },
+  { label: "Company Email address", placeholder: "Enter Your Company Email address", inputType: "email", required: true },
   { label: "Job Title", placeholder: "Enter Your Job Title", inputType: "text" },
   { label: "Phone number", placeholder: "Enter Your Phone number", inputType: "tel" },
+  { label: "Country", placeholder: "Enter Your Country", inputType: "text" },
 ];
 
 export function ContactForm({ data }: { data?: any }) {
@@ -144,6 +148,7 @@ export function ContactForm({ data }: { data?: any }) {
       label: defaultField.label,
       placeholder: defaultField.placeholder,
       inputType: defaultField.inputType,
+      required: Boolean(defaultField.required),
       nodeId: `${fallback.nodeId}-${index}`,
       analyticsId: getContactFieldId(defaultField.label, index),
     };
@@ -175,6 +180,18 @@ export function ContactForm({ data }: { data?: any }) {
   };
 
   const onSubmit = async () => {
+    // Required-field check (fields are not inside a <form>, so HTML required
+    // alone won't block the CTA click).
+    for (const field of mergedFields) {
+      if (field.required && !(values[field.label] ?? "").trim()) {
+        setError(`Please enter your ${field.label.replace(/[*\s]+$/, "")}.`);
+        return;
+      }
+    }
+    if (!message.trim()) {
+      setError("Please tell us how we can help you.");
+      return;
+    }
     const email = emailFieldValue();
     const emailValidation = validateBusinessEmail(email);
     if (!emailValidation.valid) {
@@ -306,10 +323,11 @@ export function ContactForm({ data }: { data?: any }) {
           label={textareaLabel}
           placeholder={textareaPlaceholder}
           left={16}
-          top={mergedFields.length <= 4 ? 284 : 360}
+          top={445}
           width={560}
-          height={mergedFields.length <= 4 ? 198 : 122}
+          height={80}
           multiline
+          required
           nodeId="2379:8561"
           analyticsId="contact_page_message_form_field_message"
           value={message}
@@ -317,7 +335,7 @@ export function ContactForm({ data }: { data?: any }) {
         />
 
         <label
-          className="absolute top-[506px] left-[16px] flex w-[558px] cursor-pointer items-center gap-[12px]"
+          className="absolute top-[540px] left-[16px] flex w-[558px] cursor-pointer items-center gap-[12px]"
           data-node-id="2379:8562"
           data-name="Check Box"
         >
@@ -362,7 +380,7 @@ export function ContactForm({ data }: { data?: any }) {
 
         <GreenCtaButton
           id="contact_page_message_form_button_send_message"
-          className="absolute top-[551px] left-[16px]"
+          className="absolute top-[578px] left-[16px]"
           width="558px"
           href={submitHref}
           onClick={submitted ? undefined : onSubmit}
@@ -374,7 +392,7 @@ export function ContactForm({ data }: { data?: any }) {
 
         {error ? (
           <p
-            className={`${interRegular.className} absolute top-[606px] left-[16px] w-[558px] text-[11px] leading-[15px] font-normal text-[#ff6b6b] not-italic`}
+            className={`${interRegular.className} absolute top-[612px] left-[16px] w-[558px] text-[11px] leading-[15px] font-normal text-[#ff6b6b] not-italic`}
             role="alert"
           >
             {error}
@@ -385,6 +403,7 @@ export function ContactForm({ data }: { data?: any }) {
       <ContactSuccessPopup
         open={showSuccess}
         dateLabel={successDate}
+        variant="message"
         onClose={() => setShowSuccess(false)}
       />
     </div>
@@ -514,6 +533,7 @@ function FormField({
   height = 65,
   multiline = false,
   inputType = "text",
+  required = false,
   nodeId,
   value = "",
   onChange,
@@ -527,6 +547,7 @@ function FormField({
   height?: number;
   multiline?: boolean;
   inputType?: string;
+  required?: boolean;
   nodeId: string;
   value?: string;
   onChange?: (value: string) => void;
@@ -551,6 +572,7 @@ function FormField({
         className={`${interLight.className} w-full shrink-0 text-[10px] leading-[15px] font-light text-white not-italic [word-break:break-word]`}
       >
         {label}
+        {required ? <span className="text-[#a8ed90]"> *</span> : null}
       </label>
       {multiline ? (
         <div className="flex min-h-0 flex-1 items-start border-[0.5px] border-solid border-[#4a4a4a] p-[12px]">

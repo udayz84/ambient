@@ -218,6 +218,12 @@ export function ModelZooBuildIt({ formConfig }: { formConfig?: PopupConfig }) {
         pdfUrl="/Technical-Documents-Ambient-Scientific.zip"
         pdfName="technical_document Ambient Scientific.zip"
         config={formConfig}
+        showNameFields
+        successCopy={{
+          title: "Thank you!",
+          body: "Your developer documentation (ZIP) is downloading to your device.",
+          footer: "Happy building!",
+        }}
       />
     </section>
   );

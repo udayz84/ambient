@@ -19,7 +19,8 @@ import {
 } from "./partners-shared";
 
 type ApplyState = {
-  name: string;
+  firstName: string;
+  lastName: string;
   company: string;
   website: string;
   email: string;
@@ -28,7 +29,8 @@ type ApplyState = {
 };
 
 const INITIAL_APPLY: ApplyState = {
-  name: "",
+  firstName: "",
+  lastName: "",
   company: "",
   website: "",
   email: "",
@@ -82,8 +84,9 @@ export function PartnersBecome({
     );
 
   const onSubmit = async () => {
-    if (!form.name.trim()) return setError("Please enter your name.");
+    if (!form.firstName.trim() || !form.lastName.trim()) return setError("Please enter your first and last name.");
     if (!form.company.trim()) return setError("Please enter your company.");
+    if (!form.website.trim()) return setError("Please enter your website.");
     const emailValidation = validateBusinessEmail(form.email);
     if (!emailValidation.valid) return setError(emailValidation.error!);
     if (!form.region) return setError("Please select your region.");
@@ -95,7 +98,8 @@ export function PartnersBecome({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: form.name.trim(),
+          firstName: form.firstName.trim(),
+          lastName: form.lastName.trim(),
           company: form.company.trim(),
           website: form.website.trim(),
           email: form.email.trim(),
@@ -150,15 +154,28 @@ export function PartnersBecome({
       <div className="flex flex-col gap-[24px] p-[24px] sm:p-[40px]">
         <div className="grid grid-cols-1 gap-[20px] min-[560px]:grid-cols-2">
           <div className="flex flex-col gap-[5px]">
-            <FieldLabel htmlFor="partners_page_ecosystem_application_form_field_name">{content.form.name}</FieldLabel>
+            <FieldLabel htmlFor="partners_page_ecosystem_application_form_field_first_name">{content.form.firstName}</FieldLabel>
             <div className={inputBox}>
               <input
-                id="partners_page_ecosystem_application_form_field_name"
-                data-analytics-id="partners_page_ecosystem_application_form_field_name"
+                id="partners_page_ecosystem_application_form_field_first_name"
+                data-analytics-id="partners_page_ecosystem_application_form_field_first_name"
                 className={inputCls}
-                value={form.name}
-                onChange={(e) => set("name")(e.target.value)}
-                autoComplete="name"
+                value={form.firstName}
+                onChange={(e) => set("firstName")(e.target.value)}
+                autoComplete="given-name"
+              />
+            </div>
+          </div>
+          <div className="flex flex-col gap-[5px]">
+            <FieldLabel htmlFor="partners_page_ecosystem_application_form_field_last_name">{content.form.lastName}</FieldLabel>
+            <div className={inputBox}>
+              <input
+                id="partners_page_ecosystem_application_form_field_last_name"
+                data-analytics-id="partners_page_ecosystem_application_form_field_last_name"
+                className={inputCls}
+                value={form.lastName}
+                onChange={(e) => set("lastName")(e.target.value)}
+                autoComplete="family-name"
               />
             </div>
           </div>
@@ -282,7 +299,7 @@ export function PartnersBecome({
             />
           </span>
           <span className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-white not-italic`}>
-            Sign up for news &amp; updates
+            Sign Up for Newsletter and latest updates
           </span>
         </label>
 

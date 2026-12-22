@@ -9,6 +9,7 @@ import { Corners } from "../shared/Corners";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { useFitText } from "../shared/FitText";
 import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
+import { ContactSuccessPopup } from "./ContactSuccessPopup";
 import { validateBusinessEmail, WORK_EMAIL_HELP_TEXT } from "@/lib/business-email";
 
 const GREEN_CTA_SHADOW =
@@ -797,20 +798,23 @@ function getContactFieldId(label: string, index: number): string {
   const l = (label || "").toLowerCase();
   if (l.includes("first")) return "contact_page_message_form_field_first_name";
   if (l.includes("last")) return "contact_page_message_form_field_last_name";
+  // Email must be checked before "company" — "Company Email address" contains
+  // both words and must NOT inherit the Company Name field's id.
+  if (l.includes("email") || l.includes("corporate")) return "contact_page_message_form_field_corporate_email";
   if (l.includes("company")) return "contact_page_message_form_field_company_name";
   if (l.includes("title") || l.includes("job")) return "contact_page_message_form_field_job_title";
-  if (l.includes("email") || l.includes("corporate")) return "contact_page_message_form_field_corporate_email";
   if (l.includes("phone")) return "contact_page_message_form_field_phone_number";
   return CONTACT_INPUT_IDS[index] || `contact_page_message_form_field_${index}`;
 }
 
 const DEFAULT_CONTACT_MOBILE_FIELDS = [
-  { label: "First Name", placeholder: "Enter Your First Name", type: "text" },
-  { label: "Last Name", placeholder: "Enter Your Last Name", type: "text" },
-  { label: "Company Name", placeholder: "Enter Your Company Name", type: "text" },
-  { label: "Company Email address", placeholder: "Enter Your Company Email address", type: "email" },
+  { label: "First Name", placeholder: "Enter Your First Name", type: "text", required: true },
+  { label: "Last Name", placeholder: "Enter Your Last Name", type: "text", required: true },
+  { label: "Company Name", placeholder: "Enter Your Company Name", type: "text", required: true },
+  { label: "Company Email address", placeholder: "Enter Your Company Email address", type: "email", required: true },
   { label: "Job Title", placeholder: "Enter Your Job Title", type: "text" },
   { label: "Phone number", placeholder: "Enter Your Phone number", type: "tel" },
+  { label: "Country", placeholder: "Enter Your Country", type: "text" },
 ];
 
 function ContactFormMobile({ data }: { data?: any }) {
@@ -821,6 +825,7 @@ function ContactFormMobile({ data }: { data?: any }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const heading = data?.heading || "";
   const subtitle = data?.subtitle || "";
@@ -860,6 +865,7 @@ function ContactFormMobile({ data }: { data?: any }) {
     label: defaultField.label,
     placeholder: defaultField.placeholder,
     type: defaultField.type,
+    required: Boolean(defaultField.required),
     analyticsId: getContactFieldId(defaultField.label, index),
   }));
 
@@ -885,6 +891,16 @@ function ContactFormMobile({ data }: { data?: any }) {
   };
 
   const onSubmit = async () => {
+    for (const field of mergedFields) {
+      if (field.required && !(values[field.label] ?? "").trim()) {
+        setError(`Please enter your ${field.label.replace(/[*\s]+$/, "")}.`);
+        return;
+      }
+    }
+    if (!message.trim()) {
+      setError("Please tell us how we can help you.");
+      return;
+    }
     const email = emailFieldValue();
     const emailValidation = validateBusinessEmail(email);
     if (!emailValidation.valid) {
@@ -910,6 +926,7 @@ function ContactFormMobile({ data }: { data?: any }) {
         throw new Error(json?.error || "Submission failed.");
       }
       setSubmitted(true);
+      setShowSuccess(true);
     } catch (err) {
       setError(
         err instanceof Error
@@ -922,7 +939,8 @@ function ContactFormMobile({ data }: { data?: any }) {
   };
 
   return (
-    <SectionWrap aria-label="Contact form" className="!pb-[20px] relative z-10 mb-0">
+    <>
+      <SectionWrap aria-label="Contact form" className="!pb-[20px] relative z-10 mb-0">
       <div className="flex flex-col items-center gap-[12px] relative z-10">
         <SectionTitle deg="119.522deg">{heading}</SectionTitle>
         <p className={`${interRegular.className} max-w-[327px] text-center text-[14px] leading-[22px] font-normal text-[#f0f0f0] opacity-70 not-italic [word-break:break-word]`}>
@@ -992,6 +1010,7 @@ function ContactFormMobile({ data }: { data?: any }) {
             <div key={`field-${index}`} className="flex flex-col gap-[6px]">
               <label className={`${interLight.className} text-[11px] leading-[15px] font-light text-white not-italic [word-break:break-word]`}>
                 {field.label}
+                {field.required ? <span className="text-[#a8ed90]"> *</span> : null}
               </label>
               <input
                 id={field.analyticsId}
@@ -1013,6 +1032,7 @@ function ContactFormMobile({ data }: { data?: any }) {
           <div className="flex flex-col gap-[6px]">
             <label className={`${interLight.className} text-[11px] leading-[15px] font-light text-white not-italic`}>
               {textareaLabel}
+              <span className="text-[#a8ed90]"> *</span>
             </label>
             <textarea
               id="contact_page_message_form_field_message"
@@ -1069,6 +1089,12 @@ function ContactFormMobile({ data }: { data?: any }) {
         </div>
       </div>
     </SectionWrap>
+    <ContactSuccessPopup
+      open={showSuccess}
+      variant="message"
+      onClose={() => setShowSuccess(false)}
+    />
+    </>
   );
 }
 

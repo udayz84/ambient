@@ -26,6 +26,8 @@ export function ProductBriefModal({
   formKey,
   ctaLabel,
   preview,
+  showNameFields,
+  successCopy,
   emailInputId,
   submitButtonId,
   closeButtonId,
@@ -42,6 +44,10 @@ export function ProductBriefModal({
   ctaLabel?: string;
   /** Optional ungated teaser text shown above the form (e.g. case-study excerpt). */
   preview?: string;
+  /** Render First Name* + Last Name* inputs above the email field. */
+  showNameFields?: boolean;
+  /** Per-instance confirmation copy override (falls back to config, then defaults). */
+  successCopy?: { title: string; body: string; footer?: string };
   emailInputId?: string;
   submitButtonId?: string;
   closeButtonId?: string;
@@ -140,22 +146,23 @@ export function ProductBriefModal({
         </button>
 
         <div className="relative z-10 p-[40px] pt-[48px] flex flex-col">
-          {step === "form" && (
-            <FormStep
-              title={title}
-              onClose={onClose}
-              onSuccess={() => setStep("confirmation")}
-              config={config}
-              pdfUrl={pdfUrl}
-              pdfName={pdfName}
-              formKey={formKey}
-              ctaLabel={ctaLabel}
-              preview={preview}
-              emailInputId={finalEmailInputId}
-              submitButtonId={submitButtonId}
-            />
-          )}
-          {step === "confirmation" && <ConfirmationStep onClose={onClose} config={config} downloadStarted={Boolean(pdfUrl)} />}
+        {step === "form" && (
+          <FormStep
+            title={title}
+            onClose={onClose}
+            onSuccess={() => setStep("confirmation")}
+            config={config}
+            pdfUrl={pdfUrl}
+            pdfName={pdfName}
+            formKey={formKey}
+            ctaLabel={ctaLabel}
+            preview={preview}
+            showNameFields={showNameFields}
+            emailInputId={finalEmailInputId}
+            submitButtonId={submitButtonId}
+          />
+        )}
+        {step === "confirmation" && <ConfirmationStep onClose={onClose} config={config} downloadStarted={Boolean(pdfUrl)} successCopy={successCopy} />}
         </div>
       </div>
     </div>,
@@ -172,6 +179,7 @@ function FormStep({
   formKey,
   ctaLabel,
   preview,
+  showNameFields,
   emailInputId,
   submitButtonId,
 }: {
@@ -184,9 +192,12 @@ function FormStep({
   formKey?: string;
   ctaLabel?: string;
   preview?: string;
+  showNameFields?: boolean;
   emailInputId?: string;
   submitButtonId?: string;
 }) {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
   const [subscribed, setSubscribed] = useState(true);
@@ -234,6 +245,8 @@ function FormStep({
       body: JSON.stringify({
         email,
         formKey: determinedFormKey,
+        firstName: showNameFields && firstName.trim() ? firstName.trim() : undefined,
+        lastName: showNameFields && lastName.trim() ? lastName.trim() : undefined,
         popupId: config?.documentId,
         resourceTitle: title || config?.title || undefined,
         documentName: pdfName || (pdfUrl ? pdfUrl.split("/").pop() : undefined),
@@ -284,9 +297,37 @@ function FormStep({
       ) : null}
 
       <form onSubmit={handleSubmit} className={`${interRegular.className} flex flex-col gap-[24px] font-normal not-italic`}>
+        {showNameFields ? (
+          <div className="flex flex-col gap-[24px] sm:flex-row sm:gap-[18px]">
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-[8px]">
+              <label className="text-[14px] leading-[21px] text-[#a4a4a4]">
+                First Name*
+              </label>
+              <input
+                className={FIELD_BOX}
+                placeholder="Enter First Name"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                required
+              />
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-[8px]">
+              <label className="text-[14px] leading-[21px] text-[#a4a4a4]">
+                Last Name*
+              </label>
+              <input
+                className={FIELD_BOX}
+                placeholder="Enter Last Name"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                required
+              />
+            </div>
+          </div>
+        ) : null}
         <div className="flex flex-col items-start gap-[8px]">
           <label className="text-[14px] leading-[21px] text-[#a4a4a4]">
-            Business Email
+            Business Email*
           </label>
           <input
             id={emailInputId}
@@ -331,7 +372,7 @@ function FormStep({
             />
           </span>
           <span className="text-[12px] leading-[18px] text-white">
-            Sign up for news &amp; updates
+            Sign Up for Newsletter and latest updates
           </span>
         </label>
 
@@ -354,7 +395,7 @@ function FormStep({
   );
 }
 
-function ConfirmationStep({ onClose, config, downloadStarted }: { onClose: () => void; config?: PopupConfig; downloadStarted?: boolean }) {
+function ConfirmationStep({ onClose, config, downloadStarted, successCopy }: { onClose: () => void; config?: PopupConfig; downloadStarted?: boolean; successCopy?: { title: string; body: string; footer?: string } }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       onClose();
@@ -374,12 +415,18 @@ function ConfirmationStep({ onClose, config, downloadStarted }: { onClose: () =>
       </div>
 
       <h2 className={`${gilroyMedium.className} text-[28px] leading-[36px] font-medium whitespace-nowrap text-white not-italic`}>
-        {config?.success_title ?? "Thank you!"}
+        {successCopy?.title ?? config?.success_title ?? "Thank you!"}
       </h2>
 
       <p className={`${interRegular.className} text-[14px] leading-[21px] font-normal text-[#a4a4a4] not-italic`}>
-        {config?.success_text ?? (downloadStarted ? "Your download has started." : "We've received your request. The information has been sent to your email.")}
+        {successCopy?.body ?? config?.success_text ?? (downloadStarted ? "Your download has started." : "We've received your request. The information has been sent to your email.")}
       </p>
+
+      {successCopy?.footer ? (
+        <p className={`${gilroyMedium.className} text-[18px] leading-[24px] font-medium whitespace-nowrap text-white not-italic`}>
+          {successCopy.footer}
+        </p>
+      ) : null}
     </div>
   );
 }

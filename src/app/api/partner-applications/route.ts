@@ -34,7 +34,11 @@ export async function POST(req: Request): Promise<Response> {
     return bad("Expected a JSON body.", 400);
   }
 
-  const name = String(body.name ?? "").trim();
+  // The form now submits First/Last name separately; keep `name` (one string)
+  // for the Strapi schema, which has a single name attribute.
+  const firstName = String(body.firstName ?? String(body.name ?? "")).trim();
+  const lastName = String(body.lastName ?? "").trim();
+  const name = [firstName, lastName].filter(Boolean).join(" ");
   const company = String(body.company ?? "").trim();
   const website = String(body.website ?? "").trim();
   const email = String(body.email ?? "").trim();
@@ -47,7 +51,7 @@ export async function POST(req: Request): Promise<Response> {
   const subscribed = body.subscribed === true;
 
   if (!name || !company) {
-    return bad("Name and company are required.");
+    return bad("First name, last name and company are required.");
   }
   const emailValidation = validateBusinessEmail(email);
   if (!emailValidation.valid) {
@@ -103,7 +107,7 @@ export async function POST(req: Request): Promise<Response> {
     // Sync to Mailchimp — marketing consent follows the newsletter opt-in checkbox
     after(() => {
       addContactAndTag(
-        { email, firstName: name, company },
+        { email, firstName: firstName || name, company },
         "partner-application",
         subscribed,
       ).catch(() => { /* logged inside addContactAndTag */ });
@@ -117,7 +121,7 @@ export async function POST(req: Request): Promise<Response> {
     // Sync to Mailchimp — marketing consent follows the newsletter opt-in checkbox
     after(() => {
       addContactAndTag(
-        { email, firstName: name, company },
+        { email, firstName: firstName || name, company },
         "partner-application",
         subscribed,
       ).catch(() => { /* logged inside addContactAndTag */ });
