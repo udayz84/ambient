@@ -80,6 +80,7 @@ export function UpcomingProductsModal({
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState<Step>("form");
   const [submittedVariant, setSubmittedVariant] = useState<string | undefined>(undefined);
+  const [mobileSdkEmail, setMobileSdkEmail] = useState<{ email: string; sent: boolean } | null>(null);
   const [fetchedConfig, setFetchedConfig] = useState<PopupConfig | null>(null);
   const activeConfig = config || fetchedConfig;
 
@@ -124,6 +125,7 @@ export function UpcomingProductsModal({
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStep("form");
       setSubmittedVariant(undefined);
+      setMobileSdkEmail(null);
       setShouldRender(true);
       timeoutId = setTimeout(() => setIsAnimating(true), 50);
     } else {
@@ -193,6 +195,7 @@ export function UpcomingProductsModal({
               if (variant) setSubmittedVariant(variant);
               setStep("confirmation");
             }}
+            onMobileSdkEmail={(info) => setMobileSdkEmail(info)}
             formContext={formContext}
             config={activeConfig}
             pdfUrl={effectiveDownloadUrl}
@@ -215,6 +218,7 @@ export function UpcomingProductsModal({
             formContext={formContext}
             productVariant={submittedVariant ?? productVariant}
             downloadOptions={downloadOptions}
+            mobileSdkEmail={mobileSdkEmail}
           />
         )}
       </div>
@@ -226,6 +230,7 @@ export function UpcomingProductsModal({
 function FormStep({
   onClose,
   onSuccess,
+  onMobileSdkEmail,
   formContext,
   config,
   pdfUrl,
@@ -238,6 +243,7 @@ function FormStep({
 }: {
   onClose: () => void;
   onSuccess: (variant?: string) => void;
+  onMobileSdkEmail?: (info: { email: string; sent: boolean }) => void;
   formContext: UpcomingModalFormContext;
   config?: PopupConfig;
   pdfUrl?: string;
@@ -252,6 +258,7 @@ function FormStep({
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
   const [useCaseDetails, setUseCaseDetails] = useState("");
   const [emailError, setEmailError] = useState("");
   const [subscribed, setSubscribed] = useState(true);
@@ -387,6 +394,7 @@ function FormStep({
           formKey,
           firstName: firstName || undefined,
           lastName: lastName || undefined,
+          company: formContext === "evalkit" && company.trim() ? company.trim() : undefined,
           product: resolvedVariant,
           variant: isSomVariant ? somVariant : undefined,
           documentName: pdfName || undefined,
@@ -404,8 +412,22 @@ function FormStep({
         throw new Error(json?.error || "Submission failed. Please try again.");
       }
 
+      // Once a visitor fills the case-study gate, remember them — every later
+      // "READ CASE STUDY" click (any page) opens the PDF without the form.
+      if (formContext === "case-study") {
+        try { localStorage.setItem("as_case_study_unlocked", "1"); } catch {}
+      }
+
+      // On phones the ModelForge SDK is a 1.55 GB Windows installer — email
+      // the download link instead of starting the download (desktop keeps the
+      // automatic download).
+      const skipMobileDownload =
+        formContext === "sdk" &&
+        typeof window !== "undefined" &&
+        window.matchMedia("(max-width: 599px)").matches;
+
       // Trigger file download (ZIP or PDF) upon successful submission in a new context without navigating the page
-      if (pdfUrl) {
+      if (pdfUrl && !skipMobileDownload) {
         const isZip = pdfUrl.endsWith(".zip");
         if (isZip) {
           const a = document.createElement("a");
@@ -437,6 +459,20 @@ function FormStep({
             a.click();
             a.remove();
           }
+        }
+      }
+
+      if (skipMobileDownload) {
+        try {
+          const linkRes = await fetch("/api/email-download-link", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, file: "sdk" }),
+          });
+          const linkJson = await linkRes.json().catch(() => null);
+          onMobileSdkEmail?.({ email, sent: Boolean(linkRes.ok && linkJson?.ok) });
+        } catch {
+          onMobileSdkEmail?.({ email, sent: false });
         }
       }
 
@@ -565,6 +601,32 @@ function FormStep({
           )}
         </Field>
 
+        {formContext === "evalkit" ? (
+          <Field label="Company*" className="w-full">
+            <input
+              className={FIELD_BOX}
+              placeholder="Enter Your Company Name"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              required
+            />
+          </Field>
+        ) : null}
+
+        {formContext === "evalkit" || formContext === "usecase" ? (
+          <Field
+            label={formContext === "evalkit" ? "Use case" : "Tell us about your use case"}
+            className="w-full"
+          >
+            <textarea
+              className="h-[90px] w-full resize-none border-[0.5px] border-solid border-[#4a4a4a] bg-transparent px-[12px] py-[12px] text-[14px] leading-[21px] text-white outline-none placeholder:text-[#4a4a4a] focus:border-[rgba(255,255,255,0.5)]"
+              placeholder={formContext === "evalkit" ? "Tell us about your use case" : "Describe your use case"}
+              value={useCaseDetails}
+              onChange={(e) => setUseCaseDetails(e.target.value)}
+            />
+          </Field>
+        ) : null}
+
         {formContext === "usecase" ? (
           <Field label="Tell us about your use case" className="w-full">
             <textarea
@@ -666,6 +728,7 @@ function ConfirmationStep({
   formContext,
   productVariant,
   downloadOptions,
+  mobileSdkEmail,
 }: {
   onClose: () => void;
   config?: PopupConfig;
@@ -676,6 +739,7 @@ function ConfirmationStep({
   formContext?: string;
   productVariant?: string;
   downloadOptions?: Array<{ label: string; url: string; name?: string }>;
+  mobileSdkEmail?: { email: string; sent: boolean } | null;
 }) {
   const resolvedVariant =
     productVariant ??
@@ -707,7 +771,9 @@ function ConfirmationStep({
 
         <h2 className={`${gilroyMedium.className} text-center text-[30px] md:text-[38px] leading-[40px] md:leading-[47px] font-medium whitespace-nowrap text-white not-italic`}>
           {config?.success_title ?? (
-            formContext === "sdk"
+            formContext === "sdk" && mobileSdkEmail
+              ? "Thank you!"
+              : formContext === "sdk"
               ? "Your download is ready!"
               : formContext === "docs"
               ? "Thank you!"
@@ -724,6 +790,10 @@ function ConfirmationStep({
         <p className={`${interRegular.className} w-full md:w-[540px] text-center text-[12px] leading-[18px] font-normal text-[#a4a4a4] not-italic`}>
           {config?.success_text ?? (downloadOptions?.length
             ? "Thanks! Choose what you’d like to download below."
+            : formContext === "sdk" && mobileSdkEmail
+            ? mobileSdkEmail.sent
+              ? `We’ve emailed the download link to ${mobileSdkEmail.email}. It’s a 1.55 GB Windows installer, so it’s best opened on a computer.`
+              : "We’ve received your request. We’ll email you the download link shortly."
             : downloadStarted
             ? (formContext === "sdk"
                 ? "Your download has started. ModelForge SDK (1.55 GB) is downloading to your device."
@@ -743,8 +813,20 @@ function ConfirmationStep({
             : "We’ve received your interest. Our team will keep you updated on the latest news and availability for our upcoming products.")}
         </p>
 
+        {formContext === "sdk" && (downloadStarted || mobileSdkEmail) ? (
+          <p className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-[#8a8a8a] not-italic`}>
+            {MODEL_FORGE_ZIP_NAME} · 1.55 GB · Windows installer
+          </p>
+        ) : null}
+
         <p className={`${gilroyMedium.className} w-full md:w-[540px] text-center text-[22px] leading-[28px] font-medium text-white not-italic`}>
-          {downloadOptions?.length ? "Happy building!" : downloadStarted ? ((formContext === "sdk" || formContext === "docs") ? "Happy building!" : "Enjoy the read!") : "Stay tuned!"}
+          {downloadOptions?.length
+            ? "Happy building!"
+            : formContext === "sdk" && (downloadStarted || mobileSdkEmail)
+            ? "Happy building!"
+            : downloadStarted
+            ? "Enjoy the read!"
+            : "Stay tuned!"}
         </p>
 
         {downloadOptions?.length ? (

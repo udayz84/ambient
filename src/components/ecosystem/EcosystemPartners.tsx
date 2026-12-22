@@ -55,7 +55,7 @@ function MarqueeDivider() {
       {/* Top arrow cap */}
       <div className="h-[4.5px] w-[8px] shrink-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <img loading="lazy" decoding="async"
           src="/ecosystem/grid-cap.svg"
           alt=""
           className="block size-full max-w-none rotate-180"
@@ -68,7 +68,7 @@ function MarqueeDivider() {
       {/* Bottom arrow cap */}
       <div className="h-[4.5px] w-[8px] shrink-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <img loading="lazy" decoding="async"
           src="/ecosystem/grid-cap.svg"
           alt=""
           className="block size-full max-w-none"
@@ -91,7 +91,7 @@ function PartnerCard({ slot }: { slot: CarouselSlot }) {
       <div className="relative flex h-[112px] w-[200px] md:w-[220px] shrink-0 items-center justify-center transition-transform duration-200 hover:scale-105">
         {slot.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <img loading="lazy" decoding="async"
             src={slot.src}
             alt={slot.name || "Partner"}
             className={

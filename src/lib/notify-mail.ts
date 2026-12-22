@@ -147,6 +147,12 @@ export const FORM_RECIPIENT_MAP: Record<string, string[]> = {
     "abdur@ambientscientific.ai",
     "rchowdhury@ambientscientific.ai",
   ],
+  // CES 2027 demo form (renamed from electronica-evalkit) — same recipients.
+  "ces-2027-demo": [
+    "saharsh@ambientscientific.ai",
+    "abdur@ambientscientific.ai",
+    "rchowdhury@ambientscientific.ai",
+  ],
 };
 
 export type MailAttachment = {
@@ -363,4 +369,96 @@ export async function sendSubmissionMail(options: SendSubmissionMailOptions): Pr
       }
     }
   }
+}
+
+
+/**
+ * Emails a download link directly to the visitor (e.g. the 1.55 GB Model Zoo
+ * archive — handy when an immediate download is impractical). The link lives
+ * server-side in the calling route; this helper only formats and sends.
+ * Silently no-ops (logged) when SMTP is not configured.
+ */
+export type DownloadLinkEmailOptions = {
+  email: string;
+  fileName: string;
+  fileSize: string;
+  fileOs: string;
+  link: string;
+};
+
+export async function sendDownloadLinkEmail(options: DownloadLinkEmailOptions): Promise<{ sent: boolean }> {
+  const { email, fileName, fileSize, fileOs, link } = options;
+  const reqId = crypto.randomUUID();
+
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    console.log(
+      `[mail][${reqId}] download-link skipped — SMTP_HOST/SMTP_USER/SMTP_PASS not configured.`,
+    );
+    return { sent: false };
+  }
+
+  const port = Number(process.env.SMTP_PORT || 587);
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port,
+    secure: process.env.SMTP_SECURE === "true" || port === 465,
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
+    connectionTimeout: 10_000,
+    greetingTimeout: 5_000,
+    socketTimeout: 15_000,
+  });
+
+  const html = `
+    <div style="background:#0a0a0a;padding:32px;font-family:Arial,sans-serif">
+      <p style="color:#53d824;margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase">Ambient Scientific</p>
+      <h2 style="color:#ffffff;margin:0 0 12px;font-size:20px">Your Model Zoo download</h2>
+      <p style="color:#a4a4a4;margin:0 0 20px;font-size:14px;line-height:1.6">Thanks for your interest in the Ambient Model Zoo. Your download is ready:</p>
+      <p style="margin:0 0 20px">
+        <a href="${link}" style="display:inline-block;background:#53d824;color:#0a0a0a;font:bold 14px Arial,sans-serif;padding:12px 28px;text-decoration:none;border-radius:2px">Download ${escapeHtml(fileName)}</a>
+      </p>
+      <p style="color:#8a8a8a;margin:0 0 6px;font-size:13px;line-height:1.6">
+        File: ${escapeHtml(fileName)}<br/>
+        Size: ${escapeHtml(fileSize)}<br/>
+        OS: ${escapeHtml(fileOs)}
+      </p>
+      <p style="color:#8a8a8a;margin:18px 0 0;font-size:12px;line-height:1.6">
+        If the button doesn't work, copy this link into your browser:<br/>
+        <a href="${link}" style="color:#53d824;word-break:break-all">${link}</a>
+      </p>
+    </div>`;
+
+  const text = `Your Ambient Model Zoo download is ready.
+
+Download: ${link}
+File: ${fileName}
+Size: ${fileSize}
+OS: ${fileOs}
+
+If the link doesn't work, copy it into your browser.`;
+
+  let attempts = 0;
+  const maxAttempts = 2;
+  while (attempts < maxAttempts) {
+    attempts++;
+    try {
+      await transport.sendMail({
+        from: process.env.MAIL_FROM || process.env.SMTP_USER,
+        to: email,
+        subject: "[Ambient] Your Model Zoo download link",
+        text,
+        html,
+      });
+      console.log(`[mail][${reqId}] download-link sent to ${email} (${fileName}).`);
+      return { sent: true };
+    } catch (err) {
+      if (attempts >= maxAttempts) {
+        console.error(`[mail][${reqId}] download-link failed after ${maxAttempts} attempts:`, err);
+        return { sent: false };
+      }
+    }
+  }
+  return { sent: false };
 }

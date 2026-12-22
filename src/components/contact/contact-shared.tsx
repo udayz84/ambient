@@ -17,20 +17,24 @@ export function CornerDecor({
 
 export function GradientTitle({
   children,
+  as = "div",
   className = "",
   gradientDeg = "100.689deg",
   maxLines,
   nodeId,
 }: {
   children: React.ReactNode;
+  /** Render as a semantic heading (e.g. "h1") — styling is unchanged. */
+  as?: "div" | "h1" | "h2";
   className?: string;
   gradientDeg?: string;
   maxLines?: number;
   nodeId?: string;
 }) {
+  const Tag = as as "div";
   const fitRef = useFitText<HTMLDivElement>({ maxLines });
   return (
-    <div
+    <Tag
       ref={fitRef}
       className={`${gilroyMedium.className} relative max-w-full shrink-0 bg-clip-text text-[46px] leading-[49px] font-medium text-transparent not-italic [word-break:break-word] ${className}`}
       style={{
@@ -41,7 +45,7 @@ export function GradientTitle({
       data-node-id={nodeId}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
 

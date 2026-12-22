@@ -81,7 +81,7 @@ export function SomHero({ data }: { data?: any }) {
               className="absolute top-[10px] left-[20.16px] not-italic"
               data-node-id="3210:1554"
             >
-              <GradientTitle gradientDeg={TITLE_GRADIENT_DEG}>
+              <GradientTitle as="h1" gradientDeg={TITLE_GRADIENT_DEG}>
                 {titleLines.map((line: string, i: number) => (
                   <span
                     key={i}

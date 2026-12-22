@@ -47,7 +47,7 @@ import { UpcomingProductsModal } from "../hero/UpcomingProductsModal";
 export function DeveloperMobile({ data }: { data?: any }) {
   return (
     <div className="flex w-full flex-col">
-      <DeveloperHeroMobile data={data?.hero} briefForm={data?.brief_form} />
+      <DeveloperHeroMobile data={data?.hero} />
       <DeveloperCodeSectionMobile data={data?.code} />
       <DeveloperPipelineMobile data={data?.pipeline} />
       <DeveloperModelZooMobile data={data?.model_zoo} />
@@ -124,7 +124,7 @@ const HERO_DEFAULT_SECONDARY = "Read the Documentation";
  * Figma 4032:19041 — Developer hero (mobile, 393×700 frame).
  * Layout: title+subtitle content (gap 15px) → hero image (360px) → CTAs (gap 16px).
  */
-function DeveloperHeroMobile({ data, briefForm }: { data?: any; briefForm?: any }) {
+function DeveloperHeroMobile({ data }: { data?: any }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalContext, setModalContext] = useState<"sdk" | "docs">("sdk");
   const heading = data?.heading || HERO_DEFAULT_HEADING;
@@ -142,7 +142,7 @@ function DeveloperHeroMobile({ data, briefForm }: { data?: any; briefForm?: any 
         {/* Title group — 4032:21986 (w352 h115) */}
         <div className="relative flex w-full justify-center">
           <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-          <h2
+          <h1
             ref={fitRef}
             className={`${gilroyMedium.className} bg-clip-text text-center text-[36px] leading-[36px] font-medium text-transparent not-italic [word-break:break-word]`}
             style={{
@@ -155,7 +155,7 @@ function DeveloperHeroMobile({ data, briefForm }: { data?: any; briefForm?: any 
                 {line}
               </span>
             ))}
-          </h2>
+          </h1>
         </div>
         {/* Subtitle — 4032:21992 (x8 y130 w336 h63) */}
         <p
@@ -251,7 +251,6 @@ function DeveloperHeroMobile({ data, briefForm }: { data?: any; briefForm?: any 
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         formContext={modalContext}
-        config={modalContext === "sdk" ? briefForm : undefined}
         pdfUrl={modalContext === "docs" ? "/Technical-Documents-Ambient-Scientific.zip" : undefined}
         pdfName={modalContext === "docs" ? "Technical-Documents-Ambient-Scientific.zip" : undefined}
       />
@@ -484,6 +483,7 @@ function DeveloperPipelineMobile({ data }: { data?: any }) {
   const subtitle = data?.subtitle || PIPELINE_SUBTITLE;
   const rawTabs: any[] = Array.isArray(data?.tabs) ? data.tabs : [];
   const [activeIndex, setActiveIndex] = useState(0);
+  const [sdkOpen, setSdkOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const fitRef = useFitText<HTMLHeadingElement>({ maxLines: 2 });
 
@@ -516,7 +516,8 @@ function DeveloperPipelineMobile({ data }: { data?: any }) {
   };
 
   return (
-    <section
+    <>
+      <section
       className="relative w-full overflow-x-clip bg-black"
       data-node-id="4502:8123"
       data-name="3rd Fold"
@@ -673,8 +674,29 @@ function DeveloperPipelineMobile({ data }: { data?: any }) {
             />
           ))}
         </div>
+
+        {/* Mobile parity with the desktop Pipeline section: a visible
+            "Request an SDK" CTA. The SDK drawer emails the download link on
+            phones instead of starting the 1.55 GB Windows installer. */}
+        <div className="relative z-10 mt-[24px] flex w-full flex-col items-center gap-[12px] pb-[8px]">
+          <button
+            type="button"
+            onClick={() => setSdkOpen(true)}
+            className={`${gilroyMedium.className} relative flex h-[48px] w-full max-w-[360px] shrink-0 cursor-pointer items-center justify-center overflow-hidden text-[16px] leading-[28px] font-medium uppercase whitespace-nowrap text-white not-italic`}
+          >
+            <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#6ced3f] to-[#38a612]" />
+            <span aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0px_1px_18px_0px_rgba(217,255,240,0.6)]" />
+            <span className="relative z-10">Request an SDK</span>
+          </button>
+        </div>
       </div>
-    </section>
+      </section>
+      <UpcomingProductsModal
+        isOpen={sdkOpen}
+        onClose={() => setSdkOpen(false)}
+        formContext="sdk"
+      />
+    </>
   );
 }
 

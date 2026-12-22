@@ -162,6 +162,8 @@ export function HeroVisualMedia({
       <img
         src={src}
         alt={alt}
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 size-full max-w-none object-cover object-center"
         aria-hidden={!alt}
       />
@@ -201,7 +203,7 @@ export function HeroVisualMedia({
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         controls={false}
         disablePictureInPicture
         disableRemotePlayback

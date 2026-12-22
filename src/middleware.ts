@@ -119,6 +119,16 @@ function writeRedirectCache(key: string, entries: RedirectEntry[] | null): void 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Host canonicalization (Pointer 12): canonicals + sitemap use the www
+  // host, so the apex host 301s every request to the www host.
+  const host = (request.headers.get("host") || "").toLowerCase();
+  if (host === "ambientscientific.ai") {
+    return NextResponse.redirect(
+      new URL(`https://www.ambientscientific.ai${pathname}${request.nextUrl.search}`),
+      301,
+    );
+  }
+
   // Skip static assets and internal routes — no need to hit Strapi for these
   if (
     pathname.startsWith('/_next') ||

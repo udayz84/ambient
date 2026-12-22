@@ -327,7 +327,7 @@ function FormStep({
 }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [callingCode, setCallingCode] = useState("+91");
+  const [callingCode, setCallingCode] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState(jobTitle || "Senior Product Manager");
   const [otherRole, setOtherRole] = useState("");
@@ -345,6 +345,12 @@ function FormStep({
     if (status === "submitting") return;
     setStatus("submitting");
     setErrorMessage("");
+
+    if (!callingCode) {
+      setStatus("error");
+      setErrorMessage("Please select your country calling code.");
+      return;
+    }
 
     const formData = new FormData();
     formData.append("fullName", fullName);
@@ -424,13 +430,18 @@ function FormStep({
                   value={callingCode}
                   onChange={(e) => setCallingCode(e.target.value)}
                 >
+                  <option value="" disabled className="bg-[#121212] text-white">
+                    Code
+                  </option>
                   {CALLING_CODES.map((code) => (
                     <option key={code.value} value={code.value} className="bg-[#121212] text-white">
                       {code.label}
                     </option>
                   ))}
                 </select>
-                <span className="text-[14px] leading-[21px] text-white">{callingCode}</span>
+                <span className={`text-[14px] leading-[21px] ${callingCode ? "text-white" : "text-[#4a4a4a]"}`}>
+                  {callingCode || "Code"}
+                </span>
               </div>
               <span className="h-[18px] w-px shrink-0 bg-[#4a4a4a]" aria-hidden />
               <input
@@ -479,13 +490,13 @@ function FormStep({
           </Field>
         </div>
 
-        {/* Upload Resume */}
-        <Field label="Upload Resume*" className="w-full md:w-[301px]">
+        {/* Upload CV */}
+        <Field label="Upload CV*" className="w-full md:w-[301px]">
           <label className="relative flex h-[42px] w-full cursor-pointer items-center justify-between border-[0.5px] border-solid border-[#4a4a4a] bg-transparent px-[12px] focus-within:border-[rgba(255,255,255,0.5)]">
             <span
               className={`truncate text-[14px] leading-[21px] ${resumeFile ? "text-white" : "text-[#4a4a4a]"}`}
             >
-              {resumeFile?.name || "Upload File here"}
+              {resumeFile?.name || "Upload CV here"}
             </span>
             <svg
               width="24"

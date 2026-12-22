@@ -13,6 +13,8 @@ import { validateBusinessEmail, WORK_EMAIL_HELP_TEXT } from "@/lib/business-emai
 const MODEL_ZOO_ZIP_URL =
   "https://ambientwebasset.blob.core.windows.net/website-assets/Model_Forge_1.0.0.zip";
 const MODEL_ZOO_ZIP_NAME = "Model_Forge_1.0.0.zip";
+const MODEL_ZOO_FILE_SIZE = "1.55 GB";
+const MODEL_ZOO_FILE_OS = "Windows installer";
 
 /**
  * Figma 5428:8536 — "Model zoo form" (700×800 panel), opened by the
@@ -58,6 +60,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
   const [consent, setConsent] = useState(false);
   const [subscribed, setSubscribed] = useState(true);
   const [submitted, setSubmitted] = useState(false);
+  const [linkState, setLinkState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -90,7 +93,7 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          track: "sales",
+          track: "developer",
           popupId: config?.documentId,
           email: values.email.trim(),
           message: "",
@@ -125,6 +128,26 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
       setError(err instanceof Error ? err.message : "Submission failed. Please try again.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  // "Email me this download link" — the visitor gets the blob URL by email
+  // (handy for a 1.55 GB file). The link itself lives server-side; the client
+  // only sends the email address.
+  const emailDownloadLink = async () => {
+    if (linkState === "sending" || linkState === "sent") return;
+    setLinkState("sending");
+    try {
+      const res = await fetch("/api/email-download-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: values.email.trim() }),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.ok) throw new Error(json?.error || "send failed");
+      setLinkState("sent");
+    } catch {
+      setLinkState("error");
     }
   }
 
@@ -183,9 +206,36 @@ export function ModelZooRequestForm({ onClose, config }: { onClose: () => void; 
               <p className={`${interRegular.className} max-w-[540px] text-[14px] leading-[21px] font-normal text-[#a4a4a4] not-italic`}>
                 Your Model Zoo download has started.
               </p>
+              <p className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-[#8a8a8a] not-italic`}>
+                {MODEL_ZOO_ZIP_NAME} · {MODEL_ZOO_FILE_SIZE} · {MODEL_ZOO_FILE_OS}
+              </p>
               <p className={`${gilroySemiBold.className} text-[22px] leading-[28px] font-semibold text-white not-italic`}>
                 Happy building!
               </p>
+
+              {/* Email me the download link */}
+              <div className="flex flex-col items-center gap-[8px]">
+                <button
+                  type="button"
+                  onClick={emailDownloadLink}
+                  disabled={linkState === "sending" || linkState === "sent"}
+                  className="relative flex h-[42px] w-full max-w-[320px] shrink-0 cursor-pointer items-center justify-center gap-[8px] border-[0.5px] border-solid border-[#4a4a4a] bg-transparent px-[16px] transition-colors duration-200 hover:border-[rgba(255,255,255,0.5)] disabled:cursor-default disabled:opacity-70"
+                >
+                  <span className={`${interRegular.className} text-[13px] leading-[19px] font-normal text-white not-italic`}>
+                    {linkState === "sending"
+                      ? "Sending…"
+                      : linkState === "sent"
+                      ? "Link sent to your email ✓"
+                      : "Email me this download link"}
+                  </span>
+                </button>
+                {linkState === "error" ? (
+                  <p className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-[#ff6b6b] not-italic`} role="alert">
+                    Could not send the link right now. Please try again.
+                  </p>
+                ) : null}
+              </div>
+
               <button
                 type="button"
                 onClick={onClose}

@@ -61,7 +61,7 @@ function ProductsMegaMenu({
                 {column.links.map((link) => {
                   const isGPX40 = link.label === "GPX40" || link.label === "GPX64"; // handle both for safety if Strapi sends GPX64
                   const labelToDisplay = link.label === "GPX64" ? "GPX40" : link.label;
-                  
+
                   if (isGPX40) {
                     return (
                       <div
@@ -267,7 +267,7 @@ function NavItem({
 
   if (item.hasChevron || item.children?.length) {
     return (
-      <div 
+      <div
         className="relative flex h-full items-center gap-[12px] group"
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
@@ -292,13 +292,11 @@ function NavItem({
         <div
           ref={dropdownRef}
           onClick={(e) => e.stopPropagation()}
-          className={`absolute top-full z-40 pt-[24px] transition-all duration-200 ${
-            isProducts ? "left-0" : "left-1/2 -translate-x-1/2"
-          } ${
-            isOpen
+          className={`absolute top-full z-40 pt-[24px] transition-all duration-200 ${isProducts ? "left-0" : "left-1/2 -translate-x-1/2"
+            } ${isOpen
               ? "visible opacity-100 translate-y-0 pointer-events-auto"
               : "invisible opacity-0 -translate-y-2 pointer-events-none"
-          }`}
+            }`}
         >
           {isProducts ? (
             <ProductsMegaMenu columns={item.megaColumns} onNavigate={onClose} />
@@ -459,14 +457,14 @@ export function Navbar({
       </div>
 
       {/* Left Connecting Vector */}
-      <div 
+      <div
         className="absolute z-20 flex size-[5px] items-center justify-center md:hidden"
         style={{ left: "16px", bottom: "-2.5px", transform: "translateX(-50%)" }}
       >
         <img src="/hero/line-cap-left.svg" alt="" className="block size-full" />
       </div>
       {/* Right Connecting Vector */}
-      <div 
+      <div
         className="absolute z-20 flex size-[5px] items-center justify-center md:hidden"
         style={{ right: "16px", bottom: "-2.5px", transform: "translateX(50%)" }}
       >

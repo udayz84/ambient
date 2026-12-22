@@ -24,7 +24,7 @@ export function TechnologyHeadline({ data }: { data?: any }) {
         data-node-id="2379:1413"
       >
         <div className="relative col-start-1 row-start-1 mt-[14.5px] ml-[20.5px]">
-          <h1
+          <h2
             ref={fitRef}
             className={`${gilroyMedium.className} bg-clip-text text-center text-[46px] leading-[0] font-medium text-[transparent] [word-break:break-word] not-italic`}
             style={{
@@ -36,7 +36,7 @@ export function TechnologyHeadline({ data }: { data?: any }) {
               {line1}
             </p>
             {line2 && <p className="leading-[49px] whitespace-pre">{line2}</p>}
-          </h1>
+          </h2>
         </div>
 
         <div className="relative col-start-1 row-start-1 mt-0 ml-[493px] flex size-[4px] items-center justify-center">

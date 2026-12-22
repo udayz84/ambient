@@ -57,6 +57,55 @@ const nextConfig: NextConfig = {
         destination: "/CES-2027",
         permanent: true,
       },
+
+      // ---------------------------------------------------------------------
+      // Legacy URL 301 map (Pointer 8 — GA4 404 audit, sheet P1-15 + P0-03).
+      // Specific rules MUST stay above the generic "/blogs/:slug" rule.
+      // ---------------------------------------------------------------------
+      { source: "/career", destination: "/careers", statusCode: 301 },
+      { source: "/career.html", destination: "/careers", statusCode: 301 },
+      { source: "/news-media", destination: "/news-listing", statusCode: 301 },
+      { source: "/news.html", destination: "/news-listing", statusCode: 301 },
+      { source: "/news-listing.", destination: "/news-listing", statusCode: 301 },
+      { source: "/trash/old-news-media", destination: "/news-listing", statusCode: 301 },
+      { source: "/application", destination: "/applications", statusCode: 301 },
+      { source: "/developer/application", destination: "/applications", statusCode: 301 },
+      { source: "/blogs", destination: "/news-listing", statusCode: 301 },
+      {
+        // Article was renamed after publication (sheet: 301 to the new slug).
+        source:
+          "/blogs/ai-the-real-deal-or-just-marketing-hype---insights-from-our-ceo",
+        destination: "/article/ai-the-real-deal-or-just-another-hype-cycle",
+        statusCode: 301,
+      },
+      {
+        // No matching article on the site (sheet: /news-listing or /partners).
+        source:
+          "/blogs/ambient-scientific-introduces-partner-ecosystem-with-breakthrough-ai-processor-platform-digant-ai",
+        destination: "/news-listing",
+        statusCode: 301,
+      },
+      // Generic catch-all: every remaining old /blogs/<slug> maps 1:1 to its
+      // /article/<slug> page (covers ~20 entries from the GA4 audit).
+      { source: "/blogs/:slug", destination: "/article/:slug", statusCode: 301 },
+      { source: "/aboutus.html", destination: "/company", statusCode: 301 },
+      { source: "/about-us.html", destination: "/company", statusCode: 301 },
+      { source: "/about-us", destination: "/company", statusCode: 301 },
+      { source: "/about", destination: "/company", statusCode: 301 },
+      { source: "/ceo.html", destination: "/company", statusCode: 301 },
+      { source: "/team", destination: "/company", statusCode: 301 },
+      { source: "/contactus.html", destination: "/contact", statusCode: 301 },
+      { source: "/product.html", destination: "/product", statusCode: 301 },
+      { source: "/technology.html", destination: "/technology", statusCode: 301 },
+      { source: "/index.html", destination: "/", statusCode: 301 },
+      { source: "/terms-of-service", destination: "/terms-conditions", statusCode: 301 },
+      { source: "/trash/resources", destination: "/resources", statusCode: 301 },
+      {
+        // Old Embedded World event page — no article exists; send to news.
+        source: "/embeddedworld2026",
+        destination: "/news-listing",
+        statusCode: 301,
+      },
     ];
   },
   async rewrites() {

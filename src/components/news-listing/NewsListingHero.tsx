@@ -122,12 +122,12 @@ export function NewsListingHero({ data }: NewsListingHeroProps = {}) {
           >
             <WhiteTag label={tagText} nodeId="2653:687" />
             <div className="flex w-full flex-col gap-[12px]">
-              <h2
+              <h1
                 className={`${gilroyMedium.className} w-full text-[22px] leading-[28px] font-medium text-white opacity-90 not-italic [word-break:break-word]`}
                 data-node-id="2653:695"
               >
                 {title}
-              </h2>
+              </h1>
               <p
                 className={`${interRegular.className} w-full text-[14px] leading-[21px] font-normal text-[#d2d2d2] opacity-90 not-italic [word-break:break-word] min-[1024px]:text-[16px] min-[1024px]:leading-[24px]`}
                 data-node-id="2653:696"
@@ -189,12 +189,12 @@ export function NewsListingHero({ data }: NewsListingHeroProps = {}) {
           {/* Caption overlay — bottom of image area */}
           <div className="absolute bottom-[15px] left-[20px] right-[18px] flex flex-col gap-[15px] animate-hero-text-fade-in">
             <WhiteTag label={tagText} widthClass="w-[120px]" />
-            <h2
+            <h1
               className={`${gilroyMedium.className} w-full text-[22px] leading-[28px] font-medium text-white opacity-90 not-italic [word-break:break-word]`}
               data-node-id="4153:8670"
             >
               {title}
-            </h2>
+            </h1>
             <p
               className={`${interRegular.className} w-full text-[14px] leading-[21px] font-normal text-[#d2d2d2] opacity-90 not-italic [word-break:break-word] min-[1024px]:text-[16px] min-[1024px]:leading-[24px]`}
               data-node-id="4153:8674"

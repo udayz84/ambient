@@ -145,7 +145,7 @@ export function DeveloperPlatformCard({
               <span className="relative block size-[4px]">
                 <span className="absolute inset-[0_0_-12.5%_-12.5%]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     alt=""
                     src="/developer-platform/corner-tag-black.svg"
                     className="block size-full max-w-none"
@@ -159,7 +159,7 @@ export function DeveloperPlatformCard({
               <span className="relative block size-[4px]">
                 <span className="absolute inset-[0_0_-12.5%_-12.5%]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     alt=""
                     src="/developer-platform/corner-tag-black.svg"
                     className="block size-full max-w-none"
@@ -171,7 +171,7 @@ export function DeveloperPlatformCard({
           <span className="absolute bottom-0 left-0 block size-[4px]" aria-hidden>
             <span className="absolute inset-[0_0_-12.5%_-12.5%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <img loading="lazy" decoding="async"
                 alt=""
                 src="/developer-platform/corner-tag-black.svg"
                 className="block size-full max-w-none"
@@ -183,7 +183,7 @@ export function DeveloperPlatformCard({
               <span className="relative block size-[4px]">
                 <span className="absolute inset-[0_0_-12.5%_-12.5%]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     alt=""
                     src="/developer-platform/corner-tag-black.svg"
                     className="block size-full max-w-none"

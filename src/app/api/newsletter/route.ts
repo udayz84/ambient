@@ -132,8 +132,9 @@ export async function POST(req: Request): Promise<Response> {
     : undefined;
 
   // CES 2027 demo bookings accept consumer email domains (client decision) —
-  // format-only validation for that key; every other key keeps the block.
-  const CONSUMER_EMAIL_FORM_KEYS = new Set(["electronica-evalkit"]);
+  // format-only validation for those keys; every other key keeps the block.
+  // "electronica-evalkit" kept for backward compatibility with in-flight builds.
+  const CONSUMER_EMAIL_FORM_KEYS = new Set(["electronica-evalkit", "ces-2027-demo"]);
   const emailValidation = CONSUMER_EMAIL_FORM_KEYS.has(formKey)
     ? isValidEmailFormat(email)
       ? { valid: true, normalized: email }

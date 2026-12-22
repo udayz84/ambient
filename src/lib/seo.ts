@@ -21,7 +21,7 @@ import { getSiteUrl } from "@/lib/site-url";
  * relative paths (e.g. "/applications") are joined against the site origin.
  * Returns an empty string for empty input.
  */
-function resolveCanonical(raw: string | null | undefined): string {
+export function resolveCanonical(raw: string | null | undefined): string {
   const value = (raw ?? "").trim();
   if (!value) return "";
   if (/^https?:\/\//i.test(value) || value.startsWith("//")) {
@@ -57,9 +57,23 @@ type Fallback = {
  * Build a Next.js `Metadata` object from a Strapi SEO component, falling back
  * to the provided defaults for any missing/empty field.
  */
+/** Default social share image (1200×630, brand-styled). */
+export const DEFAULT_OG_IMAGE = "/social/og-default.jpg";
+
+/** Per-page overrides that win over the CMS seo component when provided. */
+export type MetadataOverrides = {
+  /** Force the canonical URL (e.g. a self-referencing canonical). */
+  canonicalUrl?: string;
+  /** Force the meta description (e.g. a per-vertical unique description). */
+  description?: string;
+  /** Force the og:image / twitter:image (absolute URL or /public path). */
+  ogImage?: string;
+};
+
 export function buildMetadata(
   seo: SeoData | null | undefined,
-  fallback: Fallback
+  fallback: Fallback,
+  overrides?: MetadataOverrides,
 ): Metadata {
   const rawTitle = seo?.meta_title?.trim() || fallback.title;
   // CMS meta_titles sometimes already end with the site suffix, and the root
@@ -70,7 +84,10 @@ export function buildMetadata(
   const title = rawTitle.endsWith(SITE_SUFFIX)
     ? rawTitle.slice(0, rawTitle.length - SITE_SUFFIX.length)
     : rawTitle;
-  const description = seo?.meta_description?.trim() || fallback.description;
+  const description =
+    overrides?.description?.trim() ||
+    seo?.meta_description?.trim() ||
+    fallback.description;
 
   const metadata: Metadata = { title, description };
 
@@ -86,10 +103,36 @@ export function buildMetadata(
     metadata.robots = { index: false, follow: false };
   }
 
-  const canonical = resolveCanonical(seo?.canonical_url);
+  const canonical = overrides?.canonicalUrl || resolveCanonical(seo?.canonical_url);
   if (canonical) {
     metadata.alternates = { canonical };
   }
+
+  // Open Graph + Twitter cards (Pointer 7): every page that calls
+  // buildMetadata emits complete og:/twitter: tags. Per-page og:title /
+  // og:description come from the page title/description; og:image uses the
+  // per-page override when provided, else the branded default.
+  const ogImage = overrides?.ogImage?.trim() || DEFAULT_OG_IMAGE;
+  const ogImageUrl = /^https?:\/\//i.test(ogImage)
+    ? ogImage
+    : `${getSiteUrl()}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
+  const ogUrl = canonical || `${getSiteUrl()}/`;
+
+  metadata.openGraph = {
+    title,
+    description,
+    url: ogUrl,
+    siteName: "Ambient Scientific",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
+  };
+  metadata.twitter = {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [ogImageUrl],
+  };
 
   return metadata;
 }

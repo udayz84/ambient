@@ -11,7 +11,7 @@ import { ApplicationsPageModelZoo } from "@/components/applications-page/Applica
 import { ApplicationsPageWins } from "@/components/applications-page/ApplicationsPageWins";
 import { TabletScaleInit } from "@/components/shared/TabletScaleInit";
 import { getCollection, buildPopulate, getApplicationPages } from "@/lib/strapi";
-import { buildMetadata, type SeoData } from "@/lib/seo";
+import { buildMetadata, type SeoData, resolveCanonical } from "@/lib/seo";
 
 function normalizeSlug(slug: string): string {
   if (slug === "smart-homes" || slug === "smarthome" || slug === "smart_homes") {
@@ -19,6 +19,9 @@ function normalizeSlug(slug: string): string {
   }
   if (slug === "industrial-iot" || slug === "industrialiot") {
     return "industrial_iot";
+  }
+  if (slug === "hearable" || slug === "hearables-ai") {
+    return "hearables";
   }
   return slug;
 }
@@ -49,18 +52,39 @@ export async function generateStaticParams() {
 /** Per-vertical metadata fallbacks so every vertical gets a unique <title>
  *  even when its CMS entry has no seo component (analytics attribution reads
  *  titles — one shared title corrupts per-page reporting). */
-const VERTICAL_META_FALLBACKS: Record<string, { title: string; description: string }> = {
+/**
+ * Per-vertical SEO: each vertical gets its OWN title + meta description and a
+ * SELF-REFERENCING canonical on its primary path. The CMS seo components on
+ * the vertical entries currently duplicate the wearables copy (identical
+ * meta_description + a canonical pointing at /applications/wearables), so for
+ * these pages the values below intentionally override the CMS seo component.
+ * Alias slugs (smart-homes, smarthome, industrial-iot, hearable) canonicalize
+ * to their primary vertical URL instead of self-referencing.
+ */
+const VERTICAL_SEO: Record<string, { title: string; description: string; primarySlug: string }> = {
   wearables: {
     title: "Wearables",
-    description: "Ambient Scientific Edge AI for wearables.",
+    primarySlug: "wearables",
+    description:
+      "Hospital-grade biometric tracking on Ambient Scientific's ultra-low-power Edge AI silicon — continuous, privacy-first health monitoring designed to run for months on a coin cell.",
+  },
+  hearables: {
+    title: "Hearables",
+    primarySlug: "hearables",
+    description:
+      "Ultra-low-power Edge AI for hearables — wake word, audio event classification and biometric sensing at microwatt power budgets on Ambient Scientific's GPX platform.",
   },
   smarthomes: {
     title: "Smart Homes",
-    description: "Ambient Scientific Edge AI for smart homes.",
+    primarySlug: "smarthomes",
+    description:
+      "Always-on, privacy-first sensing for smart homes — on-device intelligence that reacts locally in milliseconds without streaming audio or video to the cloud.",
   },
   industrial_iot: {
     title: "Industrial IoT",
-    description: "Ambient Scientific Edge AI for industrial IoT.",
+    primarySlug: "industrial_iot",
+    description:
+      "Predictive maintenance and condition monitoring for Industry 4.0 — battery-powered Edge AI nodes that run for years on a single cell.",
   },
 };
 
@@ -78,12 +102,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   } catch {
     seo = null;
   }
-  const verticalFallback =
-    VERTICAL_META_FALLBACKS[strapiSlug] ?? {
+  const verticalSeo =
+    VERTICAL_SEO[strapiSlug] ?? {
       title: "Applications",
       description: "Ambient Scientific Applications",
+      primarySlug: strapiSlug,
     };
-  return buildMetadata(seo, verticalFallback);
+  // Self-referencing canonical on the primary vertical path + the vertical's
+  // own description (see VERTICAL_SEO note above).
+  return buildMetadata(seo, verticalSeo, {
+    canonicalUrl: resolveCanonical(`/applications/${verticalSeo.primarySlug}`),
+    description: verticalSeo.description,
+  });
 }
 
 export default async function ApplicationPage({ params }: { params: Promise<{ slug: string }> }) {

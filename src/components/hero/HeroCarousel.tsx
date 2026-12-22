@@ -216,7 +216,7 @@ function AnnouncementSlide({
           </div>
 
           {/* Headline */}
-          <h1
+          <h2
             ref={fitRef}
             className={`${gilroyMedium.className} bg-clip-text text-[46px] leading-[50px] font-medium text-transparent [word-break:break-word] not-italic`}
             style={{
@@ -227,7 +227,7 @@ function AnnouncementSlide({
             }}
           >
             {announcement.title}
-          </h1>
+          </h2>
 
           {/* Subtitle */}
           <p
@@ -266,7 +266,7 @@ function AnnouncementSlide({
           </button>
         </div>
 
-        <h1
+        <h2
           ref={fitRef2}
           className={`${gilroyMedium.className} w-[320px] max-w-full md:w-auto md:max-w-[620px] bg-clip-text text-[34px] leading-[36px] font-medium text-transparent [word-break:break-word] not-italic`}
           style={{
@@ -277,7 +277,7 @@ function AnnouncementSlide({
           }}
         >
           {announcement.title}
-        </h1>
+        </h2>
 
         <p
           className={`${interRegular.className} w-full text-[14px] leading-[22px] font-normal text-[#f0f0f0] opacity-80 [word-break:break-word]`}

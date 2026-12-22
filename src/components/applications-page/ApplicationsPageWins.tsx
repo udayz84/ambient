@@ -121,7 +121,7 @@ function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseS
                       e.stopPropagation();
                       onCaseStudyClick?.(btn.href, body);
                     }}
-                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)] cursor-pointer`}
+                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] min-h-[44px] px-[16px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)] cursor-pointer`}
                   >
                     {btn.label}
                   </button>
@@ -132,7 +132,7 @@ function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseS
                 return (
                   <span
                     key={i}
-                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase text-[#a4a4a4] select-none`}
+                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] min-h-[44px] px-[16px] py-[6px] text-[12px] uppercase text-[#a4a4a4] select-none`}
                   >
                     {btn.label}
                   </span>
@@ -142,7 +142,7 @@ function WinCard({ label, stat, statLabel, visual, body, buttons, muted, onCaseS
                 <a
                   key={i}
                   href={btn.href || "#"}
-                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)]`}
+                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] min-h-[44px] px-[16px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)]`}
                 >
                   {btn.label}
                 </a>
@@ -302,7 +302,7 @@ function WinCardMobile({
                       e.stopPropagation();
                       onCaseStudyClick?.(btn.href, body);
                     }}
-                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)] cursor-pointer`}
+                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] min-h-[44px] px-[16px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)] cursor-pointer`}
                   >
                     {btn.label}
                   </button>
@@ -313,7 +313,7 @@ function WinCardMobile({
                 return (
                   <span
                     key={i}
-                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase opacity-50 text-[#a4a4a4] cursor-default select-none`}
+                    className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] min-h-[44px] px-[16px] py-[6px] text-[12px] uppercase opacity-50 text-[#a4a4a4] cursor-default select-none`}
                   >
                     {btn.label}
                   </span>
@@ -323,7 +323,7 @@ function WinCardMobile({
                 <a
                   key={i}
                   href={btn.href || "#"}
-                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] px-[12px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)]`}
+                  className={`${gilroyMedium.className} flex items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.2)] bg-[rgba(226,241,202,0.12)] min-h-[44px] px-[16px] py-[6px] text-[12px] uppercase transition-colors text-white hover:bg-[rgba(226,241,202,0.2)]`}
                 >
                   {btn.label}
                 </a>
@@ -434,7 +434,24 @@ const CARDS = [
   },
 ];
 
-export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
+// Per-vertical fallbacks: when a vertical page has no CMS wins cards, show
+// only the case studies relevant to that vertical instead of all three.
+const VERTICAL_CARD_LABELS: Record<string, string[]> = {
+  wearables: ["The Women’s-Health Win", "The Safety Win"],
+  smarthomes: ["The Safety Win"],
+  industrial_iot: ["The Industrial Win", "The Safety Win"],
+};
+
+/** A visitor who has filled the case-study gate once gets the PDFs directly. */
+function isCaseStudyUnlocked(): boolean {
+  try {
+    return window.localStorage.getItem("as_case_study_unlocked") === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string }) {
   const [caseStudyOpen, setCaseStudyOpen] = useState(false);
   const [pdfUrl, setPdfUrl] = useState("/case-studies/MAI-case-study.pdf");
   const [pdfName, setPdfName] = useState("MAI-case-study.pdf");
@@ -444,6 +461,15 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
 
   const openCaseStudy = (href?: string, preview?: string) => {
     const url = href && href !== "#" ? href : "/case-studies/MAI-case-study.pdf";
+    // Returning visitor (already filled the gate once) — open the PDF directly.
+    if (isCaseStudyUnlocked()) {
+      try {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      } catch {
+        // fall through to the gated modal if the popup was blocked
+      }
+    }
     const name = url.split("/").pop() || "MAI-case-study.pdf";
     setPdfUrl(url);
     setPdfName(name);
@@ -459,6 +485,7 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
   const bgImg = "/applications/wins-bg.webp";
 
   const rawCards = Array.isArray(data?.cards) ? data.cards : [];
+  const verticalLabels = slug ? VERTICAL_CARD_LABELS[slug] : undefined;
   const cards =
     rawCards.length > 0
       ? rawCards.map((c: any, i: number) => {
@@ -510,7 +537,9 @@ export function ApplicationsPageWins({ data }: { data?: any; slug?: string }) {
             buttons,
           };
         })
-      : CARDS;
+      : verticalLabels
+        ? CARDS.filter((c) => verticalLabels.includes(c.label))
+        : CARDS;
 
   return (
     <section

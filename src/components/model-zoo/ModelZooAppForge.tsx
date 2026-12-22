@@ -301,8 +301,6 @@ export function ModelZooAppForge({
       <div className="hidden" aria-hidden="true">
         <img src={STEP_ARTICLE.pair} alt="" loading="eager" />
         <img src={STEP_ARTICLE.flash} alt="" loading="eager" />
-        <link rel="preload" as="video" href="/videos/electronica-tv-01-v03-alpha.mp4" type='video/mp4; codecs="hvc1"' />
-        <link rel="preload" as="video" href="/videos/electronica-tv-01-v03.webm" type="video/webm" />
       </div>
 
       {/* MOBILE (<600px) */}

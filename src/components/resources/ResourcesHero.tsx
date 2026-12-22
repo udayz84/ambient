@@ -118,7 +118,7 @@ export function ResourcesHero({ data, onSearch, articles = [] }: ResourcesHeroPr
           data-node-id="2379:1627"
         >
           <div className="relative w-[810px] px-[10px]">
-            <GradientTitle
+            <GradientTitle as="h1"
               nodeId="2379:1628"
               gradientDeg="118.129deg"
               className="w-[810px] text-center"

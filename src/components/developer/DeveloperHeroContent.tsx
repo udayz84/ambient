@@ -24,7 +24,7 @@ const DEFAULT_SECONDARY_LABEL = "Read the Documentation";
  * Figma 2438:4563 — Developer hero text content.
  * Vertical stack (gap 24px): Section Title · Description · CTA row.
  */
-export function DeveloperHeroContent({ data, briefForm }: { data?: any; briefForm?: any }) {
+export function DeveloperHeroContent({ data }: { data?: any }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalContext, setModalContext] = useState<"sdk" | "docs">("sdk");
   const heading = data?.heading || DEFAULT_HEADING;
@@ -52,7 +52,7 @@ export function DeveloperHeroContent({ data, briefForm }: { data?: any; briefFor
           data-node-id="2438:4565"
         >
           <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-          <h2
+          <h1
             ref={fitRef}
             className={`${gilroyMedium.className} not-italic [word-break:break-word] relative bg-clip-text text-[46px] font-medium leading-[49px] text-transparent`}
             style={{ backgroundImage: HERO_TITLE_GRADIENT }}
@@ -62,7 +62,7 @@ export function DeveloperHeroContent({ data, briefForm }: { data?: any; briefFor
                 {line}
               </span>
             ))}
-          </h2>
+          </h1>
         </div>
       </div>
 
@@ -102,7 +102,6 @@ export function DeveloperHeroContent({ data, briefForm }: { data?: any; briefFor
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         formContext={modalContext}
-        config={modalContext === "sdk" ? briefForm : undefined}
         pdfUrl={modalContext === "docs" ? "/Technical-Documents-Ambient-Scientific.zip" : undefined}
         pdfName={modalContext === "docs" ? "Technical-Documents-Ambient-Scientific.zip" : undefined}
       />

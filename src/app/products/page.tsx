@@ -31,11 +31,18 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
-    title: "Products | Ambient Scientific",
-    description:
-      "The world's first energy-aware AI processor running real neural networks, not rule-based shortcuts, at microwatt power. Built on the A-Cube architecture.",
-  });
+  // Production serves this page at /product (/products 301s there) — force
+  // the canonical to that final URL; the CMS still stores the old /products
+  // slug (Pointer 13).
+  return buildMetadata(
+    seo,
+    {
+      title: "Products | Ambient Scientific",
+      description:
+        "The world's first energy-aware AI processor running real neural networks, not rule-based shortcuts, at microwatt power. Built on the A-Cube architecture.",
+    },
+    { canonicalUrl: "/product" }
+  );
 }
 
 /**

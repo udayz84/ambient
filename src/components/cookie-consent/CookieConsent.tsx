@@ -80,17 +80,17 @@ export function CookieConsent({
       data-node-id="cookie-consent"
       data-name="Cookie consent banner"
     >
-      <div className="relative flex w-full flex-col gap-[14px] border-[0.5px] border-solid border-[rgba(240,240,240,0.3)] bg-[#141414] px-[20px] py-[18px] shadow-[0px_24px_64px_0px_rgba(0,0,0,0.65)]">
+      <div className="relative flex w-full flex-col gap-[14px] border-[0.5px] border-solid border-[rgba(240,240,240,0.3)] bg-[#141414] px-[20px] py-[18px] shadow-[0px_24px_64px_0px_rgba(0,0,0,0.65)] max-[599px]:gap-[10px] max-[599px]:px-[14px] max-[599px]:py-[12px]">
         <Corners />
 
         <div className="flex flex-col gap-[4px]">
           <p
-            className={`${gilroySemiBold.className} text-[16px] leading-[22px] text-white not-italic`}
+            className={`${gilroySemiBold.className} text-[16px] leading-[22px] text-white not-italic max-[599px]:text-[14px] max-[599px]:leading-[19px]`}
           >
             We value your privacy
           </p>
           <p
-            className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-[#a4a4a4] not-italic [word-break:break-word]`}
+            className={`${interRegular.className} text-[12px] leading-[18px] font-normal text-[#a4a4a4] not-italic [word-break:break-word] max-[599px]:text-[11px] max-[599px]:leading-[15px]`}
           >
             {`We use cookies to enhance your experience, analyse site traffic, and personalise content. See our `}
             <a
@@ -107,14 +107,14 @@ export function CookieConsent({
           <button
             type="button"
             onClick={() => choose("rejected")}
-            className={`${gilroySemiBold.className} relative flex h-[40px] flex-1 cursor-pointer items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.3)] px-[16px] text-[13px] leading-[normal] font-medium whitespace-nowrap text-white uppercase not-italic hover:bg-white/5`}
+            className={`${gilroySemiBold.className} relative flex h-[40px] max-[599px]:h-[36px] flex-1 cursor-pointer items-center justify-center border-[0.5px] border-solid border-[rgba(240,240,240,0.3)] px-[16px] text-[13px] leading-[normal] font-medium whitespace-nowrap text-white uppercase not-italic hover:bg-white/5`}
           >
             Reject
           </button>
           <button
             type="button"
             onClick={() => choose("accepted")}
-            className={`${gilroySemiBold.className} relative flex h-[40px] flex-1 cursor-pointer items-center justify-center overflow-hidden px-[16px] text-[13px] leading-[normal] font-medium whitespace-nowrap text-white uppercase not-italic ${GREEN_CTA_SHADOW}`}
+            className={`${gilroySemiBold.className} relative flex h-[40px] max-[599px]:h-[36px] flex-1 cursor-pointer items-center justify-center overflow-hidden px-[16px] text-[13px] leading-[normal] font-medium whitespace-nowrap text-white uppercase not-italic ${GREEN_CTA_SHADOW}`}
           >
             <span
               aria-hidden

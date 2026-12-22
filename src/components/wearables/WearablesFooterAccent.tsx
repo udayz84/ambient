@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { gilroyMedium, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
+import { normalizeContactAnchor } from "@/lib/links";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { useFitText } from "../shared/FitText";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
@@ -30,13 +31,13 @@ const PANELS: PanelData[] = [
     title: "Discuss Your Product Roadmap",
     body: "Explore how Ambient AI can unlock new capabilities in your wearable product. Strategic planning session with our applications team.",
     cta: "Schedule Strategy Call",
-    href: "/contact#calendar",
+    href: normalizeContactAnchor("/contact#calendar"),
   },
   {
     title: "Talk to a Hardware Engineer",
     body: "Be the first to access our upcoming Vision, Sound, and Industrial modules.",
     cta: "Schedule Technical Review",
-    href: "/contact#calendar",
+    href: normalizeContactAnchor("/contact#calendar"),
   },
 ];
 
@@ -151,7 +152,7 @@ export function WearablesFooterAccent({ data }: { data?: any }) {
       title: p.title || fb.title,
       body: p.body || fb.body,
       cta: p.cta_label || fb.cta,
-      href: p.cta_href || fb.href || "/contact#calendar",
+      href: normalizeContactAnchor(p.cta_href) || fb.href || "/contact#calendar",
     };
   });
   return (
@@ -207,7 +208,7 @@ export function WearablesFooterAccent({ data }: { data?: any }) {
               </p>
               {/* CTA */}
               <Link
-                href={panel.href || "/contact#calendar"}
+                href={normalizeContactAnchor(panel.href) || "/contact#calendar"}
                 className={`${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 cursor-pointer items-center justify-center transition-opacity duration-200 hover:opacity-90 active:opacity-80 ${CTA_SHADOW}`}
               >
                 <span

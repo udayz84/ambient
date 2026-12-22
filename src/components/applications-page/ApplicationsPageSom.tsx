@@ -7,6 +7,7 @@ import { gilroyMedium, interRegular } from "../hero/fonts";
 import { Corners } from "../shared/Corners";
 import { useFitText } from "../shared/FitText";
 import { mediaUrl } from "@/lib/strapi";
+import { normalizeContactAnchor } from "@/lib/links";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 
@@ -203,7 +204,11 @@ export function ApplicationsPageSom({ data }: { data?: any }) {
 
   const secondary = {
     label: data?.secondary_button?.label || "Discuss Your Use Case",
-    href: data?.secondary_button?.href && data.secondary_button.href !== "#" ? data.secondary_button.href : "/contact#calendar",
+    href:
+      normalizeContactAnchor(data?.secondary_button?.href) &&
+      data.secondary_button.href !== "#"
+        ? normalizeContactAnchor(data.secondary_button.href)
+        : "/contact#calendar",
   };
   const statusPill = data?.status_pill || FALLBACK_STATUS_PILL;
 

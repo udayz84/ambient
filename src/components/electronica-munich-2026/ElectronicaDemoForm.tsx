@@ -115,6 +115,7 @@ export function ElectronicaDemoForm({
     }
 
     setIsSubmitting(true);
+    let serverError: string | null = null;
     try {
       const details = isVirtual
         ? "Not attending CES 2027 | Virtual demo requested"
@@ -127,7 +128,7 @@ export function ElectronicaDemoForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
-          formKey: "electronica-evalkit",
+          formKey: "ces-2027-demo",
           firstName: firstName || undefined,
           lastName: lastName || undefined,
           demoType: isVirtual ? "virtual" : "onsite",
@@ -140,18 +141,21 @@ export function ElectronicaDemoForm({
           details: details || undefined,
           consent: subscribed,
           tags: isVirtual
-            ? ["ces-2027", "electronica-evalkit", "virtual-demo"]
-            : ["ces-2027", "electronica-evalkit"],
+            ? ["ces-2027", "ces-2027-demo", "virtual-demo"]
+            : ["ces-2027", "ces-2027-demo"],
         }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        throw new Error(data?.error ?? "Submission failed");
+        // Surface the server's message (e.g. the business-email rule) — not a generic error.
+        serverError = data?.error ?? null;
+        throw new Error(serverError ?? "Submission failed");
       }
     } catch (err) {
       console.error("[electronica-demo-form] submit error:", err);
       setError(
-        "Something went wrong while submitting. Please try again in a moment.",
+        serverError ??
+          "Something went wrong while submitting. Please try again in a moment.",
       );
       setIsSubmitting(false);
       return;

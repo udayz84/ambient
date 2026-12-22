@@ -54,7 +54,7 @@ function PartnerLogoStat({
           }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <img loading="lazy" decoding="async"
             src={slot.src}
             alt={slot.name || "Partner"}
             className="block max-h-full max-w-full object-contain"

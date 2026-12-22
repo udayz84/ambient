@@ -315,7 +315,7 @@ export function TechnologyPageHero({
             gradientDeg={TITLE_GRADIENT_DEG}
             nodeId="2931:1428"
             className="h-[98px] w-[525.32px]"
-          >
+           as="h1">
             {titleText}
           </GradientTitle>
         </div>
