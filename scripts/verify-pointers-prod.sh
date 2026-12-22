@@ -12,6 +12,8 @@
 # MANUAL and skipped automatically.
 # =============================================================================
 BASE_URL="${BASE_URL:-https://www.ambientscientific.ai}"
+# API/probe calls target the canonical www host directly (the apex host 301s here)
+WWW_URL="$(echo "$BASE_URL" | sed 's|//ambientscientific.ai|//www.ambientscientific.ai|')"
 BASE_URL="${BASE_URL%/}"
 OG_STRICT="${OG_STRICT:-1}"   # OG_STRICT=0 → don't require og:image HTTP 200 (local dry-run)
 APEX_CHECK="${APEX_CHECK:-1}" # APEX_CHECK=1 → test apex→www 301 (needs prod DNS)
@@ -89,7 +91,7 @@ ok  "2a" "Panel CTA present ('Download Models Zoo')" && { has "mz" "Download Mod
 ok  "2b" "Confirmation copy shipped ('Your Model Zoo download has started.')" && { has "mz" "Your Model Zoo download has started."; } || fail "2b" "confirmation copy missing"
 ok  "2c" "File meta shipped ('1.55 GB · Windows installer')" && { has "mz" "1.55 GB"; } || fail "2c" "meta missing"
 ok  "2d" "Email-link UI shipped ('Email me this download link')" && { has "mz" "Email me this download link"; } || fail "2d" "email-link button missing"
-r="$(post "$BASE_URL/api/email-download-link" '{"email":"test@gmail.com"}' | head -c 200)"
+r="$(post "$WWW_URL/api/email-download-link" '{"email":"test@gmail.com"}' | head -c 200)"
 case "$r" in *'"ok":false'*"work email"*) ok "2e" "email-link API validates business email (4xx, no email sent): $(echo "$r" | head -c 60)…";; *) fail "2e" "email-link API unexpected response: $r";; esac
 man  "2f" "Happy-path email delivery (SMTP) + developer track lead in Strapi — needs a real submit"
 
@@ -107,7 +109,7 @@ echo "[P4] CES form: own formKey + consumer emails + real error copy"
 page_with_chunks "/CES-2027" "ces"
 ok  "4a" "Own formKey shipped ('ces-2027-demo')" && { has "ces" "ces-2027-demo"; } || fail "4a" "ces-2027-demo missing"
 ok  "4b" "Legacy key gone from the form ('electronica-evalkit')" && { not_has "ces" "electronica-evalkit"; } || warn "4b" "legacy key still referenced"
-r="$(post "$BASE_URL/api/newsletter" '{"email":"test@gmail.com","formKey":"newsletter"}' | head -c 200)"
+r="$(post "$WWW_URL/api/newsletter" '{"email":"test@gmail.com","formKey":"newsletter"}' | head -c 200)"
 case "$r" in *'"ok":false'*"work email"*) ok "4c" "Other forms still block Gmail (422 + business-email message): $(echo "$r" | head -c 60)…";; *) fail "4c" "newsletter blocking changed unexpectedly: $r";; esac
 man  "4d" "Gmail ACCEPTED on the CES form (happy path) — needs a real submit; ALSO requires the fix to be deployed"
 

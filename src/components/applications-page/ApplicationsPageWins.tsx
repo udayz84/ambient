@@ -11,6 +11,7 @@ import { RepelDots } from "../shared/RepelDots";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { useFitText } from "../shared/FitText";
 import { mediaUrl } from "@/lib/strapi";
+import { normalizeContactAnchor } from "@/lib/links";
 import { TabletScaleCanvas } from "../shared/TabletScaleCanvas";
 
 const TILE_BG =
@@ -528,9 +529,11 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
                 : i === 2
                 ? "/case-studies/Industrial-Case-study.pdf"
                 : "/case-studies/MAI-case-study.pdf";
-            const href = isCaseStudy && (!btn?.href || btn?.href === "#")
-              ? defaultPdf
-              : btn?.href || "#";
+            const href = normalizeContactAnchor(
+              isCaseStudy && (!btn?.href || btn?.href === "#")
+                ? defaultPdf
+                : btn?.href || "#"
+            );
             return {
               ...btn,
               label: isCaseStudy ? "READ CASE STUDY" : btn?.label,
