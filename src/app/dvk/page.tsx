@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Dvk } from "@/components/dvk/Dvk";
 import { getSingleType, getFooter } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Cranium Evaluation Kit | Ambient Scientific",
     description:
       "Validate real-time AI at microwatt power levels out of the box. The Cranium Evaluation Kit comes fully loaded with onboard sensors, rich I/O, and pre-integrated drivers.",
-  });
+  }), ...pageShareMetadata("/evk") };
 }
 
 export default async function DvkPage() {

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { ModelZoo } from "@/components/model-zoo/ModelZoo";
 import { getSingleType } from "@/lib/strapi";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export const metadata: Metadata = {
+  ...pageShareMetadata("/AI-Model-zoo"),
   title: "Model Zoo | Ambient Scientific",
   description:
     "A growing library of ready-to-run AI models open-source and Ambient-built, every model tuned to run on GPX at microwatt power. Plug one into your dev or eval kit and watch it work in seconds.",

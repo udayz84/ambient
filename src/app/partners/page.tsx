@@ -3,6 +3,7 @@ import { Partners } from "@/components/partners/Partners";
 import { mapPartnersPage } from "@/components/partners/partners-content";
 import { getSingleType } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   let seo: SeoData | null = null;
@@ -15,11 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Partners",
     description:
       "You bring the vision. Our partners help you build it. Find GPX-native partners across algorithms, firmware, hardware, design, and manufacturing wherever you build.",
-  });
+  }), ...pageShareMetadata("/partners") };
 }
 
 export default async function PartnersPage() {

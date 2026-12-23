@@ -975,4 +975,75 @@ tagged `product-datasheet` via the form key), PDF opens on submit.
 **Files changed:**
 - `src/components/model-zoo/ModelZooAppForge.tsx`
 - `src/components/model-zoo/ModelZooSteps.tsx`
+---
+
+## Pointer 24 — Client OG package adopted (per-page share tags + 21 share images)
+
+**Date:** 23 Dec 2026
+**Status:** ✅ Code done — ONE DEPENDENCY: the 21 images in the package's
+`images/` folder must be uploaded to the Blob container (`website-assets/og/`)
+before this deploy goes live, or og:image will 404 until they arrive.
+
+**Issue / context:**
+- The client sent a complete reviewed OG package: per-page share text, 21
+  branded 1200×630 share images (one per page + default), and a typed helper
+  (`og-metadata.ts`, strict-checked against Next 16.5) — checked against the
+  live site (80 sitemap URLs, none had og/twitter tags before our fix).
+- Our interim fix (single branded default image) is superseded by this
+  per-page package.
+
+**Fix — what was used and how (following the package README exactly):**
+1. **Helper adopted as `src/lib/og-metadata.ts`** (verbatim from the client,
+   type-checked strict, zero errors). Exports:
+   - `rootShareMetadata` — site-wide fallback for the ROOT layout (site name,
+     locale, default image). Deliberately NO og:url/og:title/og:description so
+     LinkedIn never shows the homepage preview for every page.
+   - `pageShareMetadata(path)` — reviewed og:title/description/image for every
+     static page (22 paths, including the verticals + /product + /AI-Model-zoo
+     served paths). Throws on unknown paths.
+   - `articleShareMetadata(article)` — per-article rule: og:title = full
+     article title; description = trimmed excerpt; image = the first
+     hero/featured/slug-hero image ≥1200px wide (landscape 1.5–2.4), else the
+     branded default.
+2. **Images → Blob** (client action): `images/*.jpg` → container
+   `website-assets`, folder `og/` →
+   `https://ambientwebasset.blob.core.windows.net/website-assets/og/<name>.jpg`
+   (must answer `200 image/jpeg` directly — /public files get a 308 to the
+   container, so the tag carries the final container URL, not a /public path).
+3. **Root layout** (`src/app/layout.tsx`): spreads `...rootShareMetadata`
+   (replaces the interim default og/twitter; keeps title/template/icons).
+4. **Every static page**: spreads `...pageShareMetadata("<served path>")`
+   after its existing buildMetadata — titles, descriptions, canonicals and
+   the P13 final-URL canonicals are untouched (the helper returns only
+   openGraph + twitter). Served paths used: /product, /AI-Model-zoo, /evk
+   (canonical for /dvk too), per the redirect table.
+5. **Verticals** (`applications/[slug]`): looks up
+   `/applications/<slug>` in the client's package — each vertical gets its own
+   reviewed entry; unknown slugs fall back to the site default.
+6. **Articles** (`article/[slug]`): spreads
+   `...articleShareMetadata(article)` — og:title = full article title,
+   description = trimmed excerpt, image = first landscape ≥1200px image
+   (hero → featured → slug-hero), type=article + published/modified times.
+7. `src/lib/seo.ts`: the fallback og:image for unlisted pages now points at
+   the Blob-hosted default (`og/default.jpg`) via `OG_IMAGE_BASE`.
+8. **Removed** `public/social/og-default.jpg` — the CI asset check requires
+   every /public asset to exist on Blob; the per-page images replace it, so
+   the release check passes again.
+
+**Order of operations (IMPORTANT):**
+1. Upload the 21 images from the package's `images/` folder to the blob
+   container `website-assets`, folder `og/` (Azure Portal → Storage browser,
+   or Storage Explorer) — before/with the deploy.
+2. Deploy (origin/cms auto-deploy).
+3. Verify: LinkedIn Post Inspector on /, /products, /CES-2027 → branded
+   per-page image + title/description. Use "Fetch again" if LinkedIn shows a
+   cached scrape.
+
+**Files changed:**
+- `src/lib/og-metadata.ts` (new — client helper, verbatim)
+- `src/app/layout.tsx` (rootShareMetadata spread)
+- 19 page files (pageShareMetadata spreads) + `applications/[slug]` vertical
+  lookup + `article/[slug]` articleShareMetadata
+- `src/lib/seo.ts` (fallback og:image → Blob default)
+- `public/social/og-default.jpg` (removed — replaced by per-page blob images)
 

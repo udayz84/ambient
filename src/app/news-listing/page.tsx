@@ -20,14 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "News | Ambient Scientific",
     description:
       "Press releases, news, and media resources from Ambient Scientific.",
-  });
+  }), ...pageShareMetadata("/news-listing") };
 }
 
 import { TabletScaleInit } from "@/components/shared/TabletScaleInit";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export default async function NewsListingPage() {
   let data: any = null;

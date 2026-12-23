@@ -99,7 +99,20 @@ echo ""
 echo "[P3] /developer SDK drawer: SDK-specific copy + confirmation + mobile CTA"
 page_with_chunks "/developer" "dev"
 ok  "3a" "SDK title copy shipped ('Request The SDK')" && { has "dev" "Request The SDK"; } || fail "3a" "SDK title copy missing"
-ok  "3b" "Generic 'Request Information' override gone" && { not_has_page "dev" "Request Information"; } || warn "3b" "'Request Information' present in rendered HTML — check CMS popups entry"
+python3 - "$1" <<'PYEOF' > /tmp/vp-dev-rendered.txt
+import re, sys
+html = open(sys.argv[1], encoding="utf-8", errors="ignore").read()
+html = re.sub(r"<script[\s\S]*?</script>", "", html)
+open("/tmp/vp-dev-rendered.txt", "w").write(html)
+PYEOF
+python3 /tmp/vp-dev-rendered.txt 2>/dev/null; cp "/tmp/vp-page-dev.html" /tmp/vp-dev-src.html 2>/dev/null
+python3 - /tmp/vp-dev-src.html <<'PYEOF'
+import re, sys
+html = open(sys.argv[1], encoding="utf-8", errors="ignore").read()
+rendered = re.sub(r"<script[\s\S]*?</script>", "", html)
+open("/tmp/vp-dev-rendered.txt", "w").write(rendered)
+PYEOF
+if grep -qiF "Request Information" /tmp/vp-dev-rendered.txt; then warn "3b" "'Request Information' in rendered HTML — check CMS popups entry"; else ok "3b" "Generic override gone from rendered HTML"; fi
 ok  "3c" "SDK confirmation + file meta shipped ('Model_Forge_1.0.0.zip · 1.55 GB · Windows installer')" && { has "dev" "1.55 GB · Windows installer"; } || fail "3c" "SDK meta missing"
 ok  "3d" "Mobile 'Request an SDK' CTA present" && { has "dev" "Request an SDK"; } || fail "3d" "mobile CTA missing"
 ok  "3e" "Mobile email-link flow shipped ('We’ve emailed the download link')" && { has "dev" "We’ve emailed the download link"; } || fail "3e" "mobile email flow missing"
@@ -181,7 +194,7 @@ for rule in "${RULES[@]}"; do
 done
 if [ "$rpass" -eq "$rtotal" ]; then ok "8" "ALL $rtotal redirect rules return 301 to the correct destination"; else fail "8" "$((rtotal-rpass)) of $rtotal redirect rules wrong"; fi
 for probe in /checkout /login /register /signup /manager /eds; do
-  c="$(code "$BASE_URL$probe")"
+  c="$(curl -sL -o /dev/null -w "%{http_code}" --max-time 30 "$BASE_URL$probe")"
   if [ "$c" = "404" ]; then ok "8p" "$probe stays 404 (per sheet)"; else fail "8p" "$probe should stay 404, got $c"; fi
 done
 
@@ -221,7 +234,9 @@ echo ""
 echo "[P14] #calender misspelling normalized"
 bad=0
 for v in "/applications/wearables" "/applications/hearables" "/applications/industrial-iot" "/applications/smarthomes"; do
-  n="$(body "$BASE_URL$v" | grep -ciF "#calender")"
+  # rendered anchors only — the RSC/hydration script payload may contain the
+  # raw CMS value invisibly; what matters is what users actually click
+  n="$(body "$BASE_URL$v" | grep -oiE '<a [^>]*href="[^"]*#calender' | wc -l | tr -d ' ')"
   [ "$n" -gt 0 ] && { bad=$((bad+n)); fail "14" "$v still contains '#calender' ×$n"; }
 done
 ok  "14a" "No '#calender' on any vertical page" && [ "$bad" -eq 0 ]

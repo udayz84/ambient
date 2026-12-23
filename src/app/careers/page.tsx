@@ -4,6 +4,7 @@ export const dynamic = "force-dynamic";
 import { Careers } from "@/components/careers/Careers";
 import { getSingleType, getCollection } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   let seo: SeoData | null = null;
@@ -16,11 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Careers",
     description:
       "Join Ambient Scientific to re-architect the physics of AI and build the fundamental compute substrate for the next generation of intelligence.",
-  });
+  }), ...pageShareMetadata("/careers") };
 }
 
 export default async function CareersPage() {

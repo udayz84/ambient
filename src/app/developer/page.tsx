@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageShareMetadata } from "@/lib/og-metadata";
 import { DeveloperHero } from "@/components/developer/DeveloperHero";
 import { DeveloperCodeSection } from "@/components/developer/DeveloperCodeSection";
 import { DeveloperPipeline } from "@/components/developer/DeveloperPipeline";
@@ -20,11 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Developer | Ambient Scientific",
     description:
       "ModelForge bridges training and deployment. Quantize, compile, and merge neural networks with your firmware model to deployment in 15 minutes.",
-  });
+  }), ...pageShareMetadata("/developer") };
 }
 
 import { DeveloperModelZoo } from "@/components/developer/DeveloperModelZoo";

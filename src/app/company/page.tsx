@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Company } from "@/components/company/Company";
 import { getSingleType } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   let seo: SeoData | null = null;
@@ -14,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Company",
     description:
       "A new paradigm for efficient AI compute. We build energy-aware, programmable, mixed-signal AI processors that unlock orders-of-magnitude improvements in performance-per-watt.",
-  });
+  }), ...pageShareMetadata("/company") };
 }
 
 export default async function CompanyPage() {

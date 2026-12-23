@@ -14,6 +14,7 @@
  */
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
+import { OG_IMAGE_BASE } from "@/lib/og-metadata";
 
 /**
  * Resolve a canonical URL value from Strapi into an absolute URL. Already
@@ -58,7 +59,7 @@ type Fallback = {
  * to the provided defaults for any missing/empty field.
  */
 /** Default social share image (1200×630, brand-styled). */
-export const DEFAULT_OG_IMAGE = "/social/og-default.jpg";
+export const DEFAULT_OG_IMAGE = OG_IMAGE_BASE + "default.jpg";
 
 /** Per-page overrides that win over the CMS seo component when provided. */
 export type MetadataOverrides = {

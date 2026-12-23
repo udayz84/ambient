@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Metadata } from "next";
+import { pageShareMetadata } from "@/lib/og-metadata";
 import { SomHero } from "@/components/som-page/SomHero";
 import { SomFeatures } from "@/components/som-page/SomFeatures";
 import { SomFamily } from "@/components/som-page/SomFamily";
@@ -26,11 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "SOM | Ambient Scientific",
     description:
       "Avoid custom RF and power management. Use our pre-engineered System-on-Modules (SOMs) for your edge AI deployments.",
-  });
+  }), ...pageShareMetadata("/SOM") };
 }
 
 import { SomDeployPath } from "@/components/som-page/SomDeployPath";

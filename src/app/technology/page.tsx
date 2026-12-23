@@ -10,6 +10,7 @@ import { TechnologyPageBottomCta } from "@/components/technology-page/Technology
 import { TabletScaleInit } from "@/components/shared/TabletScaleInit";
 import { getSingleType } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   let seo: SeoData | null = null;
@@ -22,11 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Technology | Ambient Scientific",
     description:
       "The GPX architecture energy-aware AI processing technology from Ambient Scientific.",
-  });
+  }), ...pageShareMetadata("/technology") };
 }
 
 export default async function TechnologyPage() {

@@ -9,6 +9,7 @@ import { ApplicationsPageModelZoo } from "@/components/applications-page/Applica
 import { TabletScaleInit } from "@/components/shared/TabletScaleInit";
 import { getSingleType } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   let seo: SeoData | null = null;
@@ -21,11 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Applications | Ambient Scientific",
     description:
       "From microwatt edge sensors running on coin cells to air-cooled high-performance compute arrays, the GPX architecture scales seamlessly across the physical world.",
-  });
+  }), ...pageShareMetadata("/applications") };
 }
 
 export default async function ApplicationsPage() {

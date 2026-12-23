@@ -12,6 +12,7 @@ import { ApplicationsPageWins } from "@/components/applications-page/Application
 import { TabletScaleInit } from "@/components/shared/TabletScaleInit";
 import { getCollection, buildPopulate, getApplicationPages } from "@/lib/strapi";
 import { buildMetadata, type SeoData, resolveCanonical } from "@/lib/seo";
+import { SHARE_PAGES, pageShareMetadata } from "@/lib/og-metadata";
 
 function normalizeSlug(slug: string): string {
   if (slug === "smart-homes" || slug === "smarthome" || slug === "smart_homes") {
@@ -110,10 +111,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   // Self-referencing canonical on the primary vertical path + the vertical's
   // own description (see VERTICAL_SEO note above).
-  return buildMetadata(seo, verticalSeo, {
-    canonicalUrl: resolveCanonical(`/applications/${verticalSeo.primarySlug}`),
-    description: verticalSeo.description,
-  });
+  const sharePath = `/applications/${strapiSlug}`;
+  const shareEntry = SHARE_PAGES.find((x) => x.path === sharePath);
+  return {
+    ...buildMetadata(seo, verticalSeo, {
+      canonicalUrl: resolveCanonical(`/applications/${verticalSeo.primarySlug}`),
+      description: verticalSeo.description,
+    }),
+    ...(shareEntry ? pageShareMetadata(sharePath) : {}),
+  };
 }
 
 export default async function ApplicationPage({ params }: { params: Promise<{ slug: string }> }) {

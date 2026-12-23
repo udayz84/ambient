@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getCollection } from "@/lib/strapi";
 import { ArticleDetail } from "@/components/article/ArticleDetail";
 import { buildMetadata } from "@/lib/seo";
+import { articleShareMetadata, type ShareArticle } from "@/lib/og-metadata";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -26,10 +27,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     shareImage: article.featured_image,
   };
 
-  return buildMetadata(seo, {
+  // Per-article share tags (client OG package): og:title uses the full
+  // article title; the image is the first hero/featured/slug-hero image at
+  // least 1200px wide (landscape), else the branded default.
+  const articleShare = articleShareMetadata({
     title: article.title,
-    description: article.excerpt,
+    slug: article.slug,
+    excerpt: article.excerpt,
+    alt: article.alt,
+    date: article.date,
+    updatedAt: article.updatedAt,
+    hero_image: article.hero_image,
+    featured_image: article.featured_image,
+    slug_hero_image: article.slug_hero_image,
+    seo: { meta_description: article.seo?.metaDescription ?? null },
   });
+
+  return {
+    ...buildMetadata(seo, {
+      title: article.title,
+      description: article.excerpt,
+    }),
+    ...articleShare,
+  };
 }
 
 export default async function ArticlePage({ params }: Props) {

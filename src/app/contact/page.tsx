@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Contact } from "@/components/contact/Contact";
 import { getSingleType, mediaUrl } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   let seo: SeoData | null = null;
@@ -14,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Contact",
     description:
       "Get in touch with Ambient Scientific engineering, commercial, and support teams.",
-  });
+  }), ...pageShareMetadata("/contact") };
 }
 
 export default async function ContactPage() {

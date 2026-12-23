@@ -4,6 +4,7 @@ import { Resources } from "@/components/resources/Resources";
 import { buildArticles } from "@/components/resources/resources-data";
 import { getCollection, getSingleType } from "@/lib/strapi";
 import { buildMetadata, type SeoData } from "@/lib/seo";
+import { pageShareMetadata } from "@/lib/og-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   let seo: SeoData | null = null;
@@ -16,11 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Resources",
     description:
       "Explore whitepapers, architectural deep-dives, case studies, and performance data from Ambient Scientific.",
-  });
+  }), ...pageShareMetadata("/resources") };
 }
 
 export default async function ResourcesPage() {

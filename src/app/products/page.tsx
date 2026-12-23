@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Metadata } from "next";
+import { pageShareMetadata } from "@/lib/og-metadata";
 import { ProductsHero } from "@/components/products-page/ProductsHero";
 import { ProductsFeatures } from "@/components/products-page/ProductsFeatures";
 import { ProductsAlwaysOn } from "@/components/products-page/ProductsAlwaysOn";
@@ -34,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Production serves this page at /product (/products 301s there) — force
   // the canonical to that final URL; the CMS still stores the old /products
   // slug (Pointer 13).
-  return buildMetadata(
+  return { ...buildMetadata(
     seo,
     {
       title: "Products | Ambient Scientific",
@@ -42,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
         "The world's first energy-aware AI processor running real neural networks, not rule-based shortcuts, at microwatt power. Built on the A-Cube architecture.",
     },
     { canonicalUrl: "/product" }
-  );
+  ), ...pageShareMetadata("/product") };
 }
 
 /**

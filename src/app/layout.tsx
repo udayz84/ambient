@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Metadata } from "next";
+import { rootShareMetadata } from "@/lib/og-metadata";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/navbar/Navbar";
@@ -45,13 +46,9 @@ export const metadata: Metadata = {
   },
   description:
     "Ambient Scientific builds energy-aware, programmable, mixed-signal AI processors that deliver orders-of-magnitude improvements in performance-per-watt from microwatt edge devices to hyperscaler cloud.",
-  openGraph: {
-    siteName: "Ambient Scientific",
-    locale: "en_US",
-    type: "website",
-    images: [{ url: "/social/og-default.jpg", width: 1200, height: 630, alt: "Ambient Scientific" }],
-  },
-  twitter: { card: "summary_large_image" },
+  // Site-wide share fallback (client OG package): per-page entries from
+  // lib/og-metadata override this wherever a page exports its own metadata.
+  ...rootShareMetadata,
   // Fresh URLs bypass previously cached redirects to missing Blob Storage files.
   icons: {
     icon: [{ url: "/icon.png?v=20261019", type: "image/png", sizes: "512x512" }],

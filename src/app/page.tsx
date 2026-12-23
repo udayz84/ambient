@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageShareMetadata } from "@/lib/og-metadata";
 import { Applications } from "@/components/applications/Applications";
 import { HomeModelZooKits } from "@/components/home-model-zoo-kits/HomeModelZooKits";
 import { DeveloperPlatform } from "@/components/developer-platform/DeveloperPlatform";
@@ -29,11 +30,11 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = null;
   }
-  return buildMetadata(seo, {
+  return { ...buildMetadata(seo, {
     title: "Ambient Scientific",
     description:
       "A new class of AI chips that unlocks richer intelligence from microwatt to hyperscaler cloud once constrained by power, space and legacy design tradeoffs.",
-  });
+  }), ...pageShareMetadata("/") };
 }
 
 export const dynamic = "force-dynamic";
