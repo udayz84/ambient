@@ -772,12 +772,14 @@ function ConfirmationStep({
         </div>
 
         <h2 className={`${gilroyMedium.className} text-center text-[30px] md:text-[38px] leading-[40px] md:leading-[47px] font-medium whitespace-nowrap text-white not-italic`}>
-          {config?.success_title ?? (
-            formContext === "sdk" && mobileSdkEmail
+          {/* SDK success copy is fixed per client spec — CMS popups carry generic
+              newsletter copy that must not override the download-ready message. */}
+          {formContext === "sdk"
+            ? mobileSdkEmail
               ? "Thank you!"
-              : formContext === "sdk"
-              ? "Your download is ready!"
-              : formContext === "docs"
+              : "Your download is ready!"
+            : config?.success_title ?? (
+            formContext === "docs"
               ? "Thank you!"
               : formContext === "case-study"
               ? "Thank you!"
@@ -790,31 +792,37 @@ function ConfirmationStep({
         </h2>
 
         <p className={`${interRegular.className} w-full md:w-[540px] text-center text-[12px] leading-[18px] font-normal text-[#a4a4a4] not-italic`}>
-          {config?.success_text ?? (downloadOptions?.length
-            ? "Thanks! Choose what you’d like to download below."
-            : formContext === "sdk" && mobileSdkEmail
-            ? mobileSdkEmail.sent
-              ? `We’ve emailed the download link to ${mobileSdkEmail.email}. It’s a 1.55 GB Windows installer, so it’s best opened on a computer.`
+          {formContext === "sdk" ? (
+            downloadOptions?.length
+              ? "Thanks! Choose what you’d like to download below."
+              : mobileSdkEmail
+              ? mobileSdkEmail.sent
+                ? `We’ve emailed the download link to ${mobileSdkEmail.email}. It’s a 1.55 GB Windows installer, so it’s best opened on a computer.`
+                : "We’ve received your request. We’ll email you the download link shortly."
+              : downloadStarted
+              ? "Your download has started. ModelForge SDK (1.55 GB) is downloading to your device."
               : "We’ve received your request. We’ll email you the download link shortly."
-            : downloadStarted
-            ? (formContext === "sdk"
-                ? "Your download has started. ModelForge SDK (1.55 GB) is downloading to your device."
-                : formContext === "docs"
-                ? "Your developer documentation (ZIP) is downloading to your device."
-                : formContext === "datasheet"
-                ? "Your datasheet is opening in a new tab."
-                : "Your case study PDF is opening in a new tab.")
-            : resolvedVariant
-            ? `We’ve received your interest in ${resolvedVariant}. Our team will keep you updated on availability and news.`
-            : formContext === "usecase"
-            ? "Someone from our team will connect with you shortly to discuss your use case."
-            : formContext === "evalkit" || formContext === "hardware-design"
-            ? "Someone from our team will connect with you shortly to help with your evaluation kit and use case."
-            : formContext === "som"
-            ? "We’ve received your interest in our System on Module (SOM). Our team will keep you updated on availability and news."
-            : formContext === "som-waitlist"
-            ? "You’re on the SOM waitlist. Our team will keep you updated on availability and news."
-            : "We’ve received your interest. Our team will keep you updated on the latest news and availability for our upcoming products.")}
+          ) : (
+            config?.success_text ?? (downloadOptions?.length
+              ? "Thanks! Choose what you’d like to download below."
+              : downloadStarted
+              ? (formContext === "docs"
+                  ? "Your developer documentation (ZIP) is downloading to your device."
+                  : formContext === "datasheet"
+                  ? "Your datasheet is opening in a new tab."
+                  : "Your case study PDF is opening in a new tab.")
+              : resolvedVariant
+              ? `We’ve received your interest in ${resolvedVariant}. Our team will keep you updated on availability and news.`
+              : formContext === "usecase"
+              ? "Someone from our team will connect with you shortly to discuss your use case."
+              : formContext === "evalkit" || formContext === "hardware-design"
+              ? "Someone from our team will connect with you shortly to help with your evaluation kit and use case."
+              : formContext === "som"
+              ? "We’ve received your interest in our System on Module (SOM). Our team will keep you updated on availability and news."
+              : formContext === "som-waitlist"
+              ? "You’re on the SOM waitlist. Our team will keep you updated on availability and news."
+              : "We’ve received your interest. Our team will keep you updated on the latest news and availability for our upcoming products.")
+          )}
         </p>
 
         {formContext === "sdk" && (downloadStarted || mobileSdkEmail) ? (

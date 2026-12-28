@@ -135,7 +135,7 @@ export function TechnologyMobile({ data }: { data?: any }) {
             {mediaUrl(data?.image) ? (
               <Image
                 src={mediaUrl(data?.image) as string}
-                alt={data?.image_alt || ""}
+                alt={data?.image_alt || "Ambient Scientific AI technology visual"}
                 fill
                 className="object-contain"
                 sizes="100vw"

@@ -3,6 +3,7 @@ export type GpxProduct = {
   label: string;
   description: string;
   chip_image?: any;
+  alt?: string;
 };
 
 export const GPX_PRODUCTS: GpxProduct[] = [

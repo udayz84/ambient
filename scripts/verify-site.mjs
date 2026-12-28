@@ -345,9 +345,19 @@ try {
 // Step 6: UI Section Rendering Audit (Local Dev / Test Server)
 console.log("\n--- Step 6: Auditing UI Section Rendering (Local Dev / Test Server) ---");
 
-async function fetchHttp(url, timeoutMs = 15000) {
+async function fetchHttp(url, timeoutMs = 15000, redirectsLeft = 3) {
   return new Promise((resolve) => {
     const req = http.get(url, { timeout: timeoutMs }, (res) => {
+      if (
+        redirectsLeft > 0 &&
+        (res.statusCode === 301 || res.statusCode === 302 || res.statusCode === 307 || res.statusCode === 308) &&
+        res.headers.location
+      ) {
+        const nextUrl = new URL(res.headers.location, url).toString();
+        res.resume();
+        resolve(fetchHttp(nextUrl, timeoutMs, redirectsLeft - 1));
+        return;
+      }
       let data = "";
       res.on("data", (chunk) => { data += chunk; });
       res.on("end", () => resolve({ status: res.statusCode, body: data }));

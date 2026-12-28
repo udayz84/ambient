@@ -63,7 +63,7 @@ export function MeasuredProofCard({
           {imageSrc ? (
             <Image
               src={imageSrc}
-              alt=""
+              alt={[metric, label].filter(Boolean).join(" ") || "Measured proof stat"}
               fill
               className={imageClassName}
               sizes={imageSizes}

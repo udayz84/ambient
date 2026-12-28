@@ -540,8 +540,8 @@ function ProductsHeroMobile({
               />
               <GreenCtaCorners />
             </a>
-            <a
-              href={secondary.href && secondary.href !== "#" ? secondary.href : "/GPX10-Pro-Product-Brief.pdf"}
+            <button
+              type="button"
               onClick={(e) => {
                 e.preventDefault();
                 onCtaClick(e, secondary.label);
@@ -555,7 +555,7 @@ function ProductsHeroMobile({
                 {secondary.label}
               </span>
               <Corners leftSrc={CORNER_LEFT} rightSrc={CORNER_RIGHT} />
-            </a>
+            </button>
           </div>
         </div>
       </div>

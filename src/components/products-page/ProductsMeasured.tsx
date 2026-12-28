@@ -898,14 +898,11 @@ export function ProductsMeasured({
           {/* ── CTA column — 4087:9003 (240 wide, gap=14) ── */}
           <div className="mx-auto mt-[32px] flex w-[240px] flex-col gap-[14px] pb-[16px]">
             {/* Primary — 240×48 */}
-            <a
-              href={datasheetHref}
-              onClick={(e) => {
-                e.preventDefault();
+            <button
+              type="button"
+              onClick={() => {
                 setDatasheetGateOpen(true);
               }}
-              target="_blank"
-              rel="noopener noreferrer"
               id="product_page_specifications_cta_download_datasheet"
               data-analytics-id="product_page_specifications_cta_download_datasheet"
               className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-[240px] shrink-0 cursor-pointer items-center justify-center overflow-hidden`}
@@ -920,7 +917,7 @@ export function ProductsMeasured({
               <CornerTick src={CTA_CORNER_R} placement="tr" />
               <CornerTick src={CTA_CORNER_R} placement="br" />
               <CornerTick src={CTA_CORNER_L} placement="bl" />
-            </a>
+            </button>
             {/* Secondary — 240×48 */}
             <a
               id="product_page_specifications_cta_read_architecture_whitepaper"

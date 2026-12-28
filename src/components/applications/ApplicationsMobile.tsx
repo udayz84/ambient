@@ -393,10 +393,9 @@ export function ApplicationsMobile({
               <div className="relative z-10 mt-[24px] flex w-full justify-center px-[20px]">
                 {imgSrc ? (
                   <img loading="lazy" decoding="async"
-                    alt=""
+                    alt={activeTabData?.hero_image_alt || activeTabData?.label || ""}
                     src={imgSrc}
                     className="h-auto max-h-[360px] w-[80%] object-contain drop-shadow-2xl"
-                    aria-hidden
                   />
                 ) : null}
               </div>

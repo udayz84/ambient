@@ -25,6 +25,7 @@ const EMPTY_PRODUCT: GpxProduct = {
   label: "",
   description: "",
   chip_image: null,
+  alt: "",
 };
 
 function getVirtualProduct(
@@ -181,11 +182,10 @@ function CarouselChipItem({
           <div className="relative size-full">
             {mediaUrl(product.chip_image) ? (
               <Image
-                alt=""
+                alt={product.alt || `${product.label} chip`}
                 src={mediaUrl(product.chip_image) as string}
                 fill
                 className="pointer-events-none object-bottom max-w-none"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -211,11 +211,10 @@ function CarouselChipItem({
           <div className="relative size-full">
             {mediaUrl(product.chip_image) ? (
               <Image
-                alt=""
+                alt={product.alt || `${product.label} chip`}
                 src={mediaUrl(product.chip_image) as string}
                 fill
                 className="pointer-events-none object-bottom max-w-none"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -292,6 +291,7 @@ export function PlatformScaleCarousel({ data }: { data?: any }) {
           label: p?.label || "",
           description: p?.description || "",
           chip_image: p?.chip_image || null,
+          alt: p?.alt || "",
         }))
       : [];
 

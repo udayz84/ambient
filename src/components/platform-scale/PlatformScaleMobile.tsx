@@ -19,6 +19,7 @@ const EMPTY_PRODUCT: GpxProduct = {
   label: "",
   description: "",
   chip_image: null,
+  alt: "",
 };
 
 function getVirtualProduct(
@@ -142,6 +143,7 @@ export function PlatformScaleMobile({ data }: { data?: any }) {
           label: p?.label || "",
           description: p?.description || "",
           chip_image: p?.chip_image || null,
+          alt: p?.alt || "",
         }))
       : [];
 
@@ -396,7 +398,7 @@ export function PlatformScaleMobile({ data }: { data?: any }) {
                         {mediaUrl(product.chip_image) ? (
                           <Image
                             src={mediaUrl(product.chip_image) as string}
-                            alt=""
+                            alt={product.alt || `${product.label} chip`}
                             fill
                             className="object-bottom"
                             sizes="188px"
@@ -416,7 +418,7 @@ export function PlatformScaleMobile({ data }: { data?: any }) {
                         {mediaUrl(product.chip_image) ? (
                           <Image
                             src={mediaUrl(product.chip_image) as string}
-                            alt=""
+                            alt={product.alt || `${product.label} chip`}
                             fill
                             className="object-contain object-bottom"
                             sizes={`${slot.width}px`}

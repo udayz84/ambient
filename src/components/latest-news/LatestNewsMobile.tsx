@@ -128,7 +128,7 @@ export function LatestNewsMobile({ data }: { data?: any }) {
                 ) : (
                   <Image
                     src={article.imageSrc}
-                    alt=""
+                    alt={article.title}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 85vw, 320px"

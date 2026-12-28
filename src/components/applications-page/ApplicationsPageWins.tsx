@@ -264,7 +264,7 @@ function WinCardMobile({
     >
       {/* Background image */}
       <div className="absolute inset-0 overflow-hidden">
-        <img loading="lazy" decoding="async" alt="" aria-hidden src={mobileImg} className="absolute inset-0 size-full object-contain p-[40px] -translate-y-[90px]" />
+        <img loading="lazy" decoding="async" alt={`${label} case study`} src={mobileImg} className="absolute inset-0 size-full object-contain p-[40px] -translate-y-[90px]" />
         <div className="absolute inset-0" style={{ backgroundImage: OVERLAY_2 }} />
       </div>
 
@@ -339,14 +339,13 @@ function WinCardMobile({
   );
 }
 
-function VisualWearable({ img = "/applications/wins-img-1.webp" }: { img?: string }) {
+function VisualWearable({ img = "/applications/wins-img-1.webp", alt = "" }: { img?: string; alt?: string }) {
   return (
     <div className="absolute left-[111.3px] top-[55.5px] flex size-[342.201px] items-center justify-center mix-blend-lighten">
       <div className="-scale-y-100 rotate-180">
         <div className="relative size-[342.201px]">
           <img loading="lazy" decoding="async"
-            alt=""
-            aria-hidden
+            alt={alt}
             src={img}
             className="absolute inset-0 size-full object-cover"
           />
@@ -360,13 +359,12 @@ function VisualWearable({ img = "/applications/wins-img-1.webp" }: { img?: strin
   );
 }
 
-function VisualMedical({ img = "/applications/wins-img-2.webp" }: { img?: string }) {
+function VisualMedical({ img = "/applications/wins-img-2.webp", alt = "" }: { img?: string; alt?: string }) {
   return (
     <div className="absolute left-[26.82px] top-[-31.2px] size-[389.396px] mix-blend-lighten">
       <div className="absolute inset-0 overflow-hidden">
         <img loading="lazy" decoding="async"
-          alt=""
-          aria-hidden
+          alt={alt}
           src={img}
           className="absolute inset-0 size-full object-contain px-[40px] pt-[80px] pb-[20px]"
         />
@@ -376,15 +374,14 @@ function VisualMedical({ img = "/applications/wins-img-2.webp" }: { img?: string
   );
 }
 
-function VisualAr({ img = "/applications/wins-img-3.webp" }: { img?: string }) {
+function VisualAr({ img = "/applications/wins-img-3.webp", alt = "" }: { img?: string; alt?: string }) {
   return (
     <div className="absolute left-[26.82px] top-[-31.2px] flex size-[389.396px] items-center justify-center mix-blend-lighten">
       <div className="-scale-y-100 rotate-180">
         <div className="relative size-[389.396px]">
           <div className="absolute inset-0 overflow-hidden">
             <img loading="lazy" decoding="async"
-              alt=""
-              aria-hidden
+              alt={alt}
               src={img}
               className="absolute inset-0 size-full object-contain scale-[0.85]"
             />
@@ -400,9 +397,9 @@ function VisualAr({ img = "/applications/wins-img-3.webp" }: { img?: string }) {
 }
 
 const WIN_VISUALS = [
-  <VisualWearable key="wearable" />,
-  <VisualMedical key="medical" />,
-  <VisualAr key="ar" />,
+  <VisualWearable key="wearable" alt="The Safety Win case study" />,
+  <VisualMedical key="medical" alt="The Women’s-Health Win case study" />,
+  <VisualAr key="ar" alt="The Industrial Win case study" />,
 ];
 
 const CARDS = [
@@ -504,10 +501,10 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
           const mobileImg = mediaUrl(c?.image) || CARDS[i]?.mobileImg || "/applications/wins-img-1.webp";
           
           let visual;
-          if (i === 0) visual = <VisualWearable img={mobileImg} key="wearable" />;
-          else if (i === 1) visual = <VisualMedical img={mobileImg} key="medical" />;
-          else if (i === 2) visual = <VisualAr img={mobileImg} key="ar" />;
-          else visual = <VisualWearable img={mobileImg} key={`extra-${i}`} />;
+          if (i === 0) visual = <VisualWearable img={mobileImg} alt={`${c?.label || CARDS[i]?.label || "Win"} case study`} key="wearable" />;
+          else if (i === 1) visual = <VisualMedical img={mobileImg} alt={`${c?.label || CARDS[i]?.label || "Win"} case study`} key="medical" />;
+          else if (i === 2) visual = <VisualAr img={mobileImg} alt={`${c?.label || CARDS[i]?.label || "Win"} case study`} key="ar" />;
+          else visual = <VisualWearable img={mobileImg} alt={`${c?.label || "Win"} case study`} key={`extra-${i}`} />;
 
           const fallbackButtons = CARDS[i]?.buttons || [];
           const cmsButtons =
@@ -558,11 +555,11 @@ export function ApplicationsPageWins({ data, slug }: { data?: any; slug?: string
             // CMS-driven cards (Pointer 23 — consistent images everywhere).
             visual:
               i === 0 ? (
-                <VisualWearable img={c.mobileImg} key={`fw-${i}`} />
+                <VisualWearable img={c.mobileImg} alt={`${c.label} case study`} key={`fw-${i}`} />
               ) : i === 1 ? (
-                <VisualMedical img={c.mobileImg} key={`fw-${i}`} />
+                <VisualMedical img={c.mobileImg} alt={`${c.label} case study`} key={`fw-${i}`} />
               ) : i === 2 ? (
-                <VisualAr img={c.mobileImg} key={`fw-${i}`} />
+                <VisualAr img={c.mobileImg} alt={`${c.label} case study`} key={`fw-${i}`} />
               ) : (
                 <VisualWearable img={c.mobileImg} key={`fw-${i}`} />
               ),

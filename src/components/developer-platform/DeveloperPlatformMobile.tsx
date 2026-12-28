@@ -60,7 +60,7 @@ function WideCard({
         >
           <Image
             src={imageSrc}
-            alt=""
+            alt={title}
             fill
             className="pointer-events-none object-contain"
             sizes="115px"
@@ -75,7 +75,7 @@ function WideCard({
         >
           <Image
             src={imageSrc}
-            alt=""
+            alt={title}
             fill
             className="pointer-events-none object-cover"
             sizes="192px"

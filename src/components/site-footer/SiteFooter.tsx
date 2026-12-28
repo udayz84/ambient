@@ -339,7 +339,7 @@ export function SiteFooter({
               {socialLinks.map((social) => (
                 <a key={social.platform} href={social.href} aria-label={social.label} className="block size-[24px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img loading="lazy" decoding="async" src={social.icon} alt="" className="block size-full object-contain" />
+                  <img loading="lazy" decoding="async" src={social.icon} alt={social.label} className="block size-full object-contain" />
                 </a>
               ))}
             </div>

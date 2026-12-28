@@ -53,7 +53,7 @@ export function LatestNewsCard({
             ) : (
               <Image
                 src={imageSrc}
-                alt=""
+                alt={title}
                 fill
                 className="absolute inset-0 size-full max-w-none object-cover object-center"
                 sizes={imageSizes}

@@ -69,6 +69,12 @@ export function ApplicationsHeroVisual({
     );
     return tab ? mediaUrl(tab?.hero_image) : null;
   };
+  const strapiHeroAlt = (label: string) => {
+    const tab = tabs.find(
+      (t) => (t?.label || "").toUpperCase() === label.toUpperCase()
+    );
+    return tab?.hero_image_alt || tab?.label || "";
+  };
   const strapiWatermark = (label: string) => {
     const tab = tabs.find(
       (t) => (t?.label || "").toUpperCase() === label.toUpperCase()
@@ -81,6 +87,7 @@ export function ApplicationsHeroVisual({
       strapiHeroImage(activeTab) ||
       HERO_IMAGES[activeTab] ||
       "";
+    const imgAlt = strapiHeroAlt(activeTab);
 
     if (activeTab === "INDUSTRIAL") {
       return (
@@ -101,10 +108,9 @@ export function ApplicationsHeroVisual({
             {imgSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                alt=""
+                alt={imgAlt}
                 src={imgSrc}
                 className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -183,10 +189,9 @@ export function ApplicationsHeroVisual({
             {imgSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                alt=""
+                alt={imgAlt}
                 src={imgSrc}
                 className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -265,10 +270,9 @@ export function ApplicationsHeroVisual({
             {imgSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                alt=""
+                alt={imgAlt}
                 src={imgSrc}
                 className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -347,10 +351,9 @@ export function ApplicationsHeroVisual({
             {imgSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                alt=""
+                alt={imgAlt}
                 src={imgSrc}
                 className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -429,10 +432,9 @@ export function ApplicationsHeroVisual({
             {imgSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                alt=""
+                alt={imgAlt}
                 src={imgSrc}
                 className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -511,10 +513,9 @@ export function ApplicationsHeroVisual({
             {imgSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                alt=""
+                alt={imgAlt}
                 src={imgSrc}
                 className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                aria-hidden
               />
             ) : null}
           </div>
@@ -678,14 +679,13 @@ export function ApplicationsHeroVisual({
             {imgSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                alt=""
+                alt={imgAlt}
                 src={imgSrc}
                 className={
                   activeTab === "AUTOMOTIVE"
                     ? "pointer-events-none h-full w-auto max-w-none object-contain"
                     : "pointer-events-none max-h-[435px] max-w-full w-auto h-auto object-contain"
                 }
-                aria-hidden
               />
             ) : null}
           </div>
@@ -760,7 +760,7 @@ export function ApplicationsHeroVisual({
           const img = strapiHeroImage(t?.label) || HERO_IMAGES[t?.label] || "";
           return img ? (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img key={t.label} src={img} alt="" />
+            <img key={t.label} src={img} alt={t?.hero_image_alt || t?.label || ""} />
           ) : null;
         })}
       </div>

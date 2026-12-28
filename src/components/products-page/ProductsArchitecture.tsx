@@ -413,14 +413,11 @@ function ProductsArchitectureDesktop({
 
       {/* CTA Button */}
       <div className="mt-[32px] flex justify-center w-full">
-        <a
-          href="/GPX10-Pro-Datasheet.pdf"
-          onClick={(e) => {
-            e.preventDefault();
+        <button
+          type="button"
+          onClick={() => {
             onDatasheetClick();
           }}
-          target="_blank"
-          rel="noopener noreferrer"
           id="product_page_architecture_cta_download_datasheet"
           data-analytics-id="product_page_architecture_cta_download_datasheet"
           className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-auto min-w-[340px] px-[32px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-[1.02] cursor-pointer`}
@@ -451,7 +448,7 @@ function ProductsArchitectureDesktop({
             className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
           />
           <GreenCtaCorners />
-        </a>
+        </button>
       </div>
     </div>
   );
@@ -642,14 +639,11 @@ function ProductsArchitectureMobile({
 
           {/* ── CTA Button ── */}
           <div className="mt-[20px] flex justify-center w-full">
-            <a
-              href="/GPX10-Pro-Datasheet.pdf"
-              onClick={(e) => {
-                e.preventDefault();
+            <button
+              type="button"
+              onClick={() => {
                 onDatasheetClick();
               }}
-              target="_blank"
-              rel="noopener noreferrer"
               id="product_page_architecture_cta_download_datasheet_mobile"
               data-analytics-id="product_page_architecture_cta_download_datasheet_mobile"
               className={`${PRIMARY_CTA_SHADOW} ${gilroyMedium.className} relative flex h-[48px] w-full shrink-0 items-center justify-center overflow-hidden cursor-pointer`}
@@ -680,7 +674,7 @@ function ProductsArchitectureMobile({
                 className={`pointer-events-none absolute inset-0 rounded-[inherit] ${PRIMARY_CTA_INSET}`}
               />
               <GreenCtaCorners />
-            </a>
+            </button>
           </div>
         </div>
       </div>

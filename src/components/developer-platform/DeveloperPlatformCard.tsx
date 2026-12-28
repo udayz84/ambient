@@ -61,7 +61,7 @@ export function DeveloperPlatformCard({
         >
           <Image
             src={imageSrc}
-            alt=""
+            alt={title}
             fill
             className="pointer-events-none object-contain"
             sizes="128px"
@@ -80,7 +80,7 @@ export function DeveloperPlatformCard({
             loading="lazy"
             decoding="async"
             src={imageSrc}
-            alt=""
+            alt={title}
             className="size-full object-contain object-center"
           />
         </div>
