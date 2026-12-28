@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import { gilroySemiBold, interLight, interRegular } from "../hero/fonts";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import { popupField, type PopupConfig } from "@/lib/popup";
@@ -20,54 +21,226 @@ const DISMISSED_KEY = "newsletter-popup-dismissed";
 const SUBSCRIBED_KEY = "newsletter-popup-subscribed";
 
 export function NewsletterPopup({ config }: { config?: PopupConfig }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   // CMS copy from the footer relation; null = hardcoded fallbacks.
 
   useEffect(() => {
-    // Shows only after cookie consent is decided; stays dismissed for the rest of the
-    // session once closed or submitted.
+    if (open) return;
+    // Shows either after 10s staying in the hero section, or upon scrolling to
+    // the 4th section (60% scroll depth on pages with fewer than 4 sections).
+    // Stays dismissed for the rest of the session once closed or submitted.
     if (
       localStorage.getItem(SUBSCRIBED_KEY) ||
       sessionStorage.getItem(DISMISSED_KEY)
     )
       return;
 
-    let timer: number | undefined;
+    const HERO_DELAY_MS = 10000;
+    const STACKED_RETRY_MS = 5000;
+    const MAX_STACKED_RETRIES = 6;
+    let retryCount = 0;
+    let heroTimer: number | undefined;
+    let retryTimer: number | undefined;
+    let initRaf: number | undefined;
+    let sectionObserver: IntersectionObserver | undefined;
+    let hasTriggered = false;
+    let scrollListenerActive = false;
 
-    const tryShow = () => {
+    const clearHeroTimer = () => {
+      if (heroTimer !== undefined) {
+        window.clearTimeout(heroTimer);
+        heroTimer = undefined;
+      }
+    };
+
+    const cleanupTriggers = () => {
+      clearHeroTimer();
+      if (initRaf !== undefined) {
+        window.cancelAnimationFrame(initRaf);
+        initRaf = undefined;
+      }
+      if (sectionObserver) {
+        sectionObserver.disconnect();
+        sectionObserver = undefined;
+      }
+      if (scrollListenerActive) {
+        window.removeEventListener("scroll", onScroll);
+        scrollListenerActive = false;
+      }
+    };
+
+    // Every site modal locks body scroll while open — use that as the
+    // "another modal is in front" signal so the newsletter never stacks on
+    // top of other forms; retry a few times instead.
+    const tryOpen = () => {
       if (
+        localStorage.getItem(SUBSCRIBED_KEY) ||
+        sessionStorage.getItem(DISMISSED_KEY)
+      )
+        return;
+      if (document.body.style.overflow === "hidden") {
+        if (retryCount < MAX_STACKED_RETRIES) {
+          retryCount += 1;
+          retryTimer = window.setTimeout(tryOpen, STACKED_RETRY_MS);
+        }
+        return;
+      }
+      setOpen(true);
+    };
+
+    const triggerPopup = () => {
+      if (hasTriggered) return;
+      hasTriggered = true;
+      cleanupTriggers();
+      tryOpen();
+    };
+
+    const getPageSections = (): HTMLElement[] => {
+      const main = document.querySelector("main");
+      if (!main) return [];
+
+      const isVisibleBlock = (el: Element): el is HTMLElement => {
+        if (!(el instanceof HTMLElement)) return false;
+        const tag = el.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NAV") return false;
+        const style = window.getComputedStyle(el);
+        if (style.display === "none" || style.visibility === "hidden") return false;
+        return el.getBoundingClientRect().height >= 80;
+      };
+
+      let blocks = Array.from(main.children).filter(isVisibleBlock);
+
+      // Unwrap layout/scale wrappers (e.g. Partners, Contact, Developer) when
+      // <main> only has 1-2 visible wrapper containers around the sections.
+      for (let depth = 0; depth < 3 && blocks.length > 0 && blocks.length <= 2; depth++) {
+        const inner = blocks.flatMap((b) => Array.from(b.children).filter(isVisibleBlock));
+        if (inner.length <= blocks.length) break;
+        blocks = inner;
+      }
+
+      return blocks;
+    };
+
+    const isInHero = (heroEl: HTMLElement | null): boolean => {
+      if (!heroEl) return window.scrollY < 200;
+      return heroEl.getBoundingClientRect().bottom > window.innerHeight * 0.35;
+    };
+
+    const syncHeroTimer = (heroEl: HTMLElement | null) => {
+      if (hasTriggered) return;
+      if (isInHero(heroEl)) {
+        if (heroTimer === undefined) {
+          heroTimer = window.setTimeout(triggerPopup, HERO_DELAY_MS);
+        }
+      } else {
+        clearHeroTimer();
+      }
+    };
+
+    const onScroll = () => {
+      if (hasTriggered) return;
+      const sections = getPageSections();
+      const heroEl = sections[0] ?? null;
+      const fourthEl = sections.length >= 4 ? sections[3] : null;
+
+      syncHeroTimer(heroEl);
+
+      if (fourthEl) {
+        if (fourthEl.getBoundingClientRect().top <= window.innerHeight * 0.85) {
+          triggerPopup();
+        }
+      } else {
+        const scrollable =
+          document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollable > 0 && window.scrollY / scrollable >= 0.6) {
+          triggerPopup();
+        }
+      }
+    };
+
+    const armTriggers = () => {
+      if (
+        hasTriggered ||
         localStorage.getItem(SUBSCRIBED_KEY) ||
         sessionStorage.getItem(DISMISSED_KEY)
       )
         return;
       // Priority order: First cookie consent, then newsletter
       if (!getHasCookieConsentSnapshot()) return;
-      timer = window.setTimeout(() => setOpen(true), 600);
+
+      cleanupTriggers();
+
+      // Defer one frame so newly navigated page <main> sections are mounted.
+      initRaf = window.requestAnimationFrame(() => {
+        if (hasTriggered) return;
+        const sections = getPageSections();
+        const heroEl = sections[0] ?? null;
+        const fourthEl = sections.length >= 4 ? sections[3] : null;
+
+        syncHeroTimer(heroEl);
+
+        if (fourthEl) {
+          if (fourthEl.getBoundingClientRect().top <= window.innerHeight * 0.85) {
+            triggerPopup();
+            return;
+          }
+          if ("IntersectionObserver" in window) {
+            sectionObserver = new IntersectionObserver(
+              (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                  triggerPopup();
+                }
+              },
+              { threshold: 0.1 },
+            );
+            sectionObserver.observe(fourthEl);
+          }
+        } else {
+          const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+          if (scrollable > 0 && window.scrollY / scrollable >= 0.6) {
+            triggerPopup();
+            return;
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        scrollListenerActive = true;
+      });
     };
 
     if (getHasCookieConsentSnapshot()) {
       // Cookie consent already resolved on previous visit
-      timer = window.setTimeout(() => setOpen(true), 600);
+      armTriggers();
     }
 
-    // When cookie consent is chosen (accept/reject), show newsletter
+    // When cookie consent is chosen (accept/reject), arm newsletter triggers
     const unsubscribe = subscribeCookieConsent(() => {
-      tryShow();
+      armTriggers();
     });
 
     // If cookie banner is explicitly reopened, hide newsletter to prevent overlap
     const onCookieReopen = () => {
+      cleanupTriggers();
+      if (retryTimer !== undefined) {
+        window.clearTimeout(retryTimer);
+        retryTimer = undefined;
+      }
       setOpen(false);
     };
     window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, onCookieReopen);
 
     return () => {
-      if (timer) window.clearTimeout(timer);
+      cleanupTriggers();
+      if (retryTimer !== undefined) {
+        window.clearTimeout(retryTimer);
+      }
       unsubscribe();
       window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onCookieReopen);
     };
-  }, []);
+  }, [open, pathname]);
 
   const close = () => {
     setOpen(false);
