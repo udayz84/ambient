@@ -75,6 +75,7 @@ const FORM_NAME_MAP: Record<string, string> = {
   "resource-download": "Resource Download",
   "case-study": "Case Study Download",
   "whitepaper": "Whitepaper Download",
+  "documents-access": "Documents Access Form",
 };
 
 export async function POST(req: Request): Promise<Response> {
@@ -137,7 +138,11 @@ export async function POST(req: Request): Promise<Response> {
               "rchowdhury@ambientscientific.ai",
             ],
           }
-        : {}),
+        : formKey === "documents-access"
+          ? {
+              to: ["udayznanam@gmail.com"],
+            }
+          : {}),
     }).catch((err) => {
       console.error("[newsletter-mail] error:", err);
     });
