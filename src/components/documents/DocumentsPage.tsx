@@ -11,8 +11,8 @@ import {
 import { Corners } from "../shared/Corners";
 import { GreenCtaCorners } from "../shared/GreenCtaCorners";
 import {
-  DOCUMENTS_PROFILE_KEY,
-  DOCUMENTS_SUBMITTED_KEY,
+  DOCUMENTS_SESSION_PROFILE_KEY,
+  DOCUMENTS_SESSION_UNLOCKED_KEY,
   DocumentsAccessModal,
   type DocumentsUserProfile,
 } from "./DocumentsAccessModal";
@@ -33,8 +33,8 @@ export function DocumentsPage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
-    const alreadySubmitted = localStorage.getItem(DOCUMENTS_SUBMITTED_KEY);
-    if (alreadySubmitted) {
+    const alreadyUnlocked = sessionStorage.getItem(DOCUMENTS_SESSION_UNLOCKED_KEY);
+    if (alreadyUnlocked) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setHasAccess(true);
       setModalOpen(false);
@@ -85,43 +85,33 @@ export function DocumentsPage() {
             Browse and download all Ambient Scientific product briefs, whitepapers, case studies, documentation bundles, and SDK packages.
           </p>
 
-          {/* Filter pills + quick form trigger */}
-          <div className="mt-[8px] flex w-full flex-wrap items-center justify-between gap-[12px]">
-            <div className="flex flex-wrap items-center gap-[8px]" role="tablist" aria-label="Filter documents by format">
-              {(
-                [
-                  { id: "ALL", label: `All (${PROJECT_DOCUMENTS.length})` },
-                  { id: "PDF", label: `PDFs (${pdfCount})` },
-                  { id: "ZIP", label: `ZIP Archives (${zipCount})` },
-                ] as const
-              ).map((tab) => {
-                const active = filter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setFilter(tab.id)}
-                    className={`${interRegular.className} h-[38px] cursor-pointer border-[0.5px] px-[14px] text-[13px] leading-[18px] transition-colors ${
-                      active
-                        ? "border-[#53d824] bg-[rgba(46,119,20,0.3)] text-[#a8ed90]"
-                        : "border-[rgba(240,240,240,0.2)] bg-transparent text-[#b8b8b8] hover:border-[rgba(83,216,36,0.4)] hover:text-white"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className={`${interRegular.className} h-[38px] cursor-pointer border-[0.5px] border-[rgba(83,216,36,0.35)] bg-transparent px-[14px] text-[13px] text-[#a8ed90] transition-colors hover:border-[#53d824] hover:text-white`}
-            >
-              Update Details
-            </button>
+          {/* Filter pills */}
+          <div className="mt-[8px] flex w-full flex-wrap items-center gap-[8px]" role="tablist" aria-label="Filter documents by format">
+            {(
+              [
+                { id: "ALL", label: `All (${PROJECT_DOCUMENTS.length})` },
+                { id: "PDF", label: `PDFs (${pdfCount})` },
+                { id: "ZIP", label: `ZIP Archives (${zipCount})` },
+              ] as const
+            ).map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={`${interRegular.className} h-[38px] cursor-pointer border-[0.5px] px-[14px] text-[13px] leading-[18px] transition-colors ${
+                    active
+                      ? "border-[#53d824] bg-[rgba(46,119,20,0.3)] text-[#a8ed90]"
+                      : "border-[rgba(240,240,240,0.2)] bg-transparent text-[#b8b8b8] hover:border-[rgba(83,216,36,0.4)] hover:text-white"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </header>
 
@@ -136,23 +126,21 @@ export function DocumentsPage() {
         </section>
       </div>
 
-      <DocumentsAccessModal isOpen={modalOpen} onUnlocked={handleUnlocked} />
+      {modalOpen ? (
+        <DocumentsAccessModal isOpen={modalOpen} onUnlocked={handleUnlocked} />
+      ) : null}
     </main>
   );
 }
 
 function readStoredProfile(): DocumentsUserProfile | null {
   try {
-    const raw = localStorage.getItem(DOCUMENTS_PROFILE_KEY);
+    const raw = sessionStorage.getItem(DOCUMENTS_SESSION_PROFILE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<DocumentsUserProfile>;
     if (!parsed || typeof parsed !== "object") return null;
     return {
-      firstName: typeof parsed.firstName === "string" ? parsed.firstName : "",
-      lastName: typeof parsed.lastName === "string" ? parsed.lastName : "",
       email: typeof parsed.email === "string" ? parsed.email : "",
-      company: typeof parsed.company === "string" ? parsed.company : undefined,
-      notes: typeof parsed.notes === "string" ? parsed.notes : undefined,
     };
   } catch {
     return null;
@@ -170,15 +158,8 @@ function DocumentCard({ doc }: { doc: DocumentItem }) {
       keepalive: true,
       body: JSON.stringify({
         documentTitle: doc.title,
-        documentFormat: doc.format,
-        documentCategory: doc.category,
-        documentSize: doc.size,
         documentUrl: doc.href,
-        firstName: profile?.firstName,
-        lastName: profile?.lastName,
         email: profile?.email,
-        company: profile?.company,
-        notes: profile?.notes,
       }),
     }).catch(() => {
       /* non-blocking telemetry/notification */

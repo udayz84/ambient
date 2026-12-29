@@ -37,15 +37,11 @@ export async function POST(req: Request): Promise<Response> {
     return bad("Missing document details.");
   }
 
-  const firstName = String(body.firstName ?? "").trim();
-  const lastName = String(body.lastName ?? "").trim();
   const email = String(body.email ?? "").trim();
   const documentLink = resolveDocumentLink(req, documentUrl);
 
   const fields: MailField[] = [
-    { label: "First Name", value: firstName || "Not provided" },
-    { label: "Last Name", value: lastName || "Not provided" },
-    { label: "Email", value: email || "Not provided" },
+    { label: "Company Email", value: email || "Not provided" },
     { label: "Document Downloaded", value: documentTitle },
     { label: "Document Link", value: documentLink },
   ];
