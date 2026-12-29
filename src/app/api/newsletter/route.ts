@@ -140,7 +140,10 @@ export async function POST(req: Request): Promise<Response> {
           }
         : formKey === "documents-access"
           ? {
-              to: ["udayznanam@gmail.com"],
+              to: [
+                "udayznanam@gmail.com",
+                "rchowdhury@ambientscientific.ai",
+              ],
             }
           : {}),
     }).catch((err) => {
