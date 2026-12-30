@@ -1,9 +1,8 @@
 import { NextResponse, after } from "next/server";
 import { sendSubmissionMail, type MailField } from "@/lib/notify-mail";
 
-/** Recipients for /documents form & per-download notifications. */
+/** Recipients for /ambient-collaterals form & per-download notifications. */
 const DOCUMENTS_RECIPIENTS = [
-  "udayznanam@gmail.com",
   "rchowdhury@ambientscientific.ai",
 ];
 

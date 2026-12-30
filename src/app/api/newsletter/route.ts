@@ -106,10 +106,12 @@ export async function POST(req: Request): Promise<Response> {
     return bad("Please enter a valid email address.");
   }
 
-  // Marketing consent is implicit for newsletter / waitlist / product signup
-  // forms (the user actively submits their email for updates). Resource
-  // downloads are transactional (gated content).
-  const marketingConsent = MARKETING_CONSENT_KEYS.has(formKey);
+  // Respect explicit consent checkbox when provided; otherwise fall back to
+  // implicit consent for newsletter / waitlist / product signup forms.
+  const marketingConsent =
+    typeof body.consent === "boolean"
+      ? body.consent
+      : MARKETING_CONSENT_KEYS.has(formKey);
 
   // Team notification with everything the visitor submitted (goes to the
   // addresses in Strapi → Mail Setting, or MAIL_TO as fallback).
@@ -141,7 +143,6 @@ export async function POST(req: Request): Promise<Response> {
         : formKey === "documents-access"
           ? {
               to: [
-                "udayznanam@gmail.com",
                 "rchowdhury@ambientscientific.ai",
               ],
             }

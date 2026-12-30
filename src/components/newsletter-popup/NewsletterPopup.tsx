@@ -22,12 +22,15 @@ const SUBSCRIBED_KEY = "newsletter-popup-subscribed";
 
 export function NewsletterPopup({ config }: { config?: PopupConfig }) {
   const pathname = usePathname();
+  const isAmbientCollaterals = Boolean(
+    pathname?.toLowerCase().startsWith("/ambient-collaterals"),
+  );
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   // CMS copy from the footer relation; null = hardcoded fallbacks.
 
   useEffect(() => {
-    if (open) return;
+    if (isAmbientCollaterals || open) return;
     // Shows either after 10s staying in the hero section, or upon scrolling to
     // the 4th section (60% scroll depth on pages with fewer than 4 sections).
     // Stays dismissed for the rest of the session once closed or submitted.
@@ -240,7 +243,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
       unsubscribe();
       window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onCookieReopen);
     };
-  }, [open, pathname]);
+  }, [isAmbientCollaterals, open, pathname]);
 
   const close = () => {
     setOpen(false);
@@ -283,7 +286,7 @@ export function NewsletterPopup({ config }: { config?: PopupConfig }) {
     return () => window.clearTimeout(timer);
   }, [submitted]);
 
-  if (!open) return null;
+  if (isAmbientCollaterals || !open) return null;
   if (typeof document === "undefined") return null;
 
   return createPortal(

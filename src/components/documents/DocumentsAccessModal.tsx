@@ -29,6 +29,7 @@ export function DocumentsAccessModal({
   onUnlocked: () => void;
 }) {
   const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(true);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -78,8 +79,8 @@ export function DocumentsAccessModal({
           email: trimmedEmail,
           formKey: "documents-access",
           formTitle: "Documents Access",
-          sourcePage: "/documents",
-          consent: true,
+          sourcePage: "/ambient-collaterals",
+          consent: subscribed,
         }),
       });
 
@@ -206,6 +207,29 @@ export function DocumentsAccessModal({
                   {WORK_EMAIL_HELP_TEXT}
                 </p>
               </div>
+
+              <label className="flex cursor-pointer items-center gap-[12px]">
+                <span
+                  className={`relative flex size-[20px] shrink-0 items-center justify-center border-[0.5px] border-solid ${
+                    subscribed ? "border-[#6ced3f] bg-[#6ced3f]" : "border-[#4a4a4a] bg-transparent"
+                  }`}
+                >
+                  {subscribed && (
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  )}
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={subscribed}
+                    onChange={(e) => setSubscribed(e.target.checked)}
+                  />
+                </span>
+                <span className="text-[12px] leading-[18px] text-white">
+                  Sign up for news &amp; updates
+                </span>
+              </label>
 
               {error ? (
                 <p
