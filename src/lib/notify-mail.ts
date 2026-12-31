@@ -153,6 +153,14 @@ export const FORM_RECIPIENT_MAP: Record<string, string[]> = {
     "abdur@ambientscientific.ai",
     "rchowdhury@ambientscientific.ai",
   ],
+
+  // Ambient Collaterals (/ambient-collaterals) access gate & per-download notifications
+  "documents-access": [
+    "rchowdhury@ambientscientific.ai",
+  ],
+  "documents-download": [
+    "rchowdhury@ambientscientific.ai",
+  ],
 };
 
 export type MailAttachment = {

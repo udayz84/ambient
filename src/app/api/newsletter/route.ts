@@ -80,6 +80,7 @@ const FORM_NAME_MAP: Record<string, string> = {
   "resource-download": "Resources Page — Resource Download",
   "case-study": "Case Study Download",
   whitepaper: "Technical Whitepaper Download",
+  "documents-access": "Documents Access Form",
 };
 
 function resolveSourcePage(rawSourcePage: unknown, referer: string | null): string | undefined {
